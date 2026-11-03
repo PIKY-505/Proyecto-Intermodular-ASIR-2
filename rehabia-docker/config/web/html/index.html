@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica Rehabia — Portal Central de Infraestructura y Servicios IT</title>
+  <style>
+    :root {
+      --bg-color: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --border-color: #E2E8F0;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --brand-cyan: #00A0E3;
+      --brand-blue: #0284C7;
+      --link-blue: #0369A1;
+      --success-dark: #0F766E;
+      --danger-dark: #991B1B;
+      --header-bg: #0F172A;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    header {
+      background-color: var(--header-bg);
+      color: #FFFFFF;
+      padding: 1.5rem 2rem;
+      border-bottom: 3px solid var(--brand-cyan);
+    }
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #FFFFFF;
+    }
+    .brand-title span {
+      color: var(--brand-cyan);
+    }
+    .status-badge {
+      background-color: #064E3B;
+      color: #A7F3D0;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .status-indicator {
+      width: 8px;
+      height: 8px;
+      background-color: #34D399;
+      border-radius: 50%;
+    }
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.5rem;
+    }
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--brand-cyan);
+    }
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+    .card-meta {
+      font-size: 0.85rem;
+      background-color: #F1F5F9;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      color: var(--text-main);
+    }
+    .btn-access {
+      display: inline-block;
+      text-align: center;
+      background-color: var(--link-blue);
+      color: #FFFFFF;
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s ease;
+    }
+    .btn-access:hover {
+      background-color: #0284C7;
+    }
+    .table-container {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    th {
+      background-color: #F8FAFC;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    code {
+      background-color: #F1F5F9;
+      color: #0F172A;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-family: monospace;
+    }
+    .badge-ok {
+      background-color: #ECFDF5;
+      color: #065F46;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    footer {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="brand-title">CLÍNICA <span>REHABIA</span> — PLATAFORMA DE SERVICIOS IT</div>
+      <div class="status-badge">
+        <div class="status-indicator"></div>
+        INFRAESTRUCTURA OPERATIVA (13 CONTENEDORES ACTIVOS)
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h2>1. Paneles Web de Administración y Auditoría en Localhost</h2>
+    <div class="grid-cards">
+      
+      <!-- Dozzle Logs -->
+      <div class="card">
+        <div>
+          <div class="card-title">Visor Centralizado de Logs (Dozzle)</div>
+          <div class="card-desc">Monitorización y auditoría en tiempo real de todos los microservicios, bases de datos y registros de acceso de la red corporativa.</div>
+          <div class="card-meta">
+            <strong>Punto de Enlace:</strong> <code>http://localhost:8080</code><br>
+            <strong>Servicio:</strong> <code>srv-mon01-logs</code> (Puerto 8080/TCP)
+          </div>
+        </div>
+        <a href="http://localhost:8080" target="_blank" class="btn-access">Abrir Monitor de Logs &rarr;</a>
+      </div>
+
+      <!-- WireGuard VPN -->
+      <div class="card">
+        <div>
+          <div class="card-title">Panel de Control WireGuard VPN</div>
+          <div class="card-desc">Concentrador de túneles VPN para teletrabajo y personal itinerante. Incluye 4 perfiles corporativos activos (Dirección, Fisioterapia, Administración, Soporte).</div>
+          <div class="card-meta">
+            <strong>Punto de Enlace:</strong> <code>http://localhost:51821</code><br>
+            <strong>Clave Maestra:</strong> <code>Rehabia_VPN_2026!</code><br>
+            <strong>Clientes Activos:</strong> 4 perfiles con QR y archivo <code>.conf</code>
+          </div>
+        </div>
+        <a href="http://localhost:51821" target="_blank" class="btn-access">Abrir Panel WireGuard &rarr;</a>
+      </div>
+
+      <!-- Adminer DB -->
+      <div class="card">
+        <div>
+          <div class="card-title">Gestor Visual SGBD (Adminer)</div>
+          <div class="card-desc">Explorador gráfico de la base de datos PostgreSQL 16: inspección de las 16 tablas relacionales en 3FN, roles RBAC y disparadores.</div>
+          <div class="card-meta">
+            <strong>Punto de Enlace:</strong> <code>http://localhost:8081</code><br>
+            <strong>Motor:</strong> <code>PostgreSQL</code> | <strong>Servidor:</strong> <code>srv-db01-sgbd</code><br>
+            <strong>BD:</strong> <code>rehabia_db</code><br>
+            <strong>DBA:</strong> <code>postgres_admin</code> &middot; <code>Rehabia_DB_Master_2026!</code><br>
+            <strong>Clínico:</strong> <code>usr_clinico</code> &middot; <code>Clinico_Sec_2026!</code><br>
+            <strong>Recepción:</strong> <code>usr_recepcion</code> &middot; <code>Recepcion_Sec_2026!</code><br>
+            <strong>Admin:</strong> <code>usr_administracion</code> &middot; <code>Admin_Sec_2026!</code>
+          </div>
+        </div>
+        <a href="http://localhost:8081" target="_blank" class="btn-access">Abrir Gestor de Base de Datos &rarr;</a>
+      </div>
+
+    </div>
+
+    <h2>2. Matriz de Servicios Troncales del CPD Central (Bilbao - VLAN 20)</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre del Nodo</th>
+            <th>Servicio / Rol</th>
+            <th>IP Corporativa</th>
+            <th>Puerto Publicado / Protocolo</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>srv-fw01-ngfw</code></td>
+            <td>Firewall Perimetral & Router Inter-VLAN (nftables)</td>
+            <td><code>10.10.1.161</code> (VLAN 20)</td>
+            <td>Enrutamiento troncal 8 VLANs</td>
+            <td><span class="badge-ok">Operativo</span></td>
+          </tr>
+          <tr>
+            <td><code>srv-dc01-dns</code></td>
+            <td>Servidor DNS Autoritativo BIND9 (rehabia.internal)</td>
+            <td><code>10.10.1.162</code></td>
+            <td><code>5354:53/udp</code>, <code>5354:53/tcp</code></td>
+            <td><span class="badge-ok">Operativo</span></td>
+          </tr>
+          <tr>
+            <td><code>srv-dc01-ldap</code></td>
+            <td>Directorio de Identidades OpenLDAP + RBAC DIT</td>
+            <td><code>10.10.1.163</code></td>
+            <td><code>389/tcp</code>, <code>636/tcp</code> (LDAPS)</td>
+            <td><span class="badge-ok">Operativo</span></td>
+          </tr>
+          <tr>
+            <td><code>srv-dc01-dhcp</code></td>
+            <td>Servidor ISC DHCP Centralizado con Reservas MAC</td>
+            <td><code>10.10.1.164</code></td>
+            <td><code>67/udp</code> (DHCP Server)</td>
+            <td><span class="badge-ok">Operativo</span></td>
+          </tr>
+          <tr>
+            <td><code>srv-db01-sgbd</code></td>
+            <td>SGBD PostgreSQL 16 (16 Tablas 3FN + RBAC)</td>
+            <td><code>10.10.1.165</code></td>
+            <td><code>5432:5432/tcp</code></td>
+            <td><span class="badge-ok">Saludable</span></td>
+          </tr>
+          <tr>
+            <td><code>srv-fs01-smb</code></td>
+            <td>Servidor de Archivos SMBv3 cifrado con ABE activo</td>
+            <td><code>10.10.1.166</code></td>
+            <td><code>445:445/tcp</code></td>
+            <td><span class="badge-ok">Operativo</span></td>
+          </tr>
+          <tr>
+            <td><code>srv-bkp01</code></td>
+            <td>Repositorio 3-2-1 Inmutable AES-256 (Disaster Recovery)</td>
+            <td><code>10.10.1.167</code></td>
+            <td>Cron automatizado + Réplica Cloud UE</td>
+            <td><span class="badge-ok">Operativo</span></td>
+          </tr>
+          <tr>
+            <td><code>srv-vpn-gw</code></td>
+            <td>Concentrador Teletrabajo WireGuard (wg-easy)</td>
+            <td><code>10.10.251.2</code> (Pool: <code>10.10.250.x</code>)</td>
+            <td><code>51820/udp</code>, <code>51821/tcp</code></td>
+            <td><span class="badge-ok">Operativo</span></td>
+          </tr>
+          <tr>
+            <td><code>srv-web01-portal</code></td>
+            <td>Portal Intranet Corporativo (Nginx)</td>
+            <td><code>10.10.1.170</code></td>
+            <td><code>80:80/tcp</code></td>
+            <td><span class="badge-ok">Operativo</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Batería Automatizada de Evidencias Técnicas para el Tribunal (PRB-01 a PRB-11)</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Identificador</th>
+            <th>Prueba de Conformidad Técnica</th>
+            <th>Módulo Académico Rúbrica</th>
+            <th>Comprobación / Evidencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>PRB-01</code></td>
+            <td>Aislamiento Inter-VLAN de Invitados (VLAN 99 &rarr; CPD)</td>
+            <td>Redes e Internet</td>
+            <td>Nmap timeout + Registro drop <code>[FW-DROP-GUEST]</code> en nftables</td>
+          </tr>
+          <tr>
+            <td><code>PRB-02</code></td>
+            <td>Resolución DNS Interna y Consulta DIT OpenLDAP</td>
+            <td>Sistemas Operativos / Redes</td>
+            <td>Resolución de <code>srv-db01</code> y listado de grupos POSIX</td>
+          </tr>
+          <tr>
+            <td><code>PRB-03</code></td>
+            <td>Mínimo Privilegio en Servidor de Ficheros SMBv3</td>
+            <td>Sistemas Operativos / Seguridad</td>
+            <td>Denegación estricta <code>NT_STATUS_ACCESS_DENIED</code> en Dirección</td>
+          </tr>
+          <tr>
+            <td><code>PRB-04</code></td>
+            <td>Segregación RGPD e Integridad en el SGBD (PostgreSQL)</td>
+            <td>Bases de Datos / Seguridad</td>
+            <td>Bloqueo de historial clínico y prevención de citas solapadas</td>
+          </tr>
+          <tr>
+            <td><code>PRB-05</code></td>
+            <td>Simulacro de Disaster Recovery Inmutable (&lt; 4h RTO)</td>
+            <td>Seguridad y Alta Disponibilidad</td>
+            <td>Restauración íntegra de tablas clínicas verificada en 2 segundos</td>
+          </tr>
+          <tr>
+            <td><code>PRB-06</code></td>
+            <td>Aislamiento Perimetral de IoT Médico y VoIP (VLAN 70)</td>
+            <td>Seguridad / Redes</td>
+            <td>Bloqueo en cadena de entrada al firewall y tráfico no médico</td>
+          </tr>
+          <tr>
+            <td><code>PRB-07</code></td>
+            <td>Resolución Inversa DNS (Zona PTR <code>db.10.10</code>)</td>
+            <td>Redes e Internet</td>
+            <td>Resolución inversa PTR de <code>10.10.1.165</code> a FQDN</td>
+          </tr>
+          <tr>
+            <td><code>PRB-08</code></td>
+            <td>Protección Anti-Ransomware en SMBv3 (Veto de Ejecutables)</td>
+            <td>Seguridad y Alta Disponibilidad</td>
+            <td>Rechazo inmediato de subida para archivos <code>.exe</code> y <code>.bat</code></td>
+          </tr>
+          <tr>
+            <td><code>PRB-09</code></td>
+            <td>Segregación Cruzada RGPD en SGBD (Clínico vs Facturación)</td>
+            <td>Bases de Datos / RGPD</td>
+            <td>Fisioterapeuta sin acceso a facturas; Contable sin acceso a historiales</td>
+          </tr>
+          <tr>
+            <td><code>PRB-10</code></td>
+            <td>Integridad Transaccional 3FN: Trigger de Facturas</td>
+            <td>Bases de Datos (SGBD)</td>
+            <td>Recálculo automático de importe total al modificar líneas de factura</td>
+          </tr>
+          <tr>
+            <td><code>PRB-11</code></td>
+            <td>Verificación de Repositorio 3-2-1 Cifrado AES-256</td>
+            <td>Seguridad / Auditoría</td>
+            <td>Comprobación de volcado criptográfico GPG y réplica off-site</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="background-color: #F1F5F9; border-left: 4px solid var(--brand-cyan); padding: 1rem 1.25rem; border-radius: 4px; font-size: 0.92rem;">
+      <strong>Ejecución de la Batería Completa:</strong> Para lanzar la secuencia automatizada de validaciones ante el tribunal, ejecute en el terminal anfitrión:
+      <br>
+      <code>cd /home/raven/NEST/FP/2º/PI/PI\ 1/MAKA/rehabia-docker && ./scripts/run_pruebas_tribunal.sh</code>
+    </div>
+  </main>
+
+  <footer>
+    Proyecto Intermodular 2º Curso — NeuTroN Consultoría IT &middot; Despliegue de Infraestructura Clínica Rehabia S.L.
+  </footer>
+
+</body>
+</html>
+

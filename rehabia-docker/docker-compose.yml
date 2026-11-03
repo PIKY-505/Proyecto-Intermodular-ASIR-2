@@ -1,0 +1,403 @@
+name: rehabia_infra
+
+services:
+  # ===========================================================================
+  # 1. FIREWALL PERIMETRAL Y ENRUTADOR INTER-VLAN (FW-BIO-01)
+  # ===========================================================================
+  srv-fw01-ngfw:
+    image: alpine:3.20
+    container_name: srv-fw01-ngfw
+    hostname: fw-bio-01.rehabia.internal
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    sysctls:
+      - net.ipv4.ip_forward=1
+      - net.ipv4.conf.all.rp_filter=0
+    volumes:
+      - ./config/firewall/nftables.conf:/etc/nftables.conf:ro,z
+      - ./config/firewall/entrypoint.sh:/entrypoint.sh:ro,z
+    entrypoint: ["/bin/sh", "/entrypoint.sh"]
+    networks:
+      vlan20_servers:
+        ipv4_address: 10.10.1.161
+      vlan30_direccion:
+        ipv4_address: 10.10.1.129
+      vlan40_admin:
+        ipv4_address: 10.10.1.97
+      vlan50_recepcion:
+        ipv4_address: 10.10.1.65
+      vlan60_clinica:
+        ipv4_address: 10.10.0.1
+      vlan70_iot_med:
+        ipv4_address: 10.10.1.1
+      vlan99_guest:
+        ipv4_address: 10.10.0.129
+      vpn_roadwarrior:
+        ipv4_address: 10.10.251.254
+
+  # ===========================================================================
+  # 2. SERVIDOR DNS INTERNO AUTORITATIVO (SRV-DC01 - BIND9)
+  # ===========================================================================
+  srv-dc01-dns:
+    build:
+      context: ./config/dns
+      dockerfile: Dockerfile
+    image: rehabia/bind9:9.20-arm64
+    platform: linux/arm64
+    container_name: srv-dc01-dns
+    hostname: srv-dc01.rehabia.internal
+    restart: unless-stopped
+    volumes:
+      - ./config/dns/named.conf:/etc/bind/named.conf:ro,z
+      - ./config/dns/zones:/etc/bind/zones:ro,z
+    ports:
+      - "5354:53/udp"
+      - "5354:53/tcp"
+    healthcheck:
+      test: ["CMD-SHELL", "dig @127.0.0.1 rehabia.internal SOA +short | grep -q ."]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      vlan20_servers:
+        ipv4_address: 10.10.1.162
+
+  # ===========================================================================
+  # 3. SERVIDOR DHCP CENTRALIZADO CON RESERVAS MAC (SRV-DC01 - ISC DHCP)
+  # ===========================================================================
+  srv-dc01-dhcp:
+    image: alpine:3.20
+    container_name: srv-dc01-dhcp
+    hostname: dhcp.rehabia.internal
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./config/dhcp/dhcpd.conf:/etc/dhcp/dhcpd.conf:ro,z
+      - ./config/dhcp/entrypoint.sh:/entrypoint.sh:ro,z
+      - dhcp_leases:/var/lib/dhcp
+    entrypoint: ["/bin/sh", "/entrypoint.sh"]
+    networks:
+      vlan20_servers:
+        ipv4_address: 10.10.1.164
+      vlan50_recepcion:
+        ipv4_address: 10.10.1.66
+      vlan60_clinica:
+        ipv4_address: 10.10.0.2
+
+  # ===========================================================================
+  # 4. DIRECTORIO CENTRALIZADO DE IDENTIDADES (SRV-DC01 - OPENLDAP + PPOLICY)
+  # ===========================================================================
+  srv-dc01-ldap:
+    image: osixia/openldap:1.5.0
+    platform: linux/arm64
+    container_name: srv-dc01-ldap
+    hostname: ldap
+    domainname: rehabia.internal
+    restart: unless-stopped
+    environment:
+      LDAP_ORGANISATION: "${LDAP_ORGANISATION:?Falta LDAP_ORGANISATION en .env}"
+      LDAP_DOMAIN: "${DOMAIN_NAME:?Falta DOMAIN_NAME en .env}"
+      LDAP_BASE_DN: "${LDAP_BASE_DN:?Falta LDAP_BASE_DN en .env}"
+      LDAP_ADMIN_PASSWORD: "${LDAP_ADMIN_PASSWORD:?Falta LDAP_ADMIN_PASSWORD en .env}"
+      LDAP_CONFIG_PASSWORD: "${LDAP_CONFIG_PASSWORD:?Falta LDAP_CONFIG_PASSWORD en .env}"
+      LDAP_RFC2307BIS_SCHEMA: "false"
+      LDAP_REMOVE_CONFIG_AFTER_SETUP: "false"
+    volumes:
+      - ./config/ldap/ldif:/container/service/slapd/assets/config/bootstrap/ldif/custom:ro,z
+      - ldap_data_v2:/var/lib/ldap
+      - ldap_config_v2:/etc/ldap/slapd.d
+    command: ["--copy-service", "--loglevel", "info"]
+    ports:
+      - "389:389"
+      - "636:636"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "ldapsearch -x -H ldap://127.0.0.1:389 -b 'dc=rehabia,dc=internal' -s base dn >/dev/null 2>&1"
+        ]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    networks:
+      vlan20_servers:
+        ipv4_address: 10.10.1.163
+
+  # ===========================================================================
+  # 5. BASE DE DATOS CORPORATIVA 16 TABLAS 3FN (SRV-DB01 - POSTGRESQL 16)
+  # ===========================================================================
+  srv-db01-sgbd:
+    image: postgres:16-alpine
+    container_name: srv-db01-sgbd
+    hostname: srv-db01.rehabia.internal
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB}"
+      POSTGRES_USER: "${POSTGRES_USER}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+      TZ: "${TZ}"
+    volumes:
+      - ./config/postgres/01-schema-16-tablas.sql:/docker-entrypoint-initdb.d/01-schema-16-tablas.sql:ro,z
+      - ./config/postgres/02-roles-rbac.sql:/docker-entrypoint-initdb.d/02-roles-rbac.sql:ro,z
+      - ./config/postgres/03-seed-data.sql:/docker-entrypoint-initdb.d/03-seed-data.sql:ro,z
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      vlan20_servers:
+        ipv4_address: 10.10.1.165
+
+  # ===========================================================================
+  # 6. SERVIDOR DE FICHEROS DEPARTAMENTAL SMBv3 + ABE (SRV-FS01 - SAMBA)
+  # ===========================================================================
+  srv-fs01-smb:
+    image: alpine:3.20
+    container_name: srv-fs01-smb
+    hostname: srv-fs01.rehabia.internal
+    restart: unless-stopped
+    volumes:
+      - ./config/samba/smb.conf:/etc/samba/smb.conf:ro,z
+      - ./config/samba/entrypoint.sh:/entrypoint.sh:ro,z
+      - smb_shares:/srv/samba
+    entrypoint: ["/bin/sh", "/entrypoint.sh"]
+    ports:
+      - "445:445"
+    networks:
+      vlan20_servers:
+        ipv4_address: 10.10.1.166
+
+  # ===========================================================================
+  # 7. REPOSITORIO FÍSICO AISLADO DE BACKUPS INMUTABLES 3-2-1 (SRV-BKP01)
+  # ===========================================================================
+  srv-bkp01:
+    image: postgres:16-alpine
+    container_name: srv-bkp01
+    hostname: srv-bkp01.rehabia.internal
+    restart: unless-stopped
+    cap_add:
+      - LINUX_IMMUTABLE
+    environment:
+      PGPASSWORD: "${DB_BACKUP_PASS}"
+      BACKUP_ENCRYPTION_KEY: "${BACKUP_ENCRYPTION_KEY}"
+      TZ: "${TZ}"
+    volumes:
+      - ./config/backup/entrypoint.sh:/entrypoint.sh:ro,z
+      - ./config/backup/backup_321.sh:/usr/local/bin/backup_321.sh:ro,z
+      - ./config/backup/restore_drill.sh:/usr/local/bin/restore_drill.sh:ro,z
+      - smb_shares:/srv/samba:ro
+      - backup_raid5_repo:/backups/local_raid5
+      - backup_cloud_eu:/backups/offsite_cloud_eu
+    entrypoint: ["/bin/sh", "/entrypoint.sh"]
+    depends_on:
+      srv-db01-sgbd:
+        condition: service_healthy
+    networks:
+      vlan20_servers:
+        ipv4_address: 10.10.1.167
+
+  # ===========================================================================
+  # 8. CONCENTRADOR VPN TELETRABAJO E ITINERANCIA (WG-EASY / WIREGUARD)
+  # ===========================================================================
+  srv-vpn-gw:
+    image: ghcr.io/wg-easy/wg-easy:latest
+    container_name: srv-vpn-gw
+    hostname: vpn.rehabia.internal
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c", "ln -sf /usr/sbin/iptables-nft /etc/alternatives/iptables 2>/dev/null; ln -sf /usr/sbin/ip6tables-nft /etc/alternatives/ip6tables 2>/dev/null; exec docker-entrypoint.sh /usr/bin/dumb-init node server.js"]
+    environment:
+      LANG: es
+      WG_HOST: "${WG_HOST}"
+      PASSWORD_HASH: "${WG_PASSWORD_HASH}"
+      PORT: 51821
+      WG_PORT: "${WG_PORT}"
+      WG_DEFAULT_ADDRESS: "${WG_DEFAULT_ADDRESS}"
+      WG_DEFAULT_DNS: "${WG_DEFAULT_DNS}"
+      WG_ALLOWED_IPS: "${WG_ALLOWED_IPS}"
+    volumes:
+      - vpn_data:/etc/wireguard
+    ports:
+      - "51820:51820/udp"
+      - "51821:51821/tcp"
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    sysctls:
+      - net.ipv4.ip_forward=1
+      - net.ipv4.conf.all.src_valid_mark=1
+    networks:
+      vpn_roadwarrior:
+        ipv4_address: 10.10.251.2
+
+  # ===========================================================================
+  # 9. MONITORIZACIÓN Y AUDITORÍA DE LOGS EN TIEMPO REAL (SRV-MON01 - DOZZLE)
+  # ===========================================================================
+  srv-mon01-logs:
+    image: amir20/dozzle:latest
+    container_name: srv-mon01-logs
+    hostname: srv-mon01.rehabia.internal
+    restart: unless-stopped
+    security_opt:
+      - label:disable
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    ports:
+      - "8080:8080"
+    networks:
+      vlan20_servers:
+        ipv4_address: 10.10.1.168
+
+  # ===========================================================================
+  # 10. GESTOR WEB VISUAL SGBD POSTGRESQL (ADMINER)
+  # ===========================================================================
+  srv-db-adminer:
+    image: adminer:latest
+    container_name: srv-db-adminer
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: srv-db01-sgbd
+    networks:
+      vlan20_servers:
+        ipv4_address: 10.10.1.169
+
+  # ===========================================================================
+  # 11. PORTAL INTRANET CORPORATIVO Y PANEL TRIBUNAL (SRV-WEB01 - NGINX)
+  # ===========================================================================
+  srv-web01-portal:
+    image: nginx:alpine
+    container_name: srv-web01-portal
+    hostname: intranet.rehabia.internal
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./config/web/html:/usr/share/nginx/html:ro,z
+    networks:
+      vlan20_servers:
+        ipv4_address: 10.10.1.170
+
+  # ===========================================================================
+  # 12. NODOS CLIENTE DE PRUEBA PARA DEMOSTRACIÓN ANTE EL TRIBUNAL (PRB-01..11)
+  # ===========================================================================
+  client-vlan99-guest:
+    image: alpine:3.20
+    container_name: client-vlan99-guest
+    hostname: guest-phone.rehabia.internal
+    restart: unless-stopped
+    command: ["/bin/sh", "-c", "apk add --no-cache nmap iputils bind-tools && ip route add 10.10.1.0/24 via 10.10.0.129 2>/dev/null || true; sleep infinity"]
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    networks:
+      vlan99_guest:
+        ipv4_address: 10.10.0.140
+
+  client-vlan50-recepcion:
+    image: alpine:3.20
+    container_name: client-vlan50-recepcion
+    hostname: pc-rec-bio01.rehabia.internal
+    restart: unless-stopped
+    command: ["/bin/sh", "-c", "ip route add 10.10.1.160/28 via 10.10.1.65 2>/dev/null || true; apk update && apk add --no-cache postgresql16-client samba-client openldap-clients bind-tools iputils; sleep infinity"]
+    cap_add:
+      - NET_ADMIN
+    dns:
+      - 10.10.1.162
+      - 1.1.1.1
+    networks:
+      vlan50_recepcion:
+        ipv4_address: 10.10.1.75
+
+  client-vlan60-clinica:
+    image: alpine:3.20
+    container_name: client-vlan60-clinica
+    hostname: pc-cli-bio01.rehabia.internal
+    restart: unless-stopped
+    command: ["/bin/sh", "-c", "ip route add 10.10.1.160/28 via 10.10.0.1 2>/dev/null || true; apk update && apk add --no-cache postgresql16-client samba-client openldap-clients bind-tools iputils; sleep infinity"]
+    cap_add:
+      - NET_ADMIN
+    dns:
+      - 10.10.1.162
+      - 1.1.1.1
+    networks:
+      vlan60_clinica:
+        ipv4_address: 10.10.0.15
+
+# =============================================================================
+# DEFINICIÓN DE REDES (SEGMENTACIÓN VLSM SEDE CENTRAL BILBAO 10.10.0.0/16)
+# =============================================================================
+networks:
+  vlan20_servers:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.1.160/28
+          gateway: 10.10.1.174
+  vlan30_direccion:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.1.128/28
+          gateway: 10.10.1.142
+  vlan40_admin:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.1.96/27
+          gateway: 10.10.1.126
+  vlan50_recepcion:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.1.64/27
+          gateway: 10.10.1.94
+  vlan60_clinica:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.0.0/25
+          gateway: 10.10.0.126
+  vlan70_iot_med:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.1.0/26
+          gateway: 10.10.1.62
+  vlan99_guest:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.0.128/25
+          gateway: 10.10.0.254
+  vpn_roadwarrior:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.251.0/24
+          gateway: 10.10.251.1
+
+volumes:
+  ldap_data:
+  ldap_config:
+  ldap_data_v2:
+  ldap_config_v2:
+  pg_data:
+  smb_shares:
+  dhcp_leases:
+  vpn_data:
+  backup_raid5_repo:
+  backup_cloud_eu:

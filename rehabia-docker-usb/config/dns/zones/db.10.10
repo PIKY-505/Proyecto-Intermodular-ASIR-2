@@ -1,0 +1,18 @@
+$TTL 86400
+@   IN  SOA srv-dc01.rehabia.internal. admin.rehabia.internal. (
+        2026110301 ; Serial
+        3600       ; Refresh
+        1800       ; Retry
+        604800     ; Expire
+        86400 )    ; Minimum TTL
+
+@           IN  NS  srv-dc01.rehabia.internal.
+
+161.1       IN  PTR fw-bio-01.rehabia.internal.
+162.1       IN  PTR srv-dc01.rehabia.internal.
+163.1       IN  PTR ldap.rehabia.internal.
+164.1       IN  PTR dhcp.rehabia.internal.
+165.1       IN  PTR srv-db01.rehabia.internal.
+166.1       IN  PTR srv-fs01.rehabia.internal.
+167.1       IN  PTR srv-bkp01.rehabia.internal.
+168.1       IN  PTR srv-mon01.rehabia.internal.

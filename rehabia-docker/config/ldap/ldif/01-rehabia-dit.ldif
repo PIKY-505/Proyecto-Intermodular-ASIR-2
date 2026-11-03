@@ -1,0 +1,180 @@
+# =============================================================================
+# ÁRBOL DIT OPENLDAP - CLÍNICA REHABIA (dc=rehabia,dc=internal)
+# Reparto oficial: Bilbao (75), Barakaldo (30), Getxo (25), Durango (20)
+# =============================================================================
+
+dn: ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Sedes
+description: Raiz de las 4 clinicas de Rehabia
+
+# --- SEDE BILBAO (75 Empleados: 55 Clinica, 9 Recepcion, 7 Admin, 4 Direccion) ---
+dn: ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Bilbao
+description: Sede Central Bilbao - 75 empleados
+
+dn: ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Clinica
+
+dn: ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Recepcion
+
+dn: ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Administracion
+
+dn: ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Direccion
+
+# --- SEDE BARAKALDO (30 Empleados: 19 Clinica, 4 Recepcion, 3 Admin, 4 Direccion) ---
+dn: ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Barakaldo
+description: Sede Periferica Barakaldo - 30 empleados
+
+dn: ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Clinica
+
+dn: ou=Recepcion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Recepcion
+
+dn: ou=Administracion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Administracion
+
+dn: ou=Direccion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Direccion
+
+# --- SEDE GETXO (25 Empleados: 17 Clinica, 4 Recepcion, 3 Admin, 1 Direccion) ---
+dn: ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Getxo
+description: Sede Periferica Getxo - 25 empleados
+
+# --- SEDE DURANGO (20 Empleados: 14 Clinica, 3 Recepcion, 2 Admin, 1 Direccion) ---
+dn: ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Durango
+description: Sede Periferica Durango - 20 empleados
+
+# --- RAMAS DE GOBERNANZA: GRUPOS RBAC, CUENTAS ADMIN Y POLÍTICAS PPOLICY ---
+dn: ou=Grupos_RBAC,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Grupos_RBAC
+
+dn: ou=Cuentas_Admin,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Cuentas_Admin
+
+dn: ou=Policies,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Policies
+
+# --- USUARIOS NOMINALES DE REPRESENTACIÓN POR ROL ---
+dn: uid=lmartin,ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: lmartin
+cn: Lucas Martin
+sn: Martin
+givenName: Lucas
+mail: lmartin@rehabia.internal
+title: Director de Operaciones
+uidNumber: 10001
+gidNumber: 5001
+homeDirectory: /home/lmartin
+userPassword: Password_Dir_2026!
+
+dn: uid=agarcia_fisio,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: agarcia_fisio
+cn: Ane Garcia
+sn: Garcia
+givenName: Ane
+mail: agarcia@rehabia.internal
+title: Fisioterapeuta Colegiada
+uidNumber: 10002
+gidNumber: 5004
+homeDirectory: /home/agarcia_fisio
+userPassword: Password_Clin_2026!
+
+dn: uid=mruiz_rec,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: mruiz_rec
+cn: Marta Ruiz
+sn: Ruiz
+givenName: Marta
+mail: mruiz@rehabia.internal
+title: Recepcionista
+uidNumber: 10003
+gidNumber: 5003
+homeDirectory: /home/mruiz_rec
+userPassword: Password_Rec_2026!
+
+dn: uid=jortiz_adm,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: jortiz_adm
+cn: Jon Ortiz
+sn: Ortiz
+givenName: Jon
+mail: jortiz@rehabia.internal
+title: Administracion y Facturacion
+uidNumber: 10004
+gidNumber: 5002
+homeDirectory: /home/jortiz_adm
+userPassword: Password_Adm_2026!
+
+# --- CUENTAS ADMINISTRATIVAS SEPARADAS (PREFIJO adm_) ---
+dn: uid=adm_neutron,ou=Cuentas_Admin,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: adm_neutron
+cn: Administrador Sistemas NeuTroN
+sn: NeuTroN
+uidNumber: 10999
+gidNumber: 5099
+homeDirectory: /home/adm_neutron
+userPassword: Adm_Strong_Password_2026!
+
+# --- GRUPOS POSix DE CONTROL DE ACCESO BASADO EN ROLES (RBAC) ---
+dn: cn=gg_direccion,ou=Grupos_RBAC,dc=rehabia,dc=internal
+objectClass: posixGroup
+cn: gg_direccion
+gidNumber: 5001
+description: Coordinacion y Direccion (10 miembros)
+memberUid: lmartin
+
+dn: cn=gg_administracion,ou=Grupos_RBAC,dc=rehabia,dc=internal
+objectClass: posixGroup
+cn: gg_administracion
+gidNumber: 5002
+description: Administracion y Facturacion (15 miembros)
+memberUid: jortiz_adm
+
+dn: cn=gg_recepcion,ou=Grupos_RBAC,dc=rehabia,dc=internal
+objectClass: posixGroup
+cn: gg_recepcion
+gidNumber: 5003
+description: Recepcion y Gestion de Pacientes (20 miembros)
+memberUid: mruiz_rec
+
+dn: cn=gg_fisios,ou=Grupos_RBAC,dc=rehabia,dc=internal
+objectClass: posixGroup
+cn: gg_fisios
+gidNumber: 5004
+description: Atencion Clinica Fisioterapeutas (105 miembros)
+memberUid: agarcia_fisio

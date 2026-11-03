@@ -1,0 +1,282 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Topologia-Red-Cisco-PacketTracer" id="rehabia-topologia-cisco">
+    <mxGraphModel adaptiveColors="auto" dx="2124" dy="1624" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2250" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bg_canvas" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="2250" height="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="banner_title" parent="1" style="rounded=1;arcSize=6;fillColor=#1E293B;strokeColor=#0F172A;strokeWidth=1.5;fontFamily=Arial;fontColor=#FFFFFF;align=left;spacingLeft=25;html=1;" value="&lt;b style=&quot;font-size: 18px; color: #00A0E3;&quot;&gt;CLÍNICA REHABIA — TOPOLOGÍA DE RED CISCO PACKET TRACER&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 12px; color: #E2E8F0;&quot;&gt;Arquitectura de Red Física y Lógica: WAN Hub-and-Spoke, Enrutamiento L3 Inter-VLAN y Distribución en Estrella Jerárquica por Sede&lt;/span&gt;" vertex="1">
+          <mxGeometry x="80" y="20" width="2060" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud_wan" parent="1" style="shape=mxgraph.cisco.storage.cloud;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=11;fontStyle=1;" value="WAN / INTERNET&lt;br&gt;&lt;span style=&quot;font-size: 8.5px; font-weight: normal; color: #475569;&quot;&gt;ISP Fibra Óptica + Failover 4G/5G&lt;br&gt;&lt;b style=&quot;color: #B85450;&quot;&gt;TCP 3389 (RDP) Denegado en WAN&lt;/b&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1050" y="105" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop_rw" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.laptop;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="Teletrabajadores VPN&lt;br&gt;&lt;span style=&quot;font-size: 8.5px; font-weight: normal; color: #475569;&quot;&gt;Pool: &lt;b&gt;10.10.250.0/26&lt;/b&gt;&lt;br&gt;WireGuard + MFA RADIUS&lt;/span&gt;" vertex="1">
+          <mxGeometry x="750" y="115" width="50" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_rw_wan" parent="1" style="edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=5 3;strokeWidth=2;strokeColor=#2D7600;endArrow=block;endFill=1;endSize=4;html=1;fontFamily=Arial;fontSize=9;fontColor=#2D7600;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="VPN Roadwarrior" edge="1" source="laptop_rw" target="cloud_wan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cont_bilbao" parent="1" style="rounded=1;arcSize=4;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;dashed=1;dashPattern=6 4;html=1;fontFamily=Arial;verticalAlign=top;align=left;spacingLeft=15;spacingTop=10;fontColor=#1E293B;fontSize=13;fontStyle=1;" value="SEDE CENTRAL BILBAO (HUB) — 10.10.0.0/16 (75 Empleados | Armario Rack 24U | SAI Online 3000VA)" vertex="1">
+          <mxGeometry x="80" y="210" width="980" height="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="fw_bio" parent="1" style="shape=mxgraph.cisco.security.firewall;html=1;pointerEvents=1;dashed=0;fillColor=#B85450;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=10;fontStyle=1;" value="FW-BIO-01 (NGFW)&lt;br&gt;&lt;span style=&quot;font-size: 8.5px; font-weight: normal; color: #334155;&quot;&gt;Gateway: &lt;b&gt;10.10.X.1&lt;/b&gt;&lt;br&gt;Concentrador Hub IPsec / WireGuard&lt;/span&gt;" vertex="1">
+          <mxGeometry x="525" y="270" width="50" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_wan_fw_bio" parent="1" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2.5;strokeColor=#1E293B;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#1E293B;exitX=0;exitY=0.7;entryX=0.5;entryY=0;" value="Fibra WAN" edge="1" source="cloud_wan" target="fw_bio">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="550" y="154" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sw_core_bio" parent="1" style="shape=mxgraph.cisco.switches.layer_3_switch;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=10;fontStyle=1;" value="SW-CORE-BIO (L3 Core)&lt;br&gt;&lt;span style=&quot;font-size: 8.5px; font-weight: normal; color: #334155;&quot;&gt;VLAN 10 MGMT: &lt;b&gt;10.10.1.146&lt;/b&gt;&lt;br&gt;Enrutamiento Inter-VLAN &amp;amp; DHCP Relay&lt;/span&gt;" vertex="1">
+          <mxGeometry x="520" y="440" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_fw_sw_bio" parent="1" style="strokeWidth=2.5;strokeColor=#1E293B;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#1E293B;" value="802.1Q Trunk" edge="1" source="fw_bio" target="sw_core_bio">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cont_cpd" parent="1" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1;html=1;fontFamily=Arial;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontColor=#475569;fontSize=10;fontStyle=1;" value="CPD CENTRAL — VLAN 20 (SERVERS): 10.10.1.160/28 (SAI Online 3000VA)" vertex="1">
+          <mxGeometry x="100" y="320" width="360" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_dc01" parent="1" style="shape=mxgraph.cisco.servers.standard_host;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="SRV-DC01 (PDC)&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.10.1.162&lt;/b&gt;&lt;br&gt;AD / DNS / DHCP / RADIUS&lt;/span&gt;" vertex="1">
+          <mxGeometry x="135" y="350" width="45" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_db01" parent="1" style="shape=mxgraph.cisco.storage.relational_database;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="SRV-DB01 (SGBD)&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.10.1.165&lt;/b&gt;&lt;br&gt;rehabia_db (RAID 10)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="290" y="350" width="50" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_fs01" parent="1" style="shape=mxgraph.cisco.servers.standard_host;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="SRV-FS01 (DFS &amp;amp; Print)&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.10.1.166&lt;/b&gt;&lt;br&gt;SMBv3 + ABE + Print&lt;/span&gt;" vertex="1">
+          <mxGeometry x="135" y="490" width="45" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_bkp01" parent="1" style="shape=mxgraph.cisco.servers.standard_host;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="SRV-BKP01 (Backups)&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.10.1.167&lt;/b&gt;&lt;br&gt;Inmutable (RAID 5 24TB)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="290" y="490" width="45" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_core_srv_dc01" parent="1" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" value="" edge="1" source="sw_core_bio" target="srv_dc01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_core_srv_db01" parent="1" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" value="" edge="1" source="sw_core_bio" target="srv_db01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_core_srv_fs01" parent="1" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" value="" edge="1" source="sw_core_bio" target="srv_fs01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_core_srv_bkp01" parent="1" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" value="" edge="1" source="sw_core_bio" target="srv_bkp01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_acc_bio_01" parent="1" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=10;fontStyle=1;" value="SW-ACC-BIO-01 (PoE+ Clínico)&lt;br&gt;&lt;span style=&quot;font-size: 8.5px; font-weight: normal; color: #475569;&quot;&gt;VLAN 10: &lt;b&gt;10.10.1.147&lt;/b&gt;&lt;br&gt;Puertos PoE+ (Clínica, VoIP, AP)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="320" y="660" width="65" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_acc_bio_02" parent="1" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=10;fontStyle=1;" value="SW-ACC-BIO-02 (PoE+ Gestión)&lt;br&gt;&lt;span style=&quot;font-size: 8.5px; font-weight: normal; color: #475569;&quot;&gt;VLAN 10: &lt;b&gt;10.10.1.148&lt;/b&gt;&lt;br&gt;Puertos GbE (Admin, Recep, Dir)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="700" y="660" width="65" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_core_acc1" parent="1" style="strokeWidth=2.5;strokeColor=#1E293B;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#1E293B;" value="802.1Q Trunk" edge="1" source="sw_core_bio" target="sw_acc_bio_01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_core_acc2" parent="1" style="strokeWidth=2.5;strokeColor=#1E293B;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#1E293B;" value="802.1Q Trunk" edge="1" source="sw_core_bio" target="sw_acc_bio_02">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_clinica_bio" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 60 Clínica&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.10.0.0/25&lt;/b&gt;&lt;br&gt;55 Mini PCs Sala Consulta&lt;/span&gt;" vertex="1">
+          <mxGeometry x="140" y="850" width="50" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="phone_terap_bio" parent="1" style="shape=mxgraph.cisco.misc.ip_phone;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 70 Terapéuticos / VoIP&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.10.1.0/26&lt;/b&gt;&lt;br&gt;Electromiografía / Telefonía&lt;/span&gt;" vertex="1">
+          <mxGeometry x="320" y="850" width="50" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ap_guest_bio" parent="1" style="shape=mxgraph.cisco.misc.access_point;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 99 Invitados Wi-Fi&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.10.0.128/25&lt;/b&gt;&lt;br&gt;Aislamiento Client / Solo WAN&lt;/span&gt;" vertex="1">
+          <mxGeometry x="480" y="850" width="55" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_acc1_pc_clinica_bio" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_acc_bio_01" target="pc_clinica_bio">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_acc1_phone_terap_bio" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_acc_bio_01" target="phone_terap_bio">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_acc1_ap_guest_bio" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_acc_bio_01" target="ap_guest_bio">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_recep_bio" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 50 Recepción&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.10.1.64/27&lt;/b&gt;&lt;br&gt;9 PCs Mostrador&lt;/span&gt;" vertex="1">
+          <mxGeometry x="600" y="850" width="50" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="printer_bio" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.printer;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="Pull Printing Multifunción&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.10.1.75&lt;/b&gt; (VLAN 50)&lt;br&gt;PIN / Tarjeta RFID&lt;/span&gt;" vertex="1">
+          <mxGeometry x="700" y="850" width="50" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_admin_bio" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 40 Administración&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.10.1.96/27&lt;/b&gt;&lt;br&gt;7 PCs Gestión Económica&lt;/span&gt;" vertex="1">
+          <mxGeometry x="800" y="850" width="50" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop_dir_bio" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.laptop;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 30 Dirección&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.10.1.128/28&lt;/b&gt;&lt;br&gt;4 Portátiles BitLocker&lt;/span&gt;" vertex="1">
+          <mxGeometry x="910" y="850" width="50" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_acc2_pc_recep_bio" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_acc_bio_02" target="pc_recep_bio">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_acc2_printer_bio" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_acc_bio_02" target="printer_bio">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_acc2_pc_admin_bio" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_acc_bio_02" target="pc_admin_bio">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_acc2_laptop_dir_bio" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_acc_bio_02" target="laptop_dir_bio">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="box_legend" parent="1" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.2;html=1;fontFamily=Arial;verticalAlign=top;align=left;spacingLeft=15;spacingTop=10;" value="&lt;b style=&quot;font-size: 11px; color: #1E293B;&quot;&gt;CONVENCIONES DE TOPOLOGÍA Y PROTOCOLOS CCIE&lt;/b&gt;&lt;br&gt;&lt;hr style=&quot;border: 0.5px solid #E2E8F0; margin: 4px 0;&quot;&gt;&lt;table style=&quot;font-size: 9px; color: #334155; width: 100%; border-collapse: collapse;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;padding: 3px 0;&quot;&gt;&lt;b&gt;— — — Enlace Rojo Discontinuo:&lt;/b&gt; Túnel IPsec IKEv2 Site-to-Site (AES-256-GCM / SHA-256)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding: 3px 0;&quot;&gt;&lt;b&gt;— — — Enlace Verde Discontinuo:&lt;/b&gt; Túnel VPN WireGuard Roadwarrior (ChaCha20-Poly1305 + RADIUS MFA)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding: 3px 0;&quot;&gt;&lt;b&gt;——— Enlace Negro Grueso:&lt;/b&gt; Trunk 802.1Q (VLANs 10, 20, 30, 40, 50, 60, 70, 99)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding: 3px 0;&quot;&gt;&lt;b&gt;——— Enlace Gris Fino:&lt;/b&gt; Enlace Ethernet UTP Cat 6A / PoE+ 802.3at (Acceso 1 Gbps)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding: 3px 0;&quot;&gt;&lt;b&gt;Segmentación L3:&lt;/b&gt; Enrutamiento Inter-VLAN en Core L3 SW-CORE-BIO + DHCP Relay a SRV-DC01&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="110" y="980" width="420" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="box_vlsm" parent="1" style="rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.2;html=1;fontFamily=Arial;verticalAlign=top;align=left;spacingLeft=15;spacingTop=10;" value="&lt;b style=&quot;font-size: 11px; color: #1E293B;&quot;&gt;RESUMEN DE SUBNETTING VLSM CORPORATIVO&lt;/b&gt;&lt;br&gt;&lt;hr style=&quot;border: 0.5px solid #E2E8F0; margin: 4px 0;&quot;&gt;&lt;table style=&quot;font-size: 8.5px; color: #334155; width: 100%; border-collapse: collapse;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;text-align: left; padding: 2px;&quot;&gt;Sede / Función&lt;/th&gt;&lt;th style=&quot;text-align: left; padding: 2px;&quot;&gt;Red Asignada&lt;/th&gt;&lt;th style=&quot;text-align: left; padding: 2px;&quot;&gt;GW / Core&lt;/th&gt;&lt;th style=&quot;text-align: left; padding: 2px;&quot;&gt;Capacidad&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;Sede Bilbao (Hub)&lt;/td&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;&lt;b&gt;10.10.0.0/16&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;10.10.X.1&lt;/td&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;75 Empl. + CPD&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;Sede Barakaldo (Spoke)&lt;/td&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;&lt;b&gt;10.20.0.0/16&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;10.20.X.1&lt;/td&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;30 Empleados&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;Sede Getxo (Spoke)&lt;/td&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;&lt;b&gt;10.30.0.0/16&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;10.30.X.1&lt;/td&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;25 Empleados&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;Sede Durango (Spoke)&lt;/td&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;&lt;b&gt;10.40.0.0/16&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;10.40.X.1&lt;/td&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;20 Empleados&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;Pool VPN Teletrabajo&lt;/td&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;&lt;b&gt;10.10.250.0/26&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;10.10.250.1&lt;/td&gt;&lt;td style=&quot;padding: 2px;&quot;&gt;62 Clientes&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="550" y="980" width="480" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="cont_barakaldo" parent="1" style="rounded=1;arcSize=4;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;dashed=1;dashPattern=6 4;html=1;fontFamily=Arial;verticalAlign=top;align=left;spacingLeft=15;spacingTop=10;fontColor=#1E293B;fontSize=13;fontStyle=1;" value="SEDE PERIFÉRICA BARAKALDO (SPOKE) — 10.20.0.0/16 (30 Empleados | Rack Mural 12U | SAI 1000VA)" vertex="1">
+          <mxGeometry x="1160" y="210" width="980" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="fw_barakaldo" parent="1" style="shape=mxgraph.cisco.security.firewall;html=1;pointerEvents=1;dashed=0;fillColor=#B85450;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=10;fontStyle=1;" value="FW-BAR-01&lt;br&gt;&lt;span style=&quot;font-size: 8.5px; font-weight: normal; color: #334155;&quot;&gt;Gateway: &lt;b&gt;10.20.X.1&lt;/b&gt;&lt;br&gt;IPsec Endpoint Spoke&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1200" y="325" width="50" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_barakaldo" parent="1" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=10;fontStyle=1;" value="SW-BAR-01 (PoE+)&lt;br&gt;&lt;span style=&quot;font-size: 8.5px; font-weight: normal; color: #475569;&quot;&gt;VLAN 10: &lt;b&gt;10.20.1.146&lt;/b&gt;&lt;br&gt;Troncal 802.1Q + Puertos PoE+&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1390" y="338" width="65" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_barakaldo_fw_sw" parent="1" style="strokeWidth=2.5;strokeColor=#1E293B;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#1E293B;" value="802.1Q Trunk" edge="1" source="fw_barakaldo" target="sw_barakaldo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vpn_wan_barakaldo" parent="1" style="edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=6 4;strokeWidth=2;strokeColor=#B85450;endArrow=block;endFill=1;endSize=4;html=1;fontFamily=Arial;fontSize=9;fontColor=#B85450;entryX=0;entryY=0.5;" value="IPsec IKEv2" edge="1" source="cloud_wan" target="fw_barakaldo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1125" y="140" />
+              <mxPoint x="1125" y="355" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pc_clinica_bar" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 60 Clínica&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.20.0.0/25&lt;/b&gt; (19 PCs)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1580" y="275" width="50" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_pc_clinica_bar" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_barakaldo" target="pc_clinica_bar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_recep_bar" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 50 Recepción&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.20.1.64/27&lt;/b&gt; (4 PCs + Print)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1780" y="275" width="50" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_pc_recep_bar" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_barakaldo" target="pc_recep_bar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_admin_bar" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 40 Admin&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.20.1.96/27&lt;/b&gt; (3 PCs)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1980" y="275" width="50" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_pc_admin_bar" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_barakaldo" target="pc_admin_bar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop_dir_bar" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.laptop;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 30 Dirección&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.20.1.128/28&lt;/b&gt; (4 Port.)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1680" y="410" width="50" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_laptop_dir_bar" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_barakaldo" target="laptop_dir_bar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phone_ap_bar" parent="1" style="shape=mxgraph.cisco.misc.ip_phone;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 70 Med / 99 Wi-Fi&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;.1.0/26 &amp;amp; .0.128/25&lt;/b&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1880" y="410" width="50" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_phone_ap_bar" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_barakaldo" target="phone_ap_bar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cont_getxo" parent="1" style="rounded=1;arcSize=4;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;dashed=1;dashPattern=6 4;html=1;fontFamily=Arial;verticalAlign=top;align=left;spacingLeft=15;spacingTop=10;fontColor=#1E293B;fontSize=13;fontStyle=1;" value="SEDE PERIFÉRICA GETXO (SPOKE) — 10.30.0.0/16 (25 Empleados | Rack Mural 12U | SAI 1000VA)" vertex="1">
+          <mxGeometry x="1160" y="580" width="980" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="fw_getxo" parent="1" style="shape=mxgraph.cisco.security.firewall;html=1;pointerEvents=1;dashed=0;fillColor=#B85450;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=10;fontStyle=1;" value="FW-GET-01&lt;br&gt;&lt;span style=&quot;font-size: 8.5px; font-weight: normal; color: #334155;&quot;&gt;Gateway: &lt;b&gt;10.30.X.1&lt;/b&gt;&lt;br&gt;IPsec Endpoint Spoke&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1200" y="695" width="50" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_getxo" parent="1" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=10;fontStyle=1;" value="SW-GET-01 (PoE+)&lt;br&gt;&lt;span style=&quot;font-size: 8.5px; font-weight: normal; color: #475569;&quot;&gt;VLAN 10: &lt;b&gt;10.30.1.146&lt;/b&gt;&lt;br&gt;Troncal 802.1Q + Puertos PoE+&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1390" y="708" width="65" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_getxo_fw_sw" parent="1" style="strokeWidth=2.5;strokeColor=#1E293B;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#1E293B;" value="802.1Q Trunk" edge="1" source="fw_getxo" target="sw_getxo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vpn_wan_getxo" parent="1" style="edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=6 4;strokeWidth=2;strokeColor=#B85450;endArrow=block;endFill=1;endSize=4;html=1;fontFamily=Arial;fontSize=9;fontColor=#B85450;entryX=0;entryY=0.5;" value="IPsec IKEv2" edge="1" source="cloud_wan" target="fw_getxo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1110" y="140" />
+              <mxPoint x="1110" y="725" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pc_clinica_gtx" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 60 Clínica&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.30.0.0/25&lt;/b&gt; (17 PCs)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1580" y="645" width="50" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_pc_clinica_gtx" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_getxo" target="pc_clinica_gtx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_recep_gtx" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 50 Recepción&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.30.1.64/27&lt;/b&gt; (4 PCs + Print)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1780" y="645" width="50" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_pc_recep_gtx" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_getxo" target="pc_recep_gtx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_admin_gtx" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 40 Admin&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.30.1.96/27&lt;/b&gt; (3 PCs)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1980" y="645" width="50" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_pc_admin_gtx" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_getxo" target="pc_admin_gtx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop_dir_gtx" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.laptop;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 30 Dirección&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.30.1.128/28&lt;/b&gt; (1 Port.)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1680" y="780" width="50" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_laptop_dir_gtx" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_getxo" target="laptop_dir_gtx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phone_ap_gtx" parent="1" style="shape=mxgraph.cisco.misc.ip_phone;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 70 Med / 99 Wi-Fi&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;.1.0/26 &amp;amp; .0.128/25&lt;/b&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1880" y="780" width="50" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_phone_ap_gtx" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_getxo" target="phone_ap_gtx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cont_durango" parent="1" style="rounded=1;arcSize=4;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;dashed=1;dashPattern=6 4;html=1;fontFamily=Arial;verticalAlign=top;align=left;spacingLeft=15;spacingTop=10;fontColor=#1E293B;fontSize=13;fontStyle=1;" value="SEDE PERIFÉRICA DURANGO (SPOKE) — 10.40.0.0/16 (20 Empleados | Rack Mural 12U | SAI 1000VA)" vertex="1">
+          <mxGeometry x="1160" y="950" width="980" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="fw_durango" parent="1" style="shape=mxgraph.cisco.security.firewall;html=1;pointerEvents=1;dashed=0;fillColor=#B85450;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=10;fontStyle=1;" value="FW-DUR-01&lt;br&gt;&lt;span style=&quot;font-size: 8.5px; font-weight: normal; color: #334155;&quot;&gt;Gateway: &lt;b&gt;10.40.X.1&lt;/b&gt;&lt;br&gt;IPsec Endpoint Spoke&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1200" y="1065" width="50" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_durango" parent="1" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=10;fontStyle=1;" value="SW-DUR-01 (PoE+)&lt;br&gt;&lt;span style=&quot;font-size: 8.5px; font-weight: normal; color: #475569;&quot;&gt;VLAN 10: &lt;b&gt;10.40.1.146&lt;/b&gt;&lt;br&gt;Troncal 802.1Q + Puertos PoE+&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1390" y="1078" width="65" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_durango_fw_sw" parent="1" style="strokeWidth=2.5;strokeColor=#1E293B;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#1E293B;" value="802.1Q Trunk" edge="1" source="fw_durango" target="sw_durango">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vpn_wan_durango" parent="1" style="edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=6 4;strokeWidth=2;strokeColor=#B85450;endArrow=block;endFill=1;endSize=4;html=1;fontFamily=Arial;fontSize=9;fontColor=#B85450;entryX=0;entryY=0.5;" value="IPsec IKEv2" edge="1" source="cloud_wan" target="fw_durango">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1095" y="140" />
+              <mxPoint x="1095" y="1095" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pc_clinica_dur" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 60 Clínica&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.40.0.0/25&lt;/b&gt; (14 PCs)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1580" y="1015" width="50" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_pc_clinica_dur" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_durango" target="pc_clinica_dur">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_recep_dur" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 50 Recepción&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.40.1.64/27&lt;/b&gt; (3 PCs + Print)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1780" y="1015" width="50" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_pc_recep_dur" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_durango" target="pc_recep_dur">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_admin_dur" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.pc;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 40 Admin&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.40.1.96/27&lt;/b&gt; (2 PCs)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1980" y="1015" width="50" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_pc_admin_dur" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_durango" target="pc_admin_dur">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop_dir_dur" parent="1" style="shape=mxgraph.cisco.computers_and_peripherals.laptop;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 30 Dirección&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;10.40.1.128/28&lt;/b&gt; (1 Port.)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1680" y="1150" width="50" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_laptop_dir_dur" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_durango" target="laptop_dir_dur">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="phone_ap_dur" parent="1" style="shape=mxgraph.cisco.misc.ip_phone;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;fontSize=9;" value="VLAN 70 Med / 99 Wi-Fi&lt;br&gt;&lt;span style=&quot;font-size: 8px; font-weight: normal; color: #475569;&quot;&gt;&lt;b&gt;.1.0/26 &amp;amp; .0.128/25&lt;/b&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry x="1880" y="1150" width="50" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_phone_ap_dur" parent="1" style="edgeStyle=none;strokeWidth=1.5;strokeColor=#475569;endArrow=none;html=1;fontFamily=Arial;fontSize=9;fontColor=#475569;" value="" edge="1" source="sw_durango" target="phone_ap_dur">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
