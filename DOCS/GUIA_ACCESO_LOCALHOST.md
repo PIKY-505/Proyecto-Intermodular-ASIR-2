@@ -76,17 +76,17 @@ docker network rm rehabia_infra_vlan20_servers rehabia_infra_vlan30_direccion re
 ```
 
 #### 2.8. Comando NUKE para los Volúmenes Persistentes del Proyecto
-Borrado forzoso e irreversible de los 8 volúmenes de almacenamiento de datos del entorno:
+Borrado forzoso e irreversible de los volúmenes de almacenamiento de datos del entorno:
 
 ```bash
-docker volume rm rehabia_infra_backup_cloud_eu rehabia_infra_backup_raid5_repo rehabia_infra_dhcp_leases rehabia_infra_ldap_config rehabia_infra_ldap_data rehabia_infra_pg_data rehabia_infra_smb_shares rehabia_infra_vpn_data
+docker volume rm rehabia_infra_backup_cloud_eu rehabia_infra_backup_raid5_repo rehabia_infra_dhcp_leases rehabia_infra_ldap_config rehabia_infra_ldap_config_v2 rehabia_infra_ldap_data rehabia_infra_ldap_data_v2 rehabia_infra_pg_data rehabia_infra_smb_shares rehabia_infra_vpn_data 2>/dev/null || true
 ```
 
 #### 2.9. Comando NUKE TOTAL (Contenedores, Redes y Volúmenes en 1 Línea)
 Instrucción combinada de purga absoluta para erradicar completamente el despliegue del sistema anfitrión sin afectar a otros contenedores externos:
 
 ```bash
-docker rm -f client-vlan50-recepcion client-vlan60-clinica srv-bkp01 srv-fw01-ngfw srv-dc01-dhcp srv-db-adminer srv-db01-sgbd srv-web01-portal srv-dc01-ldap srv-fs01-smb srv-mon01-logs srv-dc01-dns srv-vpn-gw client-vlan99-guest 2>/dev/null; docker network rm rehabia_infra_vlan20_servers rehabia_infra_vlan30_direccion rehabia_infra_vlan40_admin rehabia_infra_vlan50_recepcion rehabia_infra_vlan60_clinica rehabia_infra_vlan70_iot_med rehabia_infra_vlan99_guest rehabia_infra_vpn_roadwarrior 2>/dev/null; docker volume rm rehabia_infra_backup_cloud_eu rehabia_infra_backup_raid5_repo rehabia_infra_dhcp_leases rehabia_infra_ldap_config rehabia_infra_ldap_data rehabia_infra_pg_data rehabia_infra_smb_shares rehabia_infra_vpn_data 2>/dev/null
+docker rm -f client-vlan50-recepcion client-vlan60-clinica srv-bkp01 srv-fw01-ngfw srv-dc01-dhcp srv-db-adminer srv-db01-sgbd srv-web01-portal srv-dc01-ldap srv-fs01-smb srv-mon01-logs srv-dc01-dns srv-vpn-gw client-vlan99-guest 2>/dev/null; docker network rm rehabia_infra_vlan20_servers rehabia_infra_vlan30_direccion rehabia_infra_vlan40_admin rehabia_infra_vlan50_recepcion rehabia_infra_vlan60_clinica rehabia_infra_vlan70_iot_med rehabia_infra_vlan99_guest rehabia_infra_vpn_roadwarrior 2>/dev/null; docker volume rm rehabia_infra_backup_cloud_eu rehabia_infra_backup_raid5_repo rehabia_infra_dhcp_leases rehabia_infra_ldap_config rehabia_infra_ldap_config_v2 rehabia_infra_ldap_data rehabia_infra_ldap_data_v2 rehabia_infra_pg_data rehabia_infra_smb_shares rehabia_infra_vpn_data 2>/dev/null || true
 ```
 
 ### 3. Matriz Resumen de Consolas Web Locales

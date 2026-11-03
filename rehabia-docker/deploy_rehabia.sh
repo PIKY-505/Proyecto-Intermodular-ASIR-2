@@ -33,13 +33,23 @@ compose config --quiet
 
 # 3. Habilitar reenvío de paquetes IPv4 y módulos de red en el host
 echo "[+] Habilitando net.ipv4.ip_forward=1 y módulos iptables/wireguard..."
-sudo sysctl -w net.ipv4.ip_forward=1 >/dev/null
-sudo sysctl -w net.bridge.bridge-nf-call-iptables=0 >/dev/null 2>&1 || true
-sudo sysctl -w net.bridge.bridge-nf-call-ip6tables=0 >/dev/null 2>&1 || true
-sudo sysctl -w net.bridge.bridge-nf-call-arptables=0 >/dev/null 2>&1 || true
-sudo modprobe iptable_nat 2>/dev/null || true
-sudo modprobe ip_tables 2>/dev/null || true
-sudo modprobe wireguard 2>/dev/null || true
+if [ "$(id -u)" -eq 0 ]; then
+    sysctl -w net.ipv4.ip_forward=1 >/dev/null 2>&1 || true
+    sysctl -w net.bridge.bridge-nf-call-iptables=0 >/dev/null 2>&1 || true
+    sysctl -w net.bridge.bridge-nf-call-ip6tables=0 >/dev/null 2>&1 || true
+    sysctl -w net.bridge.bridge-nf-call-arptables=0 >/dev/null 2>&1 || true
+    modprobe iptable_nat 2>/dev/null || true
+    modprobe ip_tables 2>/dev/null || true
+    modprobe wireguard 2>/dev/null || true
+elif sudo -n true 2>/dev/null; then
+    sudo -n sysctl -w net.ipv4.ip_forward=1 >/dev/null 2>&1 || true
+    sudo -n sysctl -w net.bridge.bridge-nf-call-iptables=0 >/dev/null 2>&1 || true
+    sudo -n sysctl -w net.bridge.bridge-nf-call-ip6tables=0 >/dev/null 2>&1 || true
+    sudo -n sysctl -w net.bridge.bridge-nf-call-arptables=0 >/dev/null 2>&1 || true
+    sudo -n modprobe iptable_nat 2>/dev/null || true
+    sudo -n modprobe ip_tables 2>/dev/null || true
+    sudo -n modprobe wireguard 2>/dev/null || true
+fi
 
 # 4. Asegurar permisos de ejecución en todos los entrypoints y compatibilidad SELinux
 echo "[+] Configurando permisos y contexto SELinux en ficheros de configuración..."
