@@ -169,7 +169,7 @@ Las modificaciones solventan fallos críticos de orquestación, colisiones de di
 
 | Servicio | URL Localhost | Puerto | Contenedor | Propósito y Credenciales |
 | :--- | :--- | :--- | :--- | :--- |
-| **Portal Intranet Corporativo** | `http://localhost` | `80/TCP` | `srv-web01-portal` | Dashboard central con estado de los 15 nodos y enlaces directos. |
+| **Portal Intranet Corporativo** | `http://localhost:8082` | `8082/TCP` | `srv-web01-portal` | Dashboard central con estado de los 14 nodos y enlaces directos (también en `http://10.10.1.170`). |
 | **Visor de Logs y Auditoría** | `http://localhost:8080` | `8080/TCP` | `srv-mon01-logs` | Monitorización Dozzle en tiempo real de contenedores. |
 | **Gestor Visual SGBD (Adminer)** | `http://localhost:8081` | `8081/TCP` | `srv-db-adminer` | Explorador gráfico PostgreSQL (`postgres_admin` / `rehabia_db`). |
 | **Panel VPN WireGuard (wg-easy)** | `http://localhost:51821` | `51821/TCP` | `srv-vpn-gw` | Gestión de clientes VPN (Clave: `Rehabia_VPN_2026!`). |
@@ -248,3 +248,11 @@ Con base en la auditoría técnica del despliegue en entorno Raspberry Pi OS (De
 ### 9.7. Verificación Rigurosa y Determinista de la Batería del Tribunal
 - **Archivo Modificado:** [`scripts/run_pruebas_tribunal.sh`](/rehabia-docker/scripts/run_pruebas_tribunal.sh).
 - **Modificaciones:** Se reemplazó el uso indiscriminado de terminadores `|| true` y validaciones cosméticas. Cada prueba (`PRB-01` a `PRB-11`) ahora comprueba rigurosamente el código de salida de los comandos, analiza las cadenas de error esperadas (`permission denied`, `NT_STATUS_ACCESS_DENIED`, etc.) y sólo imprime el estado de prueba superada cuando la aserción técnica se cumple formalmente.
+
+### 9.8. Reasignación de Puerto Host para Portal Intranet Nginx (`8082:80`)
+- **Archivos Modificados:** [`docker-compose.yml`](/rehabia-docker/docker-compose.yml), [`config/web/html/index.html`](/rehabia-docker/config/web/html/index.html), [`deploy_rehabia.sh`](/rehabia-docker/deploy_rehabia.sh), [`config/dns/zones/db.rehabia.internal`](/rehabia-docker/config/dns/zones/db.rehabia.internal) y [`config/dns/zones/db.10.10`](/rehabia-docker/config/dns/zones/db.10.10).
+- **Problema Detectado:** Al publicar `srv-web01-portal` bajo la regla `80:80`, Docker proxy vinculaba el puerto 80 sobre `0.0.0.0` (todas las interfaces del anfitrión). En equipos con redes adicionales (tales como la pasarela `172.23.0.1` del proyecto `talltech_net`), cualquier acceso HTTP entrante por el puerto 80 estándar era interceptado indebidamente por el portal de Rehabia.
+- **Solución Implementada:**
+  1. Se modificó el mapeo a `8082:80`, liberando por completo el puerto 80 del anfitrión para evitar colisiones entre proyectos.
+  2. Se mantuvo la escucha nativa en el puerto 80 dentro del segmento aislado VLAN 20, habilitando el acceso directo mediante la IP dedicada corporativa: `http://10.10.1.170`.
+  3. Se declararon los registros DNS directos (`srv-web01.rehabia.internal`, CNAME `intranet.rehabia.internal`) e inversos PTR (`170.1.10.10.in-addr.arpa`) en BIND9.

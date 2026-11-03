@@ -129,8 +129,9 @@ A continuación se indican los comandos más útiles para verificar el estado de
 **Sí, es totalmente viable mediante línea de comandos (CLI):**
 - Se pueden realizar peticiones de prueba inmediatas con `curl`:
   ```bash
-  # Probar el portal web:
-  curl -I http://localhost:80
+  # Probar el portal web (puerto 8082 o IP fija 10.10.1.170):
+  curl -I http://localhost:8082
+  curl -I http://10.10.1.170
 
   # Probar el visor de logs:
   curl -I http://localhost:8080
@@ -141,7 +142,7 @@ A continuación se indican los comandos más útiles para verificar el estado de
 - Si se desea navegar interactivamente desde la consola de la Raspberry Pi, se puede instalar un navegador web de texto:
   ```bash
   sudo apt install lynx -y
-  lynx http://localhost:80
+  lynx http://localhost:8082
   ```
 
 ### 6.3. Las Dos Formas Cómodas de Abrir las Webs desde tu Portátil / PC
@@ -164,10 +165,11 @@ Para ver los paneles web con gráficos completos, botones y ratón, se accede de
 Si prefieres escribir `localhost` en el navegador de tu portátil como si la Raspberry Pi estuviese dentro de tu propio ordenador:
 1. Desde el terminal de tu portátil, abre la conexión SSH creando un túnel de puertos:
    ```bash
-   ssh -L 8080:localhost:8080 -L 8081:localhost:8081 -L 51821:localhost:51821 rehabia@<IP_RPI>
+   ssh -L 8082:localhost:8082 -L 8080:localhost:8080 -L 8081:localhost:8081 -L 51821:localhost:51821 rehabia@<IP_RPI>
    ```
 2. Mantén esa ventana de terminal abierta.
 3. Abre el navegador de tu portátil y escribe:
+   - `http://localhost:8082` &rarr; Se abrirá el Portal Web de la Raspberry Pi.
    - `http://localhost:8080` &rarr; Se abrirá el Dozzle de la Raspberry Pi.
    - `http://localhost:8081` &rarr; Se abrirá el Adminer de la Raspberry Pi.
    - `http://localhost:51821` &rarr; Se abrirá el WireGuard de la Raspberry Pi.

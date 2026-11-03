@@ -95,7 +95,7 @@ A continuación se detalla la matriz de consolas accesibles mediante navegador w
 
 | Plataforma Web | URL de Acceso Local | Puerto Host | Mecanismo de Autenticación | Credenciales Requeridas |
 | :--- | :--- | :--- | :--- | :--- |
-| **Portal Central Intranet** | [http://localhost](http://localhost) | `80/TCP` | Acceso Abierto Corporativo | Sin autenticación |
+| **Portal Central Intranet** | [http://localhost:8082](http://localhost:8082) ó [http://10.10.1.170](http://10.10.1.170) | `8082/TCP` (Host) / `80/TCP` (VLAN 20) | Acceso Abierto Corporativo | Sin autenticación |
 | **Visor de Logs en Vivo (Dozzle)** | [http://localhost:8080](http://localhost:8080) | `8080/TCP` | Comunicación Unix Socket | Sin autenticación |
 | **Gestor Visual SGBD (Adminer)** | [http://localhost:8081](http://localhost:8081) | `8081/TCP` | Autenticación PostgreSQL / RBAC | *Véase tabla de roles en § 4.3* |
 | **Panel VPN WireGuard (wg-easy)** | [http://localhost:51821](http://localhost:51821) | `51821/TCP` | Criptografía Web Bcrypt | **Contraseña:** `Rehabia_VPN_2026!` |
@@ -104,9 +104,11 @@ A continuación se detalla la matriz de consolas accesibles mediante navegador w
 
 ### 4. Guía Detallada y Comprensión de las Interfaces Web
 
-#### 4.1. Portal Central Intranet de la Clínica (`http://localhost`)
-- **Contenedor Responsable:** [`srv-web01-portal`](/rehabia-docker/docker-compose.yml#L254) (Nginx sobre Alpine Linux).
-- **URL:** [http://localhost](http://localhost) o [http://localhost:80](http://localhost:80).
+#### 4.1. Portal Central Intranet de la Clínica (`http://localhost:8082` ó `http://10.10.1.170`)
+- **Contenedor Responsable:** [`srv-web01-portal`](/rehabia-docker/docker-compose.yml#L278) (Nginx sobre Alpine Linux).
+- **URL Host:** [http://localhost:8082](http://localhost:8082).
+- **URL IP Dedicada:** [http://10.10.1.170](http://10.10.1.170) (puerto 80 nativo dentro del segmento VLAN 20).
+- **Propósito del Mapeo 8082:** Evita la colisión con el puerto 80 del anfitrión y con pasarelas de red virtuales externas (como `talltech_net`).
 - **Interpretación de la Interfaz:**
   1. **Encabezado y Estado del Sistema:** Presenta la identidad corporativa y un resumen visual del estado de salud de los 14 contenedores de la infraestructura.
   2. **Panel de Enlaces Rápidos:** Botones de acceso directo a los servicios de gestión técnica (Monitor Dozzle, Gestor Adminer y Servidor WireGuard).

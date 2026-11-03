@@ -91,7 +91,7 @@ compose ps
 echo ""
 echo "============================================================================"
 echo "  INFRAESTRUCTURA OPERATIVA.                                                "
-echo "  - Portal Web Intranet Corporativo: http://localhost                       "
+echo "  - Portal Web Intranet Corporativo: http://localhost:8082 o http://10.10.1.170"
 echo "  - Visor de Logs en vivo (SRV-MON01): http://localhost:8080                "
 echo "  - Gestor Visual SGBD PostgreSQL (Adminer): http://localhost:8081          "
 echo "  - Panel VPN WireGuard (SRV-VPN-GW): http://localhost:51821                "

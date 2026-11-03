@@ -158,7 +158,7 @@ cd rehabia-docker
 El script compila las imágenes necesarias, valida los entornos, genera la configuración de red y levanta los 14 contenedores de la infraestructura.
 
 #### 7.3. URLs y Puntos de Acceso en Localhost
-* **Portal Intranet de Bienvenida:** [http://localhost](http://localhost)
+* **Portal Intranet de Bienvenida:** [http://localhost:8082](http://localhost:8082) o directamente por su IP corporativa [http://10.10.1.170](http://10.10.1.170)
 * **Consola de Logs en Vivo (Dozzle / SRV-MON01):** [http://localhost:8080](http://localhost:8080)
 * **Administrador Web de Base de Datos (Adminer):** [http://localhost:8081](http://localhost:8081)
 * **Panel de Control VPN WireGuard (SRV-VPN-GW):** [http://localhost:51821](http://localhost:51821) *(Contraseña: `Rehabia_VPN_2026!`)*

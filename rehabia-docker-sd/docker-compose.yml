@@ -281,7 +281,7 @@ services:
     hostname: intranet.rehabia.internal
     restart: unless-stopped
     ports:
-      - "80:80"
+      - "8082:80"
     volumes:
       - ./config/web/html:/usr/share/nginx/html:ro,z
     networks:
