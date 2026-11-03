@@ -9,7 +9,7 @@
 
 El presente documento constituye el manual técnico formal para el despliegue, operación, visualización web y control del ciclo de vida de los servicios de la **Clínica Rehabia**, alojados en la ruta consolidada del sistema anfitrión:
 
-[`/home/raven/NEST/FP/2º/PI/PI 1/MAKA/rehabia-docker/docs/`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docs/) (con despliegue ejecutable en [`/home/raven/NEST/FP/2º/PI/PI 1/MAKA/rehabia-docker/`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/)).
+[`/home/raven/NEST/FP/2º/PI/PI 1/MAKA/DOCS/`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/DOCS/) (con despliegue ejecutable en [`/home/raven/NEST/FP/2º/PI/PI 1/MAKA/rehabia-docker/`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/)).
 
 Se proporciona la relación pormenorizada de puntos de enlace locales (`localhost`), puertos expuestos, mecanismos de autenticación, credenciales departamentales y las pautas técnicas necesarias para interpretar la información presentada en cada plataforma. Asimismo, se incorporan las instrucciones operativas para el apagado, purga y eliminación completa de contenedores Docker.
 

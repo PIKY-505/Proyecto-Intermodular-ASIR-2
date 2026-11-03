@@ -130,7 +130,7 @@ Estructura de archivos desplegada:
 │   ├── postgres/                     # Esquema 3FN (16 tablas), RBAC y seed
 │   ├── samba/                        # Fichero smb.conf y permisos POSIX
 │   └── web/                          # Código del Portal Web Intranet
-├── docs/                             # Documentación técnica y manuales
+├── DOCS/                             # Repositorio centralizado de documentación y manuales
 │   ├── GUIA_ACCESO_LOCALHOST.md      # Guía de servicios locales y comandos NUKE
 │   ├── REGISTRO_CAMBIOS_DESPLIEGUE.md# Bitácora histórica de resolución de incidencias
 │   └── MANUAL_DESPLIEGUE_USB_RPI.md  # Este manual
