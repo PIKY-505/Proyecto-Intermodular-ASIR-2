@@ -10,7 +10,7 @@ Las modificaciones solventan fallos críticos de orquestación, colisiones de di
 ## 2. Modificaciones en el Fichero de Orquestación (`docker-compose.yml`)
 
 ### 2.1. Reasignación de Puertos de Enlace DNS Externo
-- **Archivo Afectado:** [`docker-compose.yml`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml#L51-L53) (Servicio `srv-dc01-dns`).
+- **Archivo Afectado:** [`docker-compose.yml`](/rehabia-docker/docker-compose.yml#L51-L53) (Servicio `srv-dc01-dns`).
 - **Estado Original:**
   ```yaml
   ports:
@@ -26,13 +26,13 @@ Las modificaciones solventan fallos críticos de orquestación, colisiones de di
 - **Justificación Técnica:** El puerto host `5353/UDP` se encuentra reservado por el estándar mDNS (Multicast DNS) y es ocupado por servicios del sistema anfitrión (Spotify y Chrome), produciendo el error `bind: address already in use`. La migración al puerto `5354` permite la verificación externa del servicio BIND9 sin perturbar el puerto estándar `53/UDP` interno en la VLAN 20 (`10.10.1.162`).
 
 ### 2.2. Etiquetado y Banderas de Compatibilidad SELinux en Volúmenes
-- **Archivo Afectado:** [`docker-compose.yml`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml) (Servicios `srv-fw01-ngfw`, `srv-dc01-dns`, `srv-dc01-dhcp`, `srv-dc01-ldap`, `srv-db01-sgbd`, `srv-fs01-smb`, `srv-bkp01`).
+- **Archivo Afectado:** [`docker-compose.yml`](/rehabia-docker/docker-compose.yml) (Servicios `srv-fw01-ngfw`, `srv-dc01-dns`, `srv-dc01-dhcp`, `srv-dc01-ldap`, `srv-db01-sgbd`, `srv-fs01-smb`, `srv-bkp01`).
 - **Estado Original:** Montajes simples de volumen sin modificadores de seguridad SELinux.
 - **Estado Modificado:** Adición de las banderas `:ro,z` y `:rw,z` en todos los enlaces de ficheros y directorios locales.
 - **Justificación Técnica:** En distribuciones con SELinux en modo restrictivo (*Enforcing*), los procesos que se ejecutan bajo usuarios no privilegiados (UID `70` para PostgreSQL, UID `101` para BIND9) sufren denegación de acceso DAC/MAC al no poseer el contexto `container_file_t`. La bandera `z` instruye al demonio Docker a aplicar y compartir el contexto de seguridad necesario.
 
 ### 2.3. Corrección de Arquitectura y Nivel de Registro en OpenLDAP
-- **Archivo Afectado:** [`docker-compose.yml`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml#L85-L108) (Servicio `srv-dc01-ldap`).
+- **Archivo Afectado:** [`docker-compose.yml`](/rehabia-docker/docker-compose.yml#L85-L108) (Servicio `srv-dc01-ldap`).
 - **Estado Original:**
   ```yaml
   platform: linux/arm64
@@ -45,7 +45,7 @@ Las modificaciones solventan fallos críticos de orquestación, colisiones de di
 - **Justificación Técnica:** La directiva `platform: linux/arm64` forzaba emulación QEMU en sistemas anfitriones x86_64, degradando el rendimiento. Asimismo, la imagen `osixia/openldap:1.5.0` rechaza el valor `stats` para el argumento `-l/--loglevel` (únicamente admite `none`, `error`, `warning`, `info`, `debug`, `trace`), provocando la terminación inmediata del contenedor.
 
 ### 2.4. Exención de Etiquetado de Seguridad en el Acceso al Socket de Docker
-- **Archivo Afectado:** [`docker-compose.yml`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml#L228-L230) (Servicio `srv-mon01-logs`).
+- **Archivo Afectado:** [`docker-compose.yml`](/rehabia-docker/docker-compose.yml#L228-L230) (Servicio `srv-mon01-logs`).
 - **Estado Original:** Servicio sin directiva `security_opt`.
 - **Estado Modificado:**
   ```yaml
@@ -55,7 +55,7 @@ Las modificaciones solventan fallos críticos de orquestación, colisiones de di
 - **Justificación Técnica:** El visor de registros Dozzle requiere comunicación directa con el socket de control de Docker (`/var/run/docker.sock`). Bajo SELinux *Enforcing*, el acceso era bloqueado. La desactivación del confinamiento de etiqueta para este contenedor permite la captura en vivo de las trazas de auditoría.
 
 ### 2.5. Resolución de Conflicto de Direccionamiento IP en Pasarela VPN WireGuard
-- **Archivo Afectado:** [`docker-compose.yml`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml#L190-L220) (Servicio `srv-vpn-gw`) y Red `vpn_roadwarrior`.
+- **Archivo Afectado:** [`docker-compose.yml`](/rehabia-docker/docker-compose.yml#L190-L220) (Servicio `srv-vpn-gw`) y Red `vpn_roadwarrior`.
 - **Estado Original:** La red puente `vpn_roadwarrior` utilizaba la subred `10.10.250.0/24` con puerta de enlace `10.10.250.1` e IP de contenedor `10.10.250.2`. Al inicializarse `wg-easy`, el túnel `wg0` reclamaba `10.10.250.1/24`, provocando una colisión directa con la interfaz de enlace del anfitrión y reseteando las conexiones TCP entrantes al panel web (`http://localhost:51821`).
 - **Estado Modificado:** 
   1. Se reasignó la red de tránsito `vpn_roadwarrior` al segmento `10.10.251.0/24` (gateway `10.10.251.1`, contenedor `10.10.251.2`, interfaz cortafuegos `10.10.251.254`).
@@ -64,14 +64,14 @@ Las modificaciones solventan fallos críticos de orquestación, colisiones de di
 - **Justificación Técnica:** Erradica la colisión de capa 3 entre el adaptador virtual `eth0` y la interfaz criptográfica `wg0`, permitiendo el acceso ininterrumpido a la interfaz web de gestión en `http://localhost:51821`.
 
 ### 2.6. Incorporación de Nuevos Servicios Web (Portal Intranet y Adminer SGBD)
-- **Archivo Afectado:** [`docker-compose.yml`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml#L238-L270) (Servicios `srv-web01-portal` y `srv-db-adminer`).
+- **Archivo Afectado:** [`docker-compose.yml`](/rehabia-docker/docker-compose.yml#L238-L270) (Servicios `srv-web01-portal` y `srv-db-adminer`).
 - **Estado Original:** Solo existían publicados los servicios de registro Dozzle y pasarela WireGuard.
 - **Estado Modificado:** 
   1. Se incorporó `srv-web01-portal` (Nginx en puerto 80) para proporcionar un cuadro de mando corporativo con enlaces a todas las consolas web y documentación interactiva.
   2. Se incorporó `srv-db-adminer` (Adminer en puerto 8081) conectado directamente a `srv-db01-sgbd` (`10.10.1.165:5432`) para visualización y gestión relacional de las 16 tablas relacionales.
 
 ### 2.7. Enrutamiento Híbrido y Acceso WAN en Nodos Cliente de Prueba
-- **Archivo Afectado:** [`docker-compose.yml`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml#L272-L320) (Servicios `client-vlan99-guest`, `client-vlan50-recepcion`, `client-vlan60-clinica`).
+- **Archivo Afectado:** [`docker-compose.yml`](/rehabia-docker/docker-compose.yml#L272-L320) (Servicios `client-vlan99-guest`, `client-vlan50-recepcion`, `client-vlan60-clinica`).
 - **Estado Original:** Sustitución de la puerta de enlace por defecto (`ip route replace default via <fw_ip>`) antes de la instalación de paquetes.
 - **Estado Modificado:** Conservación de la ruta predeterminada de salida a Internet y configuración de rutas estáticas específicas para las subredes corporativas hacia la IP de interfaz del cortafuegos (`srv-fw01-ngfw`).
 - **Justificación Técnica:** El cortafuegos perimetral actúa como enrutador entre VLANs corporativas sin traslación NAT hacia redes públicas externas. Reemplazar la ruta predeterminada impedía la descarga de paquetes en Alpine (`nmap`, `psql`, `smbclient`, `ldapsearch`).
@@ -80,7 +80,7 @@ Las modificaciones solventan fallos críticos de orquestación, colisiones de di
 
 ## 3. Modificaciones en Scripts de Despliegue (`deploy_rehabia.sh`)
 
-- **Archivo Afectado:** [`deploy_rehabia.sh`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/deploy_rehabia.sh).
+- **Archivo Afectado:** [`deploy_rehabia.sh`](/rehabia-docker/deploy_rehabia.sh).
 - **Estado Original:** Invocación estándar de `sysctl net.ipv4.ip_forward=1` y despliegue simple.
 - **Estado Modificado:**
   ```bash
@@ -100,7 +100,7 @@ Las modificaciones solventan fallos críticos de orquestación, colisiones de di
 
 ## 4. Modificaciones en el Cortafuegos Perimetral (`nftables.conf`)
 
-- **Archivo Afectado:** [`config/firewall/nftables.conf`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/config/firewall/nftables.conf).
+- **Archivo Afectado:** [`config/firewall/nftables.conf`](/rehabia-docker/config/firewall/nftables.conf).
 - **Estado Original:** Ausencia de cadena NAT y definición estricta de subred VPN única.
 - **Estado Modificado:**
   1. Definición compartida: `define NET_VPN_RW = { 10.10.250.0/24, 10.10.251.0/24 }`.
@@ -118,7 +118,7 @@ Las modificaciones solventan fallos críticos de orquestación, colisiones de di
 ## 5. Modificaciones en Almacenamiento y Directorio de Identidades
 
 ### 5.1. Compatibilidad de Auditoría VFS y Protección Anti-Ransomware en Samba SMBv3
-- **Archivo Afectado:** [`config/samba/smb.conf`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/config/samba/smb.conf).
+- **Archivo Afectado:** [`config/samba/smb.conf`](/rehabia-docker/config/samba/smb.conf).
 - **Estado Original:** La directiva `full_audit:success` utilizaba nombres de operaciones no soportados en Samba 4.19 (`opendir`, `unlink`), provocando el fallo de conexión `NT_STATUS_UNSUCCESSFUL`.
 - **Estado Modificado:**
   1. Se ajustó la directiva a `full_audit:success = connect disconnect` y `full_audit:failure = connect`.
@@ -126,13 +126,13 @@ Las modificaciones solventan fallos críticos de orquestación, colisiones de di
 - **Justificación Técnica:** Restablece la operatividad del servidor SMBv3 y bloquea de manera automática la subida de ejecutables maliciosos.
 
 ### 5.2. Flexibilización en el Script de Arranque de Copias de Seguridad
-- **Archivo Afectado:** [`config/backup/entrypoint.sh`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/config/backup/entrypoint.sh#L6).
+- **Archivo Afectado:** [`config/backup/entrypoint.sh`](/rehabia-docker/config/backup/entrypoint.sh#L6).
 - **Estado Original:** `chmod +x /usr/local/bin/backup_321.sh /usr/local/bin/restore_drill.sh`.
 - **Estado Modificado:** `chmod +x /usr/local/bin/backup_321.sh /usr/local/bin/restore_drill.sh 2>/dev/null || true`.
 - **Justificación Técnica:** Evita la terminación forzada del contenedor ante sistemas de ficheros montados en modo solo lectura (`:ro,z`).
 
 ### 5.3. Incorporación de Política de Lectura en OpenLDAP
-- **Archivo Creado:** [`config/ldap/ldif/02-acl-readonly.ldif`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/config/ldap/ldif/02-acl-readonly.ldif).
+- **Archivo Creado:** [`config/ldap/ldif/02-acl-readonly.ldif`](/rehabia-docker/config/ldap/ldif/02-acl-readonly.ldif).
 - **Contenido:**
   ```ldif
   dn: olcDatabase={1}mdb,cn=config
@@ -148,7 +148,7 @@ Las modificaciones solventan fallos críticos de orquestación, colisiones de di
 
 ## 6. Ampliación de la Batería de Pruebas de Tribunal (`run_pruebas_tribunal.sh`)
 
-- **Archivo Afectado:** [`scripts/run_pruebas_tribunal.sh`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/scripts/run_pruebas_tribunal.sh).
+- **Archivo Afectado:** [`scripts/run_pruebas_tribunal.sh`](/rehabia-docker/scripts/run_pruebas_tribunal.sh).
 - **Estado Original:** 5 pruebas iniciales (PRB-01 a PRB-05).
 - **Estado Modificado:** Ampliación a **11 pruebas técnicas automatizadas** (PRB-01 a PRB-11):
   - **PRB-01:** Aislamiento Inter-VLAN (VLAN 99 Invitados &rarr; Servidores CPD).
@@ -204,13 +204,13 @@ Las modificaciones solventan fallos críticos de orquestación, colisiones de di
 Con base en la auditoría técnica del despliegue en entorno Raspberry Pi OS (Debian ARM64), se han incorporado las siguientes optimizaciones de arquitectura y seguridad:
 
 ### 9.1. Compilación Nativa del Servidor DNS para Arquitectura ARM64
-- **Archivo Creado:** [`config/dns/Dockerfile`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/config/dns/Dockerfile).
-- **Archivos Modificados:** [`docker-compose.yml`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml) (Servicio `srv-dc01-dns`).
+- **Archivo Creado:** [`config/dns/Dockerfile`](/rehabia-docker/config/dns/Dockerfile).
+- **Archivos Modificados:** [`docker-compose.yml`](/rehabia-docker/docker-compose.yml) (Servicio `srv-dc01-dns`).
 - **Problema Detectado:** La imagen oficial de ISC `internetsystemsconsortium/bind9:9.18` fue distribuida exclusivamente para arquitectura AMD64, provocando un fallo de ejecución (`exec format error`) al desplegarse en hosts ARM64 (Raspberry Pi). Asimismo, la rama 9.18 se encuentra en ciclo de fin de vida (EOL).
 - **Solución Implementada:** Se diseñó un contenedor personalizado basado en `debian:trixie-slim` que instala de manera nativa los paquetes oficiales de BIND9 para ARM64 (`rehabia/bind9:9.20-arm64`), integrando sondeo de estado (*healthcheck*) periódico mediante `dig`.
 
 ### 9.2. Endurecimiento de Políticas de Consulta y Zonas BIND9
-- **Archivo Modificado:** [`config/dns/named.conf`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/config/dns/named.conf), [`config/dns/zones/db.rehabia.internal`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/config/dns/zones/db.rehabia.internal) y [`config/dns/zones/db.10.10`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/config/dns/zones/db.10.10).
+- **Archivo Modificado:** [`config/dns/named.conf`](/rehabia-docker/config/dns/named.conf), [`config/dns/zones/db.rehabia.internal`](/rehabia-docker/config/dns/zones/db.rehabia.internal) y [`config/dns/zones/db.10.10`](/rehabia-docker/config/dns/zones/db.10.10).
 - **Modificaciones:**
   1. Definición de lista de control de acceso (`acl rehabia_clients { 10.10.0.0/16; 127.0.0.1; };`).
   2. Restricción estricta de consultas, recursión y caché exclusivamente para la red corporativa.
@@ -219,7 +219,7 @@ Con base en la auditoría técnica del despliegue en entorno Raspberry Pi OS (De
   5. Actualización del número de serie SOA a `2026110301` en ambas zonas autoritativas.
 
 ### 9.3. Despliegue de Volúmenes Versionados y Validación Estricta en OpenLDAP
-- **Archivo Modificado:** [`docker-compose.yml`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml) (Servicio `srv-dc01-ldap` y sección `volumes`).
+- **Archivo Modificado:** [`docker-compose.yml`](/rehabia-docker/docker-compose.yml) (Servicio `srv-dc01-ldap` y sección `volumes`).
 - **Problema Detectado:** Cuando Compose arrancaba sin cargar el `.env` explícito, el contenedor de OpenLDAP se creaba con variables de entorno vacías, inicializando un directorio dañado o vacío. Debido a la persistencia en volúmenes, cambiar el `.env` posteriormente no disparaba la reinicialización del DIT.
 - **Solución Implementada:**
   1. Se incorporaron aserciones de Compose obligatorias: `${LDAP_ORGANISATION:?Falta LDAP_ORGANISATION en .env}`, `${DOMAIN_NAME:?Falta DOMAIN_NAME en .env}`, etc., las cuales interrumpen de inmediato el despliegue si alguna variable no está definida.
@@ -227,7 +227,7 @@ Con base en la auditoría técnica del despliegue en entorno Raspberry Pi OS (De
   3. Se añadió un *healthcheck* funcional con `ldapsearch` comprobando la disponibilidad de la base `dc=rehabia,dc=internal`.
 
 ### 9.4. Validación de Entorno en Tiempo de Ejecución en `deploy_rehabia.sh`
-- **Archivo Modificado:** [`deploy_rehabia.sh`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/deploy_rehabia.sh).
+- **Archivo Modificado:** [`deploy_rehabia.sh`](/rehabia-docker/deploy_rehabia.sh).
 - **Modificaciones:**
   1. Anclaje de ruta absoluta (`SCRIPT_DIR`) para garantizar que la ejecución siempre opera desde la raíz del proyecto.
   2. Verificación de existencia y legibilidad del fichero `.env`.
@@ -235,16 +235,16 @@ Con base en la auditoría técnica del despliegue en entorno Raspberry Pi OS (De
   4. Despliegue con bandera `--build` para asegurar la compilación local de BIND9.
 
 ### 9.5. Corrección de Rangos de Asignación en Servidor DHCP
-- **Archivo Modificado:** [`config/dhcp/dhcpd.conf`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/config/dhcp/dhcpd.conf).
+- **Archivo Modificado:** [`config/dhcp/dhcpd.conf`](/rehabia-docker/config/dhcp/dhcpd.conf).
 - **Problema Detectado:** El ámbito dinámico de VLAN 60 (`10.10.0.11 - 10.10.0.120`) incluía la IP `10.10.0.15` (asignada estáticamente al cliente clínico). El ámbito de VLAN 50 (`10.10.1.75 - 10.10.1.89`) incluía la IP `10.10.1.75` (asignada al cliente de recepción).
 - **Solución Implementada:** Se ajustaron los rangos dinámicos a `10.10.0.16 10.10.0.120` para VLAN 60 y `10.10.1.76 10.10.1.89` para VLAN 50, erradicando conflictos de capa 3.
 
 ### 9.6. Blindaje Criptográfico RGPD en Copias de Seguridad y Simulacros
-- **Archivos Modificados:** [`config/backup/backup_321.sh`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/config/backup/backup_321.sh) y [`config/backup/restore_drill.sh`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/config/backup/restore_drill.sh).
+- **Archivos Modificados:** [`config/backup/backup_321.sh`](/rehabia-docker/config/backup/backup_321.sh) y [`config/backup/restore_drill.sh`](/rehabia-docker/config/backup/restore_drill.sh).
 - **Modificaciones:**
   1. En `backup_321.sh`: Eliminación de la creación del archivo `latest_rehabia_db.dump` en texto plano. Todos los volcados se persisten exclusivamente con cifrado simétrico AES-256 (`.gpg`).
   2. En `restore_drill.sh`: El simulacro de recuperación ya no elimina tablas en la base de datos de producción (`rehabia_db`). En su lugar, descifra el último respaldo en una base de datos aislada temporal (`rehabia_drill_db`), verifica el recuento de registros clínicos recuperados y destruye la base de datos de prueba tras registrar el tiempo transcurrido (RTO &lt; 4 horas).
 
 ### 9.7. Verificación Rigurosa y Determinista de la Batería del Tribunal
-- **Archivo Modificado:** [`scripts/run_pruebas_tribunal.sh`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/scripts/run_pruebas_tribunal.sh).
+- **Archivo Modificado:** [`scripts/run_pruebas_tribunal.sh`](/rehabia-docker/scripts/run_pruebas_tribunal.sh).
 - **Modificaciones:** Se reemplazó el uso indiscriminado de terminadores `|| true` y validaciones cosméticas. Cada prueba (`PRB-01` a `PRB-11`) ahora comprueba rigurosamente el código de salida de los comandos, analiza las cadenas de error esperadas (`permission denied`, `NT_STATUS_ACCESS_DENIED`, etc.) y sólo imprime el estado de prueba superada cuando la aserción técnica se cumple formalmente.

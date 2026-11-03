@@ -193,14 +193,14 @@ Pasos operativos recomendados en el asistente gráfico:
    - Habilitar SSH mediante contraseña.
    - Definir usuario `rehabia` con contraseña `Rehabia_Admin_2026!`.
    - Fijar zona horaria en `Europe/Madrid`.
-5. Ejecutar la escritura (*Write*). Una vez concluida, basta con copiar el contenido de la carpeta [`rehabia-docker-usb/`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker-usb/) en `/opt/rehabia-docker/` para disponer de la réplica exacta.
+5. Ejecutar la escritura (*Write*). Una vez concluida, basta con copiar el contenido de la carpeta [`rehabia-docker-sd/`](/rehabia-docker-sd/) en `/opt/rehabia-docker/` para disponer de la réplica exacta.
 
 ---
 
 ## 9. Actualización Técnica del Despliegue ARM64 (Noviembre 2026)
 
 Tras la auditoría de compatibilidad de servicios sobre Raspberry Pi OS 64-bit, se han integrado las siguientes mejoras estructurales en el repositorio:
-1. **Compilación Nativa de BIND9:** Se solventó el error `exec format error` construyendo una imagen Debian Trixie nativa ARM64 (`rehabia/bind9:9.20-arm64`) mediante [`config/dns/Dockerfile`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/config/dns/Dockerfile), incorporando control de acceso estricto y DNSSEC.
+1. **Compilación Nativa de BIND9:** Se solventó el error `exec format error` construyendo una imagen Debian Trixie nativa ARM64 (`rehabia/bind9:9.20-arm64`) mediante [`config/dns/Dockerfile`](/rehabia-docker/config/dns/Dockerfile), incorporando control de acceso estricto y DNSSEC.
 2. **Volúmenes Versionados en OpenLDAP:** Se añadieron aserciones de variables en Compose (`${VAR:?error}`) y se migraron los montajes a `ldap_data_v2` y `ldap_config_v2`, garantizando que el árbol DIT (`01-rehabia-dit.ldif`) se inicialice sin errores de variables vacías, preservando los datos previos.
 3. **Exclusión de Direcciones en DHCP:** Los rangos dinámicos en `config/dhcp/dhcpd.conf` excluyen las IPs `10.10.1.75` (Recepción) y `10.10.0.15` (Clínica) para evitar colisiones con los clientes de prueba estáticos.
 4. **Simulacro de Recuperación Aislado:** El script de simulacro de recuperación ante desastres (`restore_drill.sh`) descifra el volcado AES-256 en una base de datos temporal de pruebas (`rehabia_drill_db`), validando la integridad sin borrar tablas de la base de datos de producción.

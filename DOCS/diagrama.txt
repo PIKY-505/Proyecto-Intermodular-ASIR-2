@@ -45,4 +45,4 @@ MAKA/
 │           ├── entrypoint.sh                 # Instala GPG/e2fsprogs, lanza backup inicial y programa cron
 │           ├── backup_321.sh                 # Volcado pg_dump + tar SMB + cifrado AES-256 inmutable + réplica Cloud UE
 │           └── restore_drill.sh              # Simulacro PRB-05 aislado en rehabia_drill_db con medición RTO
-└── rehabia-docker-usb/                       # Réplica idéntica lista para almacenamiento USB / MicroSD
+└── rehabia-docker-sd/                       # Réplica idéntica lista para almacenamiento USB / MicroSD

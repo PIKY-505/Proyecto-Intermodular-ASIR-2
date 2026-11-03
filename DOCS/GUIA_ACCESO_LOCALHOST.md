@@ -9,7 +9,7 @@
 
 El presente documento constituye el manual técnico formal para el despliegue, operación, visualización web y control del ciclo de vida de los servicios de la **Clínica Rehabia**, alojados en la ruta consolidada del sistema anfitrión:
 
-[`/home/raven/NEST/FP/2º/PI/PI 1/MAKA/DOCS/`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/DOCS/) (con despliegue ejecutable en [`/home/raven/NEST/FP/2º/PI/PI 1/MAKA/rehabia-docker/`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/)).
+[`/DOCS/`](/DOCS/) (con despliegue ejecutable en [`/rehabia-docker/`](/rehabia-docker/)).
 
 Se proporciona la relación pormenorizada de puntos de enlace locales (`localhost`), puertos expuestos, mecanismos de autenticación, credenciales departamentales y las pautas técnicas necesarias para interpretar la información presentada en cada plataforma. Asimismo, se incorporan las instrucciones operativas para el apagado, purga y eliminación completa de contenedores Docker.
 
@@ -22,26 +22,26 @@ Para administrar el estado de la infraestructura o realizar un reinicio desde ce
 #### 2.1. Despliegue e Inicio de la Infraestructura
 Para iniciar la totalidad de los 14 contenedores y configurar automáticamente las reglas de reenvío de paquetes IPv4 del sistema:
 ```bash
-cd "/home/raven/NEST/FP/2º/PI/PI 1/MAKA/rehabia-docker"
+cd "/rehabia-docker"
 ./deploy_rehabia.sh
 ```
 *Alternativamente, si los permisos y módulos del host ya están establecidos:*
 ```bash
-cd "/home/raven/NEST/FP/2º/PI/PI 1/MAKA/rehabia-docker"
+cd "/rehabia-docker"
 docker compose up -d
 ```
 
 #### 2.2. Detención y Borrado Estándar de Contenedores y Redes
 Detiene y elimina todos los contenedores del proyecto así como las 8 subredes VLSM creadas, preservando los volúmenes de datos persistentes:
 ```bash
-cd "/home/raven/NEST/FP/2º/PI/PI 1/MAKA/rehabia-docker"
+cd "/rehabia-docker"
 docker compose down
 ```
 
 #### 2.3. Eliminación Completa con Purga de Volúmenes (Reinicio Total)
 Detiene los contenedores y destruye de forma definitiva todos los contenedores, redes y volúmenes de almacenamiento persistente (`postgres_data`, `ldap_data`, `samba_shares`, `backup_storage`). Al volver a levantar el entorno, se recrearán las bases de datos y configuraciones iniciales limpias:
 ```bash
-cd "/home/raven/NEST/FP/2º/PI/PI 1/MAKA/rehabia-docker"
+cd "/rehabia-docker"
 docker compose down -v
 ```
 
@@ -105,7 +105,7 @@ A continuación se detalla la matriz de consolas accesibles mediante navegador w
 ### 4. Guía Detallada y Comprensión de las Interfaces Web
 
 #### 4.1. Portal Central Intranet de la Clínica (`http://localhost`)
-- **Contenedor Responsable:** [`srv-web01-portal`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml#L254) (Nginx sobre Alpine Linux).
+- **Contenedor Responsable:** [`srv-web01-portal`](/rehabia-docker/docker-compose.yml#L254) (Nginx sobre Alpine Linux).
 - **URL:** [http://localhost](http://localhost) o [http://localhost:80](http://localhost:80).
 - **Interpretación de la Interfaz:**
   1. **Encabezado y Estado del Sistema:** Presenta la identidad corporativa y un resumen visual del estado de salud de los 14 contenedores de la infraestructura.
@@ -114,7 +114,7 @@ A continuación se detalla la matriz de consolas accesibles mediante navegador w
   4. **Matriz de Pruebas de Tribunal:** Descripción sinóptica de los 11 controles técnicos automatizados para facilitar la explicación ante los evaluadores.
 
 #### 4.2. Visor Centralizado de Auditoría y Trazas en Tiempo Real (`http://localhost:8080`)
-- **Contenedor Responsable:** [`srv-mon01-logs`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml#L223) (Dozzle).
+- **Contenedor Responsable:** [`srv-mon01-logs`](/rehabia-docker/docker-compose.yml#L223) (Dozzle).
 - **URL:** [http://localhost:8080](http://localhost:8080).
 - **Interpretación y Navegación:**
   - En el lateral izquierdo figura el árbol con los 14 contenedores en ejecución.
@@ -125,7 +125,7 @@ A continuación se detalla la matriz de consolas accesibles mediante navegador w
   - **Auditoría de Archivos SMB:** Seleccionar `srv-fs01-smb`. Refleja los accesos por usuario y las alertas de rechazo de extensiones ejecutables no autorizadas.
 
 #### 4.3. Gestor Visual del Sistema Gestor de Bases de Datos (`http://localhost:8081`)
-- **Contenedor Responsable:** [`srv-db-adminer`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml#L241) (Adminer conectado a PostgreSQL 16).
+- **Contenedor Responsable:** [`srv-db-adminer`](/rehabia-docker/docker-compose.yml#L241) (Adminer conectado a PostgreSQL 16).
 - **URL:** [http://localhost:8081](http://localhost:8081).
 - **Formulario de Conexión:**
   - **Sistema:** Seleccionar `PostgreSQL` en la lista desplegable.
@@ -147,7 +147,7 @@ A continuación se detalla la matriz de consolas accesibles mediante navegador w
 | **Superusuario Motor SGBD** | `postgres` | `Rehabia_DB_Master_2026!` | Mantenimiento interno del cluster PostgreSQL. |
 
 #### 4.4. Panel de Concentrador VPN WireGuard (`http://localhost:51821`)
-- **Contenedor Responsable:** [`srv-vpn-gw`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml#L190) (`wg-easy` sobre Linux Kernel WireGuard).
+- **Contenedor Responsable:** [`srv-vpn-gw`](/rehabia-docker/docker-compose.yml#L190) (`wg-easy` sobre Linux Kernel WireGuard).
 - **URL:** [http://localhost:51821](http://localhost:51821).
 - **Autenticación:**
   - **Contraseña:** `Rehabia_VPN_2026!`
@@ -168,7 +168,7 @@ A continuación se detalla la matriz de consolas accesibles mediante navegador w
 Los siguientes servicios esenciales no operan bajo protocolo web pero se encuentran expuestos para consumo de la red y pruebas de auditoría:
 
 #### 5.1. Servidor de Nombres Autoritativo BIND9 (Puerto 5354)
-- **Contenedor:** [`srv-dc01-dns`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml#L43).
+- **Contenedor:** [`srv-dc01-dns`](/rehabia-docker/docker-compose.yml#L43).
 - **Puertos Host:** `5354:53/udp` y `5354:53/tcp`.
 - **IP Interna:** `10.10.1.162`.
 - **Comprobación:**
@@ -180,7 +180,7 @@ Los siguientes servicios esenciales no operan bajo protocolo web pero se encuent
   ```
 
 #### 5.2. Directorio Corporativo OpenLDAP (Puertos 389 y 636)
-- **Contenedor:** [`srv-dc01-ldap`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml#L85).
+- **Contenedor:** [`srv-dc01-ldap`](/rehabia-docker/docker-compose.yml#L85).
 - **Puertos Host:** `389:389/tcp` (LDAP) y `636:636/tcp` (LDAPS).
 - **Base DN:** `dc=rehabia,dc=internal`.
 - **Credenciales Administrativas:**
@@ -192,13 +192,13 @@ Los siguientes servicios esenciales no operan bajo protocolo web pero se encuent
   ```
 
 #### 5.3. Servidor de Almacenamiento Departamental SMBv3 (Puerto 445)
-- **Contenedor:** [`srv-fs01-smb`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml#L142).
+- **Contenedor:** [`srv-fs01-smb`](/rehabia-docker/docker-compose.yml#L142).
 - **Puerto Host:** `445:445/tcp`.
 - **Configuración de Seguridad:** Cifrado SMBv3 obligatorio, ABE (Access-Based Enumeration) y filtro anti-ejecutables.
 - **Recursos Disponibles:** `\\localhost\Direccion`, `\\localhost\Administracion`, `\\localhost\Recepcion_Citas`, `\\localhost\Documentacion_Clinica`, `\\localhost\Comun_Plantillas`.
 
 #### 5.4. Motor de Base de Datos PostgreSQL 16 (Puerto 5432)
-- **Contenedor:** [`srv-db01-sgbd`](file:///home/raven/NEST/FP/2º/PI/PI%201/MAKA/rehabia-docker/docker-compose.yml#L113).
+- **Contenedor:** [`srv-db01-sgbd`](/rehabia-docker/docker-compose.yml#L113).
 - **Puerto Host:** `5432:5432/tcp`.
 - **Conexión Directa por Terminal:**
   ```bash
@@ -213,7 +213,7 @@ Los siguientes servicios esenciales no operan bajo protocolo web pero se encuent
 Para demostrar en vivo la conformidad del proyecto frente a las rúbricas de evaluación técnica, se ejecuta el script compilado:
 
 ```bash
-cd "/home/raven/NEST/FP/2º/PI/PI 1/MAKA/rehabia-docker"
+cd "/rehabia-docker"
 ./scripts/run_pruebas_tribunal.sh
 ```
 
