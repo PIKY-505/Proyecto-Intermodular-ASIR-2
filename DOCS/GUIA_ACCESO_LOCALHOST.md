@@ -93,13 +93,13 @@ docker rm -f client-vlan50-recepcion client-vlan60-clinica srv-bkp01 srv-fw01-ng
 
 A continuación se detalla la matriz de consolas accesibles mediante navegador web en la estación de trabajo local:
 
-| Plataforma Web                         | URL de Acceso Local                                                                       | Puerto Host                            | Mecanismo de Autenticación       | Credenciales Requeridas                        |
-| :------------------------------------- | :---------------------------------------------------------------------------------------- | :------------------------------------- | :------------------------------- | :--------------------------------------------- |
-| **Portal Central Intranet**            | [http://localhost:8082](http://localhost:8082) ó [http://10.10.1.170](http://10.10.1.170) | `8082/TCP` (Host) / `80/TCP` (VLAN 20) | Acceso Abierto Corporativo       | Sin autenticación                              |
-| **Visor de Logs en Vivo (Dozzle)**     | [http://localhost:8080](http://localhost:8080)                                            | `8080/TCP`                             | Comunicación Unix Socket         | Sin autenticación                              |
-| **Gestor Visual SGBD (Adminer)**       | [http://localhost:8081](http://localhost:8081)                                            | `8081/TCP`                             | Autenticación PostgreSQL / RBAC  | *Véase tabla de roles en § 3.1 y § 4.3*        |
-| **Panel VPN WireGuard (wg-easy)**      | [http://localhost:51821](http://localhost:51821)                                          | `51821/TCP`                            | Criptografía Web Bcrypt          | **Contraseña:** `Rehabia_VPN_2026!`            |
-| **Servidor de Ficheros SMBv3 (Samba)** | `smb://localhost` ó `\\10.10.1.166`                                                       | `445/TCP`                              | Autenticación SMBv3 / RBAC POSIX | *Véase tabla de credenciales en § 3.1 y § 4.5* |
+| Plataforma Web | URL de Acceso Local | Puerto Host | Mecanismo de Autenticación | Credenciales Requeridas |
+| :--- | :--- | :--- | :--- | :--- |
+| **Portal Central Intranet** | [http://localhost:8082](http://localhost:8082) ó [http://10.10.1.170](http://10.10.1.170) | `8082/TCP` (Host) / `80/TCP` (VLAN 20) | Acceso Abierto Corporativo | Sin autenticación |
+| **Visor de Logs en Vivo (Dozzle)** | [http://localhost:8080](http://localhost:8080) | `8080/TCP` | Comunicación Unix Socket | Sin autenticación |
+| **Gestor Visual SGBD (Adminer)** | [http://localhost:8081](http://localhost:8081) | `8081/TCP` | Autenticación PostgreSQL / RBAC | *Véase tabla de roles en § 3.1 y § 4.3* |
+| **Panel VPN WireGuard (wg-easy)** | [http://localhost:51821](http://localhost:51821) | `51821/TCP` | Criptografía Web Bcrypt | **Contraseña:** `Rehabia_VPN_2026!` |
+| **Servidor de Ficheros SMBv3 (Samba)** | `smb://localhost` ó `\\10.10.1.166` | `445/TCP` | Autenticación SMBv3 / RBAC POSIX | *Véase tabla de credenciales en § 3.1 y § 4.5* |
 
 ---
 
@@ -107,30 +107,30 @@ A continuación se detalla la matriz de consolas accesibles mediante navegador w
 
 Para facilitar la ejecución de pruebas cruzadas por parte del equipo técnico y la verificación por parte del tribunal docente, a continuación se recopilan **todas las credenciales operativas** agrupadas por servicio:
 
-| Entorno / Servicio                | Identificador / Cuenta            | Contraseña / Clave                   | Función / Privilegios en las Pruebas                                                                                 |
-| :-------------------------------- | :-------------------------------- | :----------------------------------- | :------------------------------------------------------------------------------------------------------------------- |
-| **Host Físico (Raspberry Pi OS)** | `rehabia`                         | `Rehabia_Admin_2026!`                | Acceso SSH / Consola con permisos `sudo` completos sin contraseña.                                                   |
-| **Host Físico (Raspberry Pi OS)** | `pi`                              | `Rehabia_Admin_2026!`                | Usuario alternativo SSH / Consola con permisos `sudo`.                                                               |
-| **Host Físico (Raspberry Pi OS)** | `root`                            | `Rehabia_Admin_2026!`                | Superusuario administrador de la placa.                                                                              |
-| **SGBD PostgreSQL (Adminer)**     | `postgres_admin`                  | `Rehabia_DB_Master_2026!`            | Administrador DBA: acceso a las 16 tablas 3FN, triggers y funciones.                                                 |
-| **SGBD PostgreSQL (Adminer)**     | `postgres`                        | `Rehabia_DB_Master_2026!`            | Superusuario del motor de base de datos.                                                                             |
-| **SGBD PostgreSQL (Adminer)**     | `usr_clinico`                     | `Clinico_Sec_2026!`                  | Fisioterapia: lee y edita historiales clínicos. **Denegado en facturas.**                                            |
-| **SGBD PostgreSQL (Adminer)**     | `usr_recepcion`                   | `Recepcion_Sec_2026!`                | Recepción: altas de pacientes y citas. **Denegado en historiales médicos.**                                          |
-| **SGBD PostgreSQL (Adminer)**     | `usr_administracion`              | `Admin_Sec_2026!`                    | Administración: facturas, líneas y pagos. **Denegado en historiales.**                                               |
-| **SGBD PostgreSQL (Respaldo)**    | `usr_backup`                      | `Backup_Local_2026!`                 | Usuario de solo lectura para volcados transaccionales de `pg_dump`.                                                  |
-| **Directorio OpenLDAP (DIT)**     | `cn=admin,dc=rehabia,dc=internal` | `Rehabia_Admin_2026!`                | Administrador raíz del árbol LDAP (creación de OUs, usuarios y grupos).                                              |
-| **Directorio OpenLDAP (Config)**  | `cn=admin,cn=config`              | `Rehabia_Config_2026!`               | Administrador interno de esquemas y módulos dinámicos (`ppolicy`).                                                   |
-| **Directorio OpenLDAP (Usuario)** | `lmartin`                         | `Password_Dir_2026!`                 | Dirección General (Grupo `gg_direccion` &middot; GID 5001).                                                          |
-| **Directorio OpenLDAP (Usuario)** | `jortiz_adm`                      | `Password_Adm_2026!`                 | Administración y Finanzas (Grupo `gg_administracion` &middot; GID 5002).                                             |
-| **Directorio OpenLDAP (Usuario)** | `mruiz_rec`                       | `Password_Rec_2026!`                 | Recepción y Citas (Grupo `gg_recepcion` &middot; GID 5003).                                                          |
-| **Directorio OpenLDAP (Usuario)** | `agarcia_fisio`                   | `Password_Clin_2026!`                | Fisioterapia (Grupo `gg_fisios` &middot; GID 5004).                                                                  |
-| **Directorio OpenLDAP (Usuario)** | `adm_neutron`                     | `Adm_Strong_Password_2026!`          | Cuenta técnica nominal de soporte y consultoría IT (GID 5099).                                                       |
-| **Servidor Samba SMBv3**          | `lmartin`                         | `Password_Dir_2026!`                 | Lectura/Escritura en `\Direccion` y `\Comun_Plantillas`; lectura en el resto.                                        |
-| **Servidor Samba SMBv3**          | `jortiz_adm`                      | `Password_Adm_2026!`                 | Lectura/Escritura en `\Administracion`. **Denegado en `\Direccion` y `\Documentacion_Clinica`.**                     |
-| **Servidor Samba SMBv3**          | `mruiz_rec`                       | `Password_Rec_2026!`                 | Lectura/Escritura en `\Recepcion_Citas`. **Denegado en `\Direccion`, `\Administracion` y `\Documentacion_Clinica`.** |
-| **Servidor Samba SMBv3**          | `agarcia_fisio`                   | `Password_Clin_2026!`                | Lectura/Escritura en `\Documentacion_Clinica`. **Denegado en `\Direccion` y `\Administracion`.**                     |
-| **Panel VPN WireGuard (Web)**     | *Sin usuario*                     | `Rehabia_VPN_2026!`                  | Contraseña del panel web de administración en puerto `51821`.                                                        |
-| **Cifrado Backups 3-2-1 (GPG)**   | `BACKUP_ENCRYPTION_KEY`           | `Rehabia_Immutable_AES256_Key_2026!` | Clave de cifrado/descifrado simétrico AES-256 para archivos `.gpg`.                                                  |
+| Entorno / Servicio | Identificador / Cuenta | Contraseña / Clave | Función / Privilegios en las Pruebas |
+| :--- | :--- | :--- | :--- |
+| **Host Físico (Raspberry Pi OS)** | `rehabia` | `Rehabia_Admin_2026!` | Acceso SSH / Consola con permisos `sudo` completos sin contraseña. |
+| **Host Físico (Raspberry Pi OS)** | `pi` | `Rehabia_Admin_2026!` | Usuario alternativo SSH / Consola con permisos `sudo`. |
+| **Host Físico (Raspberry Pi OS)** | `root` | `Rehabia_Admin_2026!` | Superusuario administrador de la placa. |
+| **SGBD PostgreSQL (Adminer)** | `postgres_admin` | `Rehabia_DB_Master_2026!` | Administrador DBA: acceso a las 16 tablas 3FN, triggers y funciones. |
+| **SGBD PostgreSQL (Adminer)** | `postgres` | `Rehabia_DB_Master_2026!` | Superusuario del motor de base de datos. |
+| **SGBD PostgreSQL (Adminer)** | `usr_clinico` | `Clinico_Sec_2026!` | Fisioterapia: lee y edita historiales clínicos. **Denegado en facturas.** |
+| **SGBD PostgreSQL (Adminer)** | `usr_recepcion` | `Recepcion_Sec_2026!` | Recepción: altas de pacientes y citas. **Denegado en historiales médicos.** |
+| **SGBD PostgreSQL (Adminer)** | `usr_administracion` | `Admin_Sec_2026!` | Administración: facturas, líneas y pagos. **Denegado en historiales.** |
+| **SGBD PostgreSQL (Respaldo)** | `usr_backup` | `Backup_Local_2026!` | Usuario de solo lectura para volcados transaccionales de `pg_dump`. |
+| **Directorio OpenLDAP (DIT)** | `cn=admin,dc=rehabia,dc=internal` | `Rehabia_Admin_2026!` | Administrador raíz del árbol LDAP (creación de OUs, usuarios y grupos). |
+| **Directorio OpenLDAP (Config)** | `cn=admin,cn=config` | `Rehabia_Config_2026!` | Administrador interno de esquemas y módulos dinámicos (`ppolicy`). |
+| **Directorio OpenLDAP (Usuario)**| `lmartin` | `Password_Dir_2026!` | Dirección General (Grupo `gg_direccion` &middot; GID 5001). |
+| **Directorio OpenLDAP (Usuario)**| `jortiz_adm` | `Password_Adm_2026!` | Administración y Finanzas (Grupo `gg_administracion` &middot; GID 5002). |
+| **Directorio OpenLDAP (Usuario)**| `mruiz_rec` | `Password_Rec_2026!` | Recepción y Citas (Grupo `gg_recepcion` &middot; GID 5003). |
+| **Directorio OpenLDAP (Usuario)**| `agarcia_fisio` | `Password_Clin_2026!` | Fisioterapia (Grupo `gg_fisios` &middot; GID 5004). |
+| **Directorio OpenLDAP (Usuario)**| `adm_neutron` | `Adm_Strong_Password_2026!` | Cuenta técnica nominal de soporte y consultoría IT (GID 5099). |
+| **Servidor Samba SMBv3** | `lmartin` | `Password_Dir_2026!` | Lectura/Escritura en `\Direccion` y `\Comun_Plantillas`; lectura en el resto. |
+| **Servidor Samba SMBv3** | `jortiz_adm` | `Password_Adm_2026!` | Lectura/Escritura en `\Administracion`. **Denegado en `\Direccion` y `\Documentacion_Clinica`.** |
+| **Servidor Samba SMBv3** | `mruiz_rec` | `Password_Rec_2026!` | Lectura/Escritura en `\Recepcion_Citas`. **Denegado en `\Direccion`, `\Administracion` y `\Documentacion_Clinica`.** |
+| **Servidor Samba SMBv3** | `agarcia_fisio` | `Password_Clin_2026!` | Lectura/Escritura en `\Documentacion_Clinica`. **Denegado en `\Direccion` y `\Administracion`.** |
+| **Panel VPN WireGuard (Web)** | *Sin usuario* | `Rehabia_VPN_2026!` | Contraseña del panel web de administración en puerto `51821`. |
+| **Cifrado Backups 3-2-1 (GPG)**| `BACKUP_ENCRYPTION_KEY` | `Rehabia_Immutable_AES256_Key_2026!` | Clave de cifrado/descifrado simétrico AES-256 para archivos `.gpg`. |
 
 ---
 
@@ -172,13 +172,13 @@ Para facilitar la ejecución de pruebas cruzadas por parte del equipo técnico y
 
 - **Credenciales según el Rol Departamental (Demostración de Principio de Mínimo Privilegio y RGPD):**
 
-| Rol Departamental             | Usuario              | Contraseña                | Capacidades y Restricciones Visibles                                                                                        |
-| :---------------------------- | :------------------- | :------------------------ | :-------------------------------------------------------------------------------------------------------------------------- |
-| **Administrador de BD (DBA)** | `postgres_admin`     | `Rehabia_DB_Master_2026!` | Acceso irrestricto a las 16 tablas en 3FN, diagramas relacionales, triggers y procedimientos almacenados.                   |
-| **Fisioterapeuta / Clínico**  | `usr_clinico`        | `Clinico_Sec_2026!`       | Acceso completo a historiales médicos, evoluciones y citas. **Acceso denegado a tablas de facturación y cobros.**           |
-| **Recepción / Admisión**      | `usr_recepcion`      | `Recepcion_Sec_2026!`     | Gestión de pacientes, agendas de citas y bonos. **Acceso denegado a historiales médicos y diagnósticos (RGPD).**            |
-| **Administración y Finanzas** | `usr_administracion` | `Admin_Sec_2026!`         | Control de facturas, líneas de detalle, cobros y tratamientos. **Acceso denegado a historiales médicos y fichas clínicas.** |
-| **Superusuario Motor SGBD**   | `postgres`           | `Rehabia_DB_Master_2026!` | Mantenimiento interno del cluster PostgreSQL.                                                                               |
+| Rol Departamental | Usuario | Contraseña | Capacidades y Restricciones Visibles |
+| :--- | :--- | :--- | :--- |
+| **Administrador de BD (DBA)** | `postgres_admin` | `Rehabia_DB_Master_2026!` | Acceso irrestricto a las 16 tablas en 3FN, diagramas relacionales, triggers y procedimientos almacenados. |
+| **Fisioterapeuta / Clínico** | `usr_clinico` | `Clinico_Sec_2026!` | Acceso completo a historiales médicos, evoluciones y citas. **Acceso denegado a tablas de facturación y cobros.** |
+| **Recepción / Admisión** | `usr_recepcion` | `Recepcion_Sec_2026!` | Gestión de pacientes, agendas de citas y bonos. **Acceso denegado a historiales médicos y diagnósticos (RGPD).** |
+| **Administración y Finanzas** | `usr_administracion` | `Admin_Sec_2026!` | Control de facturas, líneas de detalle, cobros y tratamientos. **Acceso denegado a historiales médicos y fichas clínicas.** |
+| **Superusuario Motor SGBD** | `postgres` | `Rehabia_DB_Master_2026!` | Mantenimiento interno del cluster PostgreSQL. |
 
 #### 4.4. Panel de Concentrador VPN WireGuard (`http://localhost:51821`)
 - **Contenedor Responsable:** [`srv-vpn-gw`](/rehabia-docker/docker-compose.yml#L190) (`wg-easy` sobre Linux Kernel WireGuard).
@@ -203,12 +203,12 @@ Para facilitar la ejecución de pruebas cruzadas por parte del equipo técnico y
 - **Puerto Host:** `445/TCP`.
 - **Credenciales por Departamento (Mínimo Privilegio y RGPD):**
 
-| Departamento / Rol             | Usuario SMB     | Contraseña            | Grupo POSIX         | Carpetas con Acceso                                                                                                              | Restricciones de Acceso (ABE y RGPD)                                                                  |
-| :----------------------------- | :-------------- | :-------------------- | :------------------ | :------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------- |
-| **Dirección General**          | `lmartin`       | `Password_Dir_2026!`  | `gg_direccion`      | `\Direccion` (RW)<br>`\Administracion` (R)<br>`\Recepcion_Citas` (R)<br>`\Documentacion_Clinica` (R)<br>`\Comun_Plantillas` (RW) | Acceso de supervisión general. Edición exclusiva en carpetas de gerencia y plantillas corporativas.   |
-| **Administración y Finanzas**  | `jortiz_adm`    | `Password_Adm_2026!`  | `gg_administracion` | `\Administracion` (RW)<br>`\Recepcion_Citas` (R)<br>`\Comun_Plantillas` (R)                                                      | **Acceso denegado a `\Direccion` y `\Documentacion_Clinica`.** ABE oculta los recursos no permitidos. |
-| **Recepción y Admisión**       | `mruiz_rec`     | `Password_Rec_2026!`  | `gg_recepcion`      | `\Recepcion_Citas` (RW)<br>`\Comun_Plantillas` (R)                                                                               | **Acceso denegado a `\Direccion`, `\Administracion` y `\Documentacion_Clinica` (RGPD).**              |
-| **Fisioterapeutas / Clínicos** | `agarcia_fisio` | `Password_Clin_2026!` | `gg_fisios`         | `\Documentacion_Clinica` (RW)<br>`\Recepcion_Citas` (R)<br>`\Comun_Plantillas` (R)                                               | **Acceso denegado a `\Direccion` y `\Administracion` (Finanzas).**                                    |
+| Departamento / Rol | Usuario SMB | Contraseña | Grupo POSIX | Carpetas con Acceso | Restricciones de Acceso (ABE y RGPD) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Dirección General** | `lmartin` | `Password_Dir_2026!` | `gg_direccion` | `\Direccion` (RW)<br>`\Administracion` (R)<br>`\Recepcion_Citas` (R)<br>`\Documentacion_Clinica` (R)<br>`\Comun_Plantillas` (RW) | Acceso de supervisión general. Edición exclusiva en carpetas de gerencia y plantillas corporativas. |
+| **Administración y Finanzas** | `jortiz_adm` | `Password_Adm_2026!` | `gg_administracion` | `\Administracion` (RW)<br>`\Recepcion_Citas` (R)<br>`\Comun_Plantillas` (R) | **Acceso denegado a `\Direccion` y `\Documentacion_Clinica`.** ABE oculta los recursos no permitidos. |
+| **Recepción y Admisión** | `mruiz_rec` | `Password_Rec_2026!` | `gg_recepcion` | `\Recepcion_Citas` (RW)<br>`\Comun_Plantillas` (R) | **Acceso denegado a `\Direccion`, `\Administracion` y `\Documentacion_Clinica` (RGPD).** |
+| **Fisioterapeutas / Clínicos** | `agarcia_fisio` | `Password_Clin_2026!` | `gg_fisios` | `\Documentacion_Clinica` (RW)<br>`\Recepcion_Citas` (R)<br>`\Comun_Plantillas` (R) | **Acceso denegado a `\Direccion` y `\Administracion` (Finanzas).** |
 
 - **Instrucciones de Prueba por Terminal con `smbclient`:**
   ```bash
