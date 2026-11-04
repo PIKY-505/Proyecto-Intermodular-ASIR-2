@@ -116,6 +116,13 @@ A continuación se indican los comandos más útiles para verificar el estado de
 | **Repositorio Copias 3-2-1** | `docker exec srv-bkp01 ls -lh /backups/local_raid5` | Certifica la presencia de copias inmutables cifradas con AES-256 (`.gpg`). |
 | **Ver Logs de un Servicio** | `docker compose logs -f srv-db01-sgbd` | Sigue en directo las transacciones y conexiones a la base de datos. |
 
+### 5.2. Reinstalación Rápida del Proyecto en la MicroSD
+Si conectas la tarjeta microSD a tu ordenador portátil y deseas volcar la versión limpia y actualizada de todo el proyecto sin tocar el sistema operativo:
+```bash
+sudo ./reinstalar_proyecto_microsd.sh
+```
+El script detecta la partición montada, purga los ficheros antiguos de `/opt` y `/home/rehabia`, copia la versión actualizada y ajusta los permisos y ejecutables automáticamente.
+
 ---
 
 ## 6. Acceso a los Paneles Web y el Dilema de "Localhost"
