@@ -1,6 +1,6 @@
 $TTL 86400
 @   IN  SOA srv-dc01.rehabia.internal. admin.rehabia.internal. (
-        2026110302 ; Serial
+        2026110401 ; Serial
         3600       ; Refresh
         1800       ; Retry
         604800     ; Expire
@@ -18,7 +18,9 @@ srv-db01        IN  A   10.10.1.165
 srv-fs01        IN  A   10.10.1.166
 srv-bkp01       IN  A   10.10.1.167
 srv-mon01       IN  A   10.10.1.168
+srv-db-adminer  IN  A   10.10.1.169
 srv-web01       IN  A   10.10.1.170
+srv-vpn-gw      IN  A   10.10.251.2
 
 ; Alias de Servicios Corporativos (CNAME)
 dns             IN  CNAME srv-dc01.rehabia.internal.
@@ -26,12 +28,24 @@ db              IN  CNAME srv-db01.rehabia.internal.
 dfs             IN  CNAME srv-fs01.rehabia.internal.
 logs            IN  CNAME srv-mon01.rehabia.internal.
 intranet        IN  CNAME srv-web01.rehabia.internal.
+vpn             IN  CNAME srv-vpn-gw.rehabia.internal.
+adminer         IN  CNAME srv-db-adminer.rehabia.internal.
 
 ; Gateways de Sedes Periféricas (Túneles IPsec Site-to-Site)
 fw-bar-01       IN  A   10.20.1.1
 fw-gtx-01       IN  A   10.30.1.1
 fw-dur-01       IN  A   10.40.1.1
 
-; Impresoras Pull Printing (Reservas DHCP en VLAN 50)
+; Impresoras Pull Printing (12 multifuncion, reservas DHCP MAC en VLAN 50 de cada sede)
 prn-bio-01      IN  A   10.10.1.90
 prn-bio-02      IN  A   10.10.1.91
+prn-bio-03      IN  A   10.10.1.92
+prn-bio-04      IN  A   10.10.1.93
+prn-bio-05      IN  A   10.10.1.94
+prn-bar-01      IN  A   10.20.1.90
+prn-bar-02      IN  A   10.20.1.91
+prn-bar-03      IN  A   10.20.1.92
+prn-gtx-01      IN  A   10.30.1.90
+prn-gtx-02      IN  A   10.30.1.91
+prn-dur-01      IN  A   10.40.1.90
+prn-dur-02      IN  A   10.40.1.91

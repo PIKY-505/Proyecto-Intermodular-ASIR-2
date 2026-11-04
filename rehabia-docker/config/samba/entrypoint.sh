@@ -1,26 +1,51 @@
 #!/bin/sh
 set -e
-echo "[SRV-FS01] Instalando Samba SMBv3..."
-apk add --no-cache samba samba-common-tools >/dev/null 2>&1
+echo "[SRV-FS01] Instalando Samba SMBv3 y cliente LDAP..."
+apk add --no-cache samba samba-common-tools openldap-clients >/dev/null 2>&1
 
-# Crear grupos departamentales sincronizados con el modelo RBAC de OpenLDAP
-for grp in gg_direccion gg_administracion gg_recepcion gg_fisios; do
-    addgroup -S "$grp" 2>/dev/null || true
+LDAP_URI="${LDAP_URI:-ldap://10.10.1.163}"
+LDAP_BASE="${LDAP_BASE:-dc=rehabia,dc=internal}"
+
+# Grupos departamentales con los mismos GID que el modelo RBAC de OpenLDAP
+for g in "gg_direccion:5001" "gg_administracion:5002" "gg_recepcion:5003" "gg_fisios:5004"; do
+    addgroup -g "${g#*:}" "${g%%:*}" 2>/dev/null || true
 done
 
-create_smb_user() {
-    USER=$1
-    GROUP=$2
-    PASS=$3
-    adduser -D -H -G "$GROUP" -s /sbin/nologin "$USER" 2>/dev/null || true
-    (echo "$PASS"; echo "$PASS") | smbpasswd -s -a "$USER" >/dev/null
-    smbpasswd -e "$USER" >/dev/null
+grupo_de_gid() {
+    case "$1" in
+        5001) echo gg_direccion ;; 5002) echo gg_administracion ;;
+        5003) echo gg_recepcion ;; 5004) echo gg_fisios ;;
+    esac
+}
+clave_de_gid() {
+    case "$1" in
+        5001) echo "Password_Dir_2026!" ;; 5002) echo "Password_Adm_2026!" ;;
+        5003) echo "Password_Rec_2026!" ;; 5004) echo "Password_Clin_2026!" ;;
+    esac
 }
 
-create_smb_user "lmartin"       "gg_direccion"      "Password_Dir_2026!"
-create_smb_user "jortiz_adm"    "gg_administracion" "Password_Adm_2026!"
-create_smb_user "mruiz_rec"     "gg_recepcion"      "Password_Rec_2026!"
-create_smb_user "agarcia_fisio" "gg_fisios"         "Password_Clin_2026!"
+echo "[SRV-FS01] Esperando a OpenLDAP (${LDAP_URI})..."
+i=0
+until ldapsearch -x -H "$LDAP_URI" -b "$LDAP_BASE" -s base dn >/dev/null 2>&1; do
+    i=$((i+1)); [ "$i" -ge 60 ] && { echo "[SRV-FS01] ERROR: OpenLDAP no responde"; exit 1; }
+    sleep 3
+done
+
+# Sincroniza las cuentas nominales del directorio (ou=Sedes) como usuarios SMB.
+# Se omiten las cuentas adm_ (administracion de sistemas, sin acceso a datos).
+echo "[SRV-FS01] Sincronizando usuarios desde OpenLDAP..."
+TOTAL=0
+ldapsearch -x -LLL -o ldif-wrap=no -H "$LDAP_URI" -b "ou=Sedes,$LDAP_BASE" \
+    "(objectClass=posixAccount)" uid uidNumber gidNumber 2>/dev/null |
+awk '/^uid:/{u=$2} /^uidNumber:/{n=$2} /^gidNumber:/{print u, n, $2}' |
+while read -r USR UIDN GIDN; do
+    GRP=$(grupo_de_gid "$GIDN"); [ -n "$GRP" ] || continue
+    PASS=$(clave_de_gid "$GIDN")
+    adduser -D -H -u "$UIDN" -G "$GRP" -s /sbin/nologin "$USR" 2>/dev/null || true
+    (echo "$PASS"; echo "$PASS") | smbpasswd -s -a "$USR" >/dev/null
+    smbpasswd -e "$USR" >/dev/null
+done
+echo "[SRV-FS01] Usuarios SMB registrados: $(pdbedit -L | wc -l)"
 
 # Crear directorios y aplicar permisos POSIX estrictos
 mkdir -p /srv/samba/Direccion          /srv/samba/Administracion          /srv/samba/Recepcion_Citas          /srv/samba/Documentacion_Clinica          /srv/samba/Comun_Plantillas          /var/log/samba

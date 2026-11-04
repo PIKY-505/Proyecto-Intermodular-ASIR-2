@@ -1,6 +1,6 @@
 $TTL 86400
 @   IN  SOA srv-dc01.rehabia.internal. admin.rehabia.internal. (
-        2026110302 ; Serial
+        2026110401 ; Serial
         3600       ; Refresh
         1800       ; Retry
         604800     ; Expire
@@ -16,4 +16,11 @@ $TTL 86400
 166.1       IN  PTR srv-fs01.rehabia.internal.
 167.1       IN  PTR srv-bkp01.rehabia.internal.
 168.1       IN  PTR srv-mon01.rehabia.internal.
+169.1       IN  PTR srv-db-adminer.rehabia.internal.
 170.1       IN  PTR srv-web01.rehabia.internal.
+2.251     IN  PTR srv-vpn-gw.rehabia.internal.
+90.1       IN  PTR prn-bio-01.rehabia.internal.
+91.1       IN  PTR prn-bio-02.rehabia.internal.
+92.1       IN  PTR prn-bio-03.rehabia.internal.
+93.1       IN  PTR prn-bio-04.rehabia.internal.
+94.1       IN  PTR prn-bio-05.rehabia.internal.

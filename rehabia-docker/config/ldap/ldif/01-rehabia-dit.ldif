@@ -1,6 +1,8 @@
 # =============================================================================
-# ÁRBOL DIT OPENLDAP - CLÍNICA REHABIA (dc=rehabia,dc=internal)
-# Reparto oficial: Bilbao (75), Barakaldo (30), Getxo (25), Durango (20)
+# ARBOL DIT OPENLDAP - CLINICA REHABIA (dc=rehabia,dc=internal)
+# Reparto oficial: Bilbao (75), Barakaldo (30), Getxo (25), Durango (20) = 150 cuentas nominales
+# Estructura: ou=<Sede> / ou=<Departamento> / (ou=Usuarios | ou=Equipos)
+# Generado por script; los 4 usuarios originales conservan uid y contrasena.
 # =============================================================================
 
 dn: ou=Sedes,dc=rehabia,dc=internal
@@ -17,18 +19,54 @@ description: Sede Central Bilbao - 75 empleados
 dn: ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
 objectClass: organizationalUnit
 ou: Clinica
+description: Clinica Bilbao - 55 empleados
+
+dn: ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Usuarios
+
+dn: ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Equipos
 
 dn: ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
 objectClass: organizationalUnit
 ou: Recepcion
+description: Recepcion Bilbao - 9 empleados
+
+dn: ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Usuarios
+
+dn: ou=Equipos,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Equipos
 
 dn: ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
 objectClass: organizationalUnit
 ou: Administracion
+description: Administracion Bilbao - 7 empleados
+
+dn: ou=Usuarios,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Usuarios
+
+dn: ou=Equipos,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Equipos
 
 dn: ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
 objectClass: organizationalUnit
 ou: Direccion
+description: Direccion Bilbao - 4 empleados
+
+dn: ou=Usuarios,ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Usuarios
+
+dn: ou=Equipos,ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Equipos
 
 # --- SEDE BARAKALDO (30 Empleados: 19 Clinica, 4 Recepcion, 3 Admin, 4 Direccion) ---
 dn: ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
@@ -39,18 +77,54 @@ description: Sede Periferica Barakaldo - 30 empleados
 dn: ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
 objectClass: organizationalUnit
 ou: Clinica
+description: Clinica Barakaldo - 19 empleados
+
+dn: ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Usuarios
+
+dn: ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Equipos
 
 dn: ou=Recepcion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
 objectClass: organizationalUnit
 ou: Recepcion
+description: Recepcion Barakaldo - 4 empleados
+
+dn: ou=Usuarios,ou=Recepcion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Usuarios
+
+dn: ou=Equipos,ou=Recepcion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Equipos
 
 dn: ou=Administracion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
 objectClass: organizationalUnit
 ou: Administracion
+description: Administracion Barakaldo - 3 empleados
+
+dn: ou=Usuarios,ou=Administracion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Usuarios
+
+dn: ou=Equipos,ou=Administracion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Equipos
 
 dn: ou=Direccion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
 objectClass: organizationalUnit
 ou: Direccion
+description: Direccion Barakaldo - 4 empleados
+
+dn: ou=Usuarios,ou=Direccion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Usuarios
+
+dn: ou=Equipos,ou=Direccion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Equipos
 
 # --- SEDE GETXO (25 Empleados: 17 Clinica, 4 Recepcion, 3 Admin, 1 Direccion) ---
 dn: ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
@@ -58,27 +132,138 @@ objectClass: organizationalUnit
 ou: Getxo
 description: Sede Periferica Getxo - 25 empleados
 
+dn: ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Clinica
+description: Clinica Getxo - 17 empleados
+
+dn: ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Usuarios
+
+dn: ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Equipos
+
+dn: ou=Recepcion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Recepcion
+description: Recepcion Getxo - 4 empleados
+
+dn: ou=Usuarios,ou=Recepcion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Usuarios
+
+dn: ou=Equipos,ou=Recepcion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Equipos
+
+dn: ou=Administracion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Administracion
+description: Administracion Getxo - 3 empleados
+
+dn: ou=Usuarios,ou=Administracion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Usuarios
+
+dn: ou=Equipos,ou=Administracion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Equipos
+
+dn: ou=Direccion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Direccion
+description: Direccion Getxo - 1 empleados
+
+dn: ou=Usuarios,ou=Direccion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Usuarios
+
+dn: ou=Equipos,ou=Direccion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Equipos
+
 # --- SEDE DURANGO (20 Empleados: 14 Clinica, 3 Recepcion, 2 Admin, 1 Direccion) ---
 dn: ou=Durango,ou=Sedes,dc=rehabia,dc=internal
 objectClass: organizationalUnit
 ou: Durango
 description: Sede Periferica Durango - 20 empleados
 
-# --- RAMAS DE GOBERNANZA: GRUPOS RBAC, CUENTAS ADMIN Y POLÍTICAS PPOLICY ---
-dn: ou=Grupos_RBAC,dc=rehabia,dc=internal
+dn: ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
 objectClass: organizationalUnit
-ou: Grupos_RBAC
+ou: Clinica
+description: Clinica Durango - 14 empleados
+
+dn: ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Usuarios
+
+dn: ou=Equipos,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Equipos
+
+dn: ou=Recepcion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Recepcion
+description: Recepcion Durango - 3 empleados
+
+dn: ou=Usuarios,ou=Recepcion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Usuarios
+
+dn: ou=Equipos,ou=Recepcion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Equipos
+
+dn: ou=Administracion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Administracion
+description: Administracion Durango - 2 empleados
+
+dn: ou=Usuarios,ou=Administracion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Usuarios
+
+dn: ou=Equipos,ou=Administracion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Equipos
+
+dn: ou=Direccion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Direccion
+description: Direccion Durango - 1 empleados
+
+dn: ou=Usuarios,ou=Direccion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Usuarios
+
+dn: ou=Equipos,ou=Direccion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Equipos
+
+dn: ou=Servidores,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Servidores
+description: Servidores del CPD (VLAN 20)
+
+dn: ou=Grupos_Seguridad,dc=rehabia,dc=internal
+objectClass: organizationalUnit
+ou: Grupos_Seguridad
+description: Grupos globales de seguridad RBAC
 
 dn: ou=Cuentas_Admin,dc=rehabia,dc=internal
 objectClass: organizationalUnit
 ou: Cuentas_Admin
+description: Cuentas administrativas separadas con prefijo adm_
 
 dn: ou=Policies,dc=rehabia,dc=internal
 objectClass: organizationalUnit
 ou: Policies
+description: Politicas de contrasena ppolicy
 
-# --- USUARIOS NOMINALES DE REPRESENTACIÓN POR ROL ---
-dn: uid=lmartin,ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+# --- USUARIOS NOMINALES (150) ---
+dn: uid=lmartin,ou=Usuarios,ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
 objectClass: inetOrgPerson
 objectClass: posixAccount
 objectClass: shadowAccount
@@ -88,12 +273,17 @@ sn: Martin
 givenName: Lucas
 mail: lmartin@rehabia.internal
 title: Director de Operaciones
+departmentNumber: Direccion
+l: Bilbao
+telephoneNumber: 600100001
+employeeNumber: 1
 uidNumber: 10001
 gidNumber: 5001
 homeDirectory: /home/lmartin
+loginShell: /bin/bash
 userPassword: Password_Dir_2026!
 
-dn: uid=agarcia_fisio,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+dn: uid=agarcia_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
 objectClass: inetOrgPerson
 objectClass: posixAccount
 objectClass: shadowAccount
@@ -101,14 +291,19 @@ uid: agarcia_fisio
 cn: Ane Garcia
 sn: Garcia
 givenName: Ane
-mail: agarcia@rehabia.internal
+mail: agarcia_fisio@rehabia.internal
 title: Fisioterapeuta Colegiada
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100002
+employeeNumber: 2
 uidNumber: 10002
 gidNumber: 5004
 homeDirectory: /home/agarcia_fisio
+loginShell: /bin/bash
 userPassword: Password_Clin_2026!
 
-dn: uid=mruiz_rec,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+dn: uid=mruiz_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
 objectClass: inetOrgPerson
 objectClass: posixAccount
 objectClass: shadowAccount
@@ -116,14 +311,19 @@ uid: mruiz_rec
 cn: Marta Ruiz
 sn: Ruiz
 givenName: Marta
-mail: mruiz@rehabia.internal
+mail: mruiz_rec@rehabia.internal
 title: Recepcionista
+departmentNumber: Recepcion
+l: Bilbao
+telephoneNumber: 600100003
+employeeNumber: 3
 uidNumber: 10003
 gidNumber: 5003
 homeDirectory: /home/mruiz_rec
+loginShell: /bin/bash
 userPassword: Password_Rec_2026!
 
-dn: uid=jortiz_adm,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+dn: uid=jortiz_adm,ou=Usuarios,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
 objectClass: inetOrgPerson
 objectClass: posixAccount
 objectClass: shadowAccount
@@ -131,12 +331,4055 @@ uid: jortiz_adm
 cn: Jon Ortiz
 sn: Ortiz
 givenName: Jon
-mail: jortiz@rehabia.internal
+mail: jortiz_adm@rehabia.internal
 title: Administracion y Facturacion
+departmentNumber: Administracion
+l: Bilbao
+telephoneNumber: 600100004
+employeeNumber: 4
 uidNumber: 10004
 gidNumber: 5002
 homeDirectory: /home/jortiz_adm
+loginShell: /bin/bash
 userPassword: Password_Adm_2026!
+
+dn: uid=ietxebarria_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: ietxebarria_fisio
+cn: Iker Etxebarria
+sn: Etxebarria
+givenName: Iker
+mail: ietxebarria_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200001
+employeeNumber: 5
+uidNumber: 10005
+gidNumber: 5004
+homeDirectory: /home/ietxebarria_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}VX22dZhIn8Y2JQX8Rnu3jRBMBVms2uHI
+
+dn: uid=aaguirre_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: aaguirre_fisio
+cn: Amaia Aguirre
+sn: Aguirre
+givenName: Amaia
+mail: aaguirre_fisio@rehabia.internal
+title: Fisioterapeuta Colegiada
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300001
+employeeNumber: 6
+uidNumber: 10006
+gidNumber: 5004
+homeDirectory: /home/aaguirre_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}ARmkHbMzC3pdmp7sUUtqFzLfCPzzfz1r
+
+dn: uid=gbilbao_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: gbilbao_fisio
+cn: Gorka Bilbao
+sn: Bilbao
+givenName: Gorka
+mail: gbilbao_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado
+departmentNumber: Clinica
+l: Durango
+telephoneNumber: 600400001
+employeeNumber: 7
+uidNumber: 10007
+gidNumber: 5004
+homeDirectory: /home/gbilbao_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}JADQPZVWUgqu1sU07lkY5Jk9/QYOR1ii
+
+dn: uid=nsanchez_adm,ou=Usuarios,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: nsanchez_adm
+cn: Nerea Sanchez Lekuona
+sn: Sanchez Lekuona
+givenName: Nerea
+mail: nsanchez_adm@rehabia.internal
+title: Administracion y Facturacion
+departmentNumber: Administracion
+l: Bilbao
+telephoneNumber: 600100101
+employeeNumber: 8
+uidNumber: 10008
+gidNumber: 5002
+homeDirectory: /home/nsanchez_adm
+loginShell: /bin/bash
+userPassword: {SSHA}2AGDwl1QtpVrczLMooGxIoFood3pkZHY
+
+dn: uid=pvazquez_adm,ou=Usuarios,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: pvazquez_adm
+cn: Pablo Vazquez Iglesias
+sn: Vazquez Iglesias
+givenName: Pablo
+mail: pvazquez_adm@rehabia.internal
+title: Administracion y Facturacion
+departmentNumber: Administracion
+l: Bilbao
+telephoneNumber: 600100102
+employeeNumber: 9
+uidNumber: 10009
+gidNumber: 5002
+homeDirectory: /home/pvazquez_adm
+loginShell: /bin/bash
+userPassword: {SSHA}/8fxRBFQ8ivvkzQfyOtdHqq768xfbEtz
+
+dn: uid=clekuona_adm,ou=Usuarios,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: clekuona_adm
+cn: Claudia Lekuona Serrano
+sn: Lekuona Serrano
+givenName: Claudia
+mail: clekuona_adm@rehabia.internal
+title: Administracion y Facturacion
+departmentNumber: Administracion
+l: Bilbao
+telephoneNumber: 600100103
+employeeNumber: 10
+uidNumber: 10010
+gidNumber: 5002
+homeDirectory: /home/clekuona_adm
+loginShell: /bin/bash
+userPassword: {SSHA}bOMLgJEED8UuMLXked8L6ndb19vtbMbv
+
+dn: uid=acastro_adm,ou=Usuarios,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: acastro_adm
+cn: Ander Castro Blanco
+sn: Castro Blanco
+givenName: Ander
+mail: acastro_adm@rehabia.internal
+title: Administracion y Facturacion
+departmentNumber: Administracion
+l: Bilbao
+telephoneNumber: 600100104
+employeeNumber: 11
+uidNumber: 10011
+gidNumber: 5002
+homeDirectory: /home/acastro_adm
+loginShell: /bin/bash
+userPassword: {SSHA}K42UrQC4GrIF4oVZ88hsYO31gO+ozBk2
+
+dn: uid=mserrano_adm,ou=Usuarios,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: mserrano_adm
+cn: Marina Serrano Fernandez
+sn: Serrano Fernandez
+givenName: Marina
+mail: mserrano_adm@rehabia.internal
+title: Administracion y Facturacion
+departmentNumber: Administracion
+l: Bilbao
+telephoneNumber: 600100105
+employeeNumber: 12
+uidNumber: 10012
+gidNumber: 5002
+homeDirectory: /home/mserrano_adm
+loginShell: /bin/bash
+userPassword: {SSHA}4k175bURZCbXEM3oas5rvobU4yX1cZCI
+
+dn: uid=pblanco_adm,ou=Usuarios,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: pblanco_adm
+cn: Peio Blanco Sanchez
+sn: Blanco Sanchez
+givenName: Peio
+mail: pblanco_adm@rehabia.internal
+title: Administracion y Facturacion
+departmentNumber: Administracion
+l: Bilbao
+telephoneNumber: 600100106
+employeeNumber: 13
+uidNumber: 10013
+gidNumber: 5002
+homeDirectory: /home/pblanco_adm
+loginShell: /bin/bash
+userPassword: {SSHA}+Knlc78cPXlaKsU7ElfJGq431aCQwpS0
+
+dn: uid=lvega_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: lvega_fisio
+cn: Lucia Vega Pascual
+sn: Vega Pascual
+givenName: Lucia
+mail: lvega_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100107
+employeeNumber: 14
+uidNumber: 10014
+gidNumber: 5004
+homeDirectory: /home/lvega_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}VZZmj4GqxrbgQ0MiChpDADaD2kk/ODE8
+
+dn: uid=dpascual_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: dpascual_fisio
+cn: Daniel Pascual Navarro
+sn: Pascual Navarro
+givenName: Daniel
+mail: dpascual_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100108
+employeeNumber: 15
+uidNumber: 10015
+gidNumber: 5004
+homeDirectory: /home/dpascual_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}d2b/wh+/vfKX9rE1HPlJVWQyW+yc3uXo
+
+dn: uid=carrieta_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: carrieta_fisio
+cn: Carlos Arrieta Castro
+sn: Arrieta Castro
+givenName: Carlos
+mail: carrieta_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100109
+employeeNumber: 16
+uidNumber: 10016
+gidNumber: 5004
+homeDirectory: /home/carrieta_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}FVAQoETXjYJEq4j4QxPpKsO871+eh90C
+
+dn: uid=marana_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: marana_fisio
+cn: Marina Arana Delgado
+sn: Arana Delgado
+givenName: Marina
+mail: marana_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100110
+employeeNumber: 17
+uidNumber: 10017
+gidNumber: 5004
+homeDirectory: /home/marana_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}qQ8VzKBX5kNIJ/qG/VdDXPoZ2yJ0Z/7U
+
+dn: uid=jlekuona_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: jlekuona_fisio
+cn: Julen Lekuona Santos
+sn: Lekuona Santos
+givenName: Julen
+mail: jlekuona_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100111
+employeeNumber: 18
+uidNumber: 10018
+gidNumber: 5004
+homeDirectory: /home/jlekuona_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}v22RdOrs6orlEh/tijALDvjzuQ3/BlZg
+
+dn: uid=aiglesias_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: aiglesias_fisio
+cn: Aitor Iglesias Cortes
+sn: Iglesias Cortes
+givenName: Aitor
+mail: aiglesias_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100112
+employeeNumber: 19
+uidNumber: 10019
+gidNumber: 5004
+homeDirectory: /home/aiglesias_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}SnILf7LfSEp/fF9B5Fbo5JxMIUY4f0y0
+
+dn: uid=asanchez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: asanchez_fisio
+cn: Alba Sanchez Ortega
+sn: Sanchez Ortega
+givenName: Alba
+mail: asanchez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100113
+employeeNumber: 20
+uidNumber: 10020
+gidNumber: 5004
+homeDirectory: /home/asanchez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}Qf2hdeZqSZdxNiD6ZHfE3wonRsrt8LA9
+
+dn: uid=iecheverria_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: iecheverria_fisio
+cn: Idoia Echeverria Larranaga
+sn: Echeverria Larranaga
+givenName: Idoia
+mail: iecheverria_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100114
+employeeNumber: 21
+uidNumber: 10021
+gidNumber: 5004
+homeDirectory: /home/iecheverria_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}ouj0yGcL2hyAsrnB1xJvC4ZgGBTgXkY7
+
+dn: uid=iperez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: iperez_fisio
+cn: Imanol Perez Gonzalez
+sn: Perez Gonzalez
+givenName: Imanol
+mail: iperez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100115
+employeeNumber: 22
+uidNumber: 10022
+gidNumber: 5004
+homeDirectory: /home/iperez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}wnfy5CqI8cvwNmBLQtbcs/LcTBIACOiS
+
+dn: uid=pdelgado_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: pdelgado_fisio
+cn: Pablo Delgado Sanchez
+sn: Delgado Sanchez
+givenName: Pablo
+mail: pdelgado_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100116
+employeeNumber: 23
+uidNumber: 10023
+gidNumber: 5004
+homeDirectory: /home/pdelgado_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}+WfSYMb97d48XOZMVRiV3yhClMHuPViT
+
+dn: uid=jlopez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: jlopez_fisio
+cn: Javier Lopez Castro
+sn: Lopez Castro
+givenName: Javier
+mail: jlopez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100117
+employeeNumber: 24
+uidNumber: 10024
+gidNumber: 5004
+homeDirectory: /home/jlopez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}fl06JKCTD5cd926JU/CE4oBGVzT5JW8x
+
+dn: uid=lgil_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: lgil_fisio
+cn: Lucia Gil Landa
+sn: Gil Landa
+givenName: Lucia
+mail: lgil_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100118
+employeeNumber: 25
+uidNumber: 10025
+gidNumber: 5004
+homeDirectory: /home/lgil_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}aI7HcDTKBffWQlKQRfsOZHHEkK11s79P
+
+dn: uid=jnavarro_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: jnavarro_fisio
+cn: Julen Navarro Castro
+sn: Navarro Castro
+givenName: Julen
+mail: jnavarro_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100119
+employeeNumber: 26
+uidNumber: 10026
+gidNumber: 5004
+homeDirectory: /home/jnavarro_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}8hqdCKkO4eFdfytGtreTeo8/B2n1sJRH
+
+dn: uid=ccortes_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: ccortes_fisio
+cn: Claudia Cortes Navarro
+sn: Cortes Navarro
+givenName: Claudia
+mail: ccortes_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100120
+employeeNumber: 27
+uidNumber: 10027
+gidNumber: 5004
+homeDirectory: /home/ccortes_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}fiNM0J6DsTKho8pLqhg0gVBGwa8O7Als
+
+dn: uid=rotxoa_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: rotxoa_fisio
+cn: Raul Otxoa Diaz
+sn: Otxoa Diaz
+givenName: Raul
+mail: rotxoa_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100121
+employeeNumber: 28
+uidNumber: 10028
+gidNumber: 5004
+homeDirectory: /home/rotxoa_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}zT0MrajsDZ6/Rp13o+N13/i64Wmj2isX
+
+dn: uid=acortes_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: acortes_fisio
+cn: Alvaro Cortes Iglesias
+sn: Cortes Iglesias
+givenName: Alvaro
+mail: acortes_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100122
+employeeNumber: 29
+uidNumber: 10029
+gidNumber: 5004
+homeDirectory: /home/acortes_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}suksX1EobUYwa2iD668I2LN/3cxuenMJ
+
+dn: uid=mnavarro_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: mnavarro_fisio
+cn: Miren Navarro Mendizabal
+sn: Navarro Mendizabal
+givenName: Miren
+mail: mnavarro_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100123
+employeeNumber: 30
+uidNumber: 10030
+gidNumber: 5004
+homeDirectory: /home/mnavarro_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}Z/PY4/eKgEFie6xL+2qzhwJ6EcfB9npl
+
+dn: uid=igonzalez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: igonzalez_fisio
+cn: Itziar Gonzalez Iglesias
+sn: Gonzalez Iglesias
+givenName: Itziar
+mail: igonzalez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100124
+employeeNumber: 31
+uidNumber: 10031
+gidNumber: 5004
+homeDirectory: /home/igonzalez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}ngKnq4S16SIZ0xjwaVSix4xYL2dhTFk4
+
+dn: uid=ldominguez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: ldominguez_fisio
+cn: Lucia Dominguez Gomez
+sn: Dominguez Gomez
+givenName: Lucia
+mail: ldominguez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100125
+employeeNumber: 32
+uidNumber: 10032
+gidNumber: 5004
+homeDirectory: /home/ldominguez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}moTDFZ3uuInPdlfbmg5hATFXHrHdMoGS
+
+dn: uid=svazquez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: svazquez_fisio
+cn: Saioa Vazquez Vazquez
+sn: Vazquez Vazquez
+givenName: Saioa
+mail: svazquez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100126
+employeeNumber: 33
+uidNumber: 10033
+gidNumber: 5004
+homeDirectory: /home/svazquez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}eopcetjPmO8Csw9V6F5wlVPezzP8goBG
+
+dn: uid=sgonzalez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: sgonzalez_fisio
+cn: Sara Gonzalez Iglesias
+sn: Gonzalez Iglesias
+givenName: Sara
+mail: sgonzalez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100127
+employeeNumber: 34
+uidNumber: 10034
+gidNumber: 5004
+homeDirectory: /home/sgonzalez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}7hO6aPWJNgo9yHidjtEZxzzixM+gIilx
+
+dn: uid=brodriguez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: brodriguez_fisio
+cn: Benat Rodriguez Echeverria
+sn: Rodriguez Echeverria
+givenName: Benat
+mail: brodriguez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100128
+employeeNumber: 35
+uidNumber: 10035
+gidNumber: 5004
+homeDirectory: /home/brodriguez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}JRwP1CdEEEonGCrT0ptluP8IHTMj8QSw
+
+dn: uid=dvazquez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: dvazquez_fisio
+cn: David Vazquez Perez
+sn: Vazquez Perez
+givenName: David
+mail: dvazquez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100129
+employeeNumber: 36
+uidNumber: 10036
+gidNumber: 5004
+homeDirectory: /home/dvazquez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}TcGD3uARuTMM25T7phVcA9oatBWA9YXr
+
+dn: uid=izubiaur_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: izubiaur_fisio
+cn: Irene Zubiaur Basterra
+sn: Zubiaur Basterra
+givenName: Irene
+mail: izubiaur_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100130
+employeeNumber: 37
+uidNumber: 10037
+gidNumber: 5004
+homeDirectory: /home/izubiaur_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}GWFQVGZ8Th/313OEKSOPLPpx/PSebJh+
+
+dn: uid=apascual_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: apascual_fisio
+cn: Ander Pascual Fernandez
+sn: Pascual Fernandez
+givenName: Ander
+mail: apascual_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100131
+employeeNumber: 38
+uidNumber: 10038
+gidNumber: 5004
+homeDirectory: /home/apascual_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}clS7FGv9Y748yMtkhD/NTpQtuu3sexxb
+
+dn: uid=ribarra_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: ribarra_fisio
+cn: Ruben Ibarra Ibarra
+sn: Ibarra Ibarra
+givenName: Ruben
+mail: ribarra_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100132
+employeeNumber: 39
+uidNumber: 10039
+gidNumber: 5004
+homeDirectory: /home/ribarra_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}YOhUInaLj2DF2q7run0XVuFJgo/tfDP8
+
+dn: uid=emarin_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: emarin_fisio
+cn: Elena Marin Rubio
+sn: Marin Rubio
+givenName: Elena
+mail: emarin_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100133
+employeeNumber: 40
+uidNumber: 10040
+gidNumber: 5004
+homeDirectory: /home/emarin_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}M0nR9yew7se/2evMssPH2R6LK1VOrVA6
+
+dn: uid=cortega_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: cortega_fisio
+cn: Carmen Ortega Cortes
+sn: Ortega Cortes
+givenName: Carmen
+mail: cortega_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100134
+employeeNumber: 41
+uidNumber: 10041
+gidNumber: 5004
+homeDirectory: /home/cortega_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}Z2Hza1HaHidDXQoDDhxpJ+k2yQp0jq+L
+
+dn: uid=durrutia_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: durrutia_fisio
+cn: David Urrutia Diaz
+sn: Urrutia Diaz
+givenName: David
+mail: durrutia_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100135
+employeeNumber: 42
+uidNumber: 10042
+gidNumber: 5004
+homeDirectory: /home/durrutia_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}6ocjT0Ut9/TmrK8uvcQPMxTceOrAo7le
+
+dn: uid=amendizabal_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: amendizabal_fisio
+cn: Ander Mendizabal Zubiaur
+sn: Mendizabal Zubiaur
+givenName: Ander
+mail: amendizabal_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100136
+employeeNumber: 43
+uidNumber: 10043
+gidNumber: 5004
+homeDirectory: /home/amendizabal_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}AInj1+NHGl7fv/sYFi7zgzaIXF2z7BOU
+
+dn: uid=anavarro_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: anavarro_fisio
+cn: Adrian Navarro Basterra
+sn: Navarro Basterra
+givenName: Adrian
+mail: anavarro_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100137
+employeeNumber: 44
+uidNumber: 10044
+gidNumber: 5004
+homeDirectory: /home/anavarro_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}uEFTYE3esWoTC2MH757EtBcd7u33PWbx
+
+dn: uid=dcortes_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: dcortes_fisio
+cn: David Cortes Medina
+sn: Cortes Medina
+givenName: David
+mail: dcortes_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100138
+employeeNumber: 45
+uidNumber: 10045
+gidNumber: 5004
+homeDirectory: /home/dcortes_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}6c0Az/ahZm8w6SQmwtMQQb6QGN9cDjmc
+
+dn: uid=bserrano_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: bserrano_fisio
+cn: Benat Serrano Lopez
+sn: Serrano Lopez
+givenName: Benat
+mail: bserrano_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100139
+employeeNumber: 46
+uidNumber: 10046
+gidNumber: 5004
+homeDirectory: /home/bserrano_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}w/rg8r4y4ZYY2eBj/Rubif7wSjrIrQoX
+
+dn: uid=iotxoa_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: iotxoa_fisio
+cn: Ivan Otxoa Basterra
+sn: Otxoa Basterra
+givenName: Ivan
+mail: iotxoa_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100140
+employeeNumber: 47
+uidNumber: 10047
+gidNumber: 5004
+homeDirectory: /home/iotxoa_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}mG3RQ+d6jFrJPKI4AkoIyss7k5NyJiCF
+
+dn: uid=isantos_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: isantos_fisio
+cn: Irene Santos Vega
+sn: Santos Vega
+givenName: Irene
+mail: isantos_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100141
+employeeNumber: 48
+uidNumber: 10048
+gidNumber: 5004
+homeDirectory: /home/isantos_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}CKT6TdO965EwQm4B8rvvkoVsP553qZ3H
+
+dn: uid=atorres_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: atorres_fisio
+cn: Adrian Torres Pascual
+sn: Torres Pascual
+givenName: Adrian
+mail: atorres_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100142
+employeeNumber: 49
+uidNumber: 10049
+gidNumber: 5004
+homeDirectory: /home/atorres_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}AOcj2hLUavnNsPn5k9BVX+7yaYIPfZxU
+
+dn: uid=sbengoetxea_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: sbengoetxea_fisio
+cn: Saioa Bengoetxea Mendizabal
+sn: Bengoetxea Mendizabal
+givenName: Saioa
+mail: sbengoetxea_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100143
+employeeNumber: 50
+uidNumber: 10050
+gidNumber: 5004
+homeDirectory: /home/sbengoetxea_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}k7lst940ez73xMkMTS5PaWiN33pclf96
+
+dn: uid=sugarte_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: sugarte_fisio
+cn: Silvia Ugarte Otxoa
+sn: Ugarte Otxoa
+givenName: Silvia
+mail: sugarte_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100144
+employeeNumber: 51
+uidNumber: 10051
+gidNumber: 5004
+homeDirectory: /home/sugarte_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}B8kEzMnT8J6csW/0588SMjqRHm4w1kfF
+
+dn: uid=xurrutia_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: xurrutia_fisio
+cn: Xabier Urrutia Pascual
+sn: Urrutia Pascual
+givenName: Xabier
+mail: xurrutia_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100145
+employeeNumber: 52
+uidNumber: 10052
+gidNumber: 5004
+homeDirectory: /home/xurrutia_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}kGPNXi5opghrulbXbC/SM4eEJPbpI2wL
+
+dn: uid=dnavarro_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: dnavarro_fisio
+cn: Diego Navarro Rodriguez
+sn: Navarro Rodriguez
+givenName: Diego
+mail: dnavarro_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100146
+employeeNumber: 53
+uidNumber: 10053
+gidNumber: 5004
+homeDirectory: /home/dnavarro_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}SIZ9zcRsu80cXwDZjizfmgj21FzmKiLl
+
+dn: uid=sgomez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: sgomez_fisio
+cn: Sara Gomez Sanchez
+sn: Gomez Sanchez
+givenName: Sara
+mail: sgomez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100147
+employeeNumber: 54
+uidNumber: 10054
+gidNumber: 5004
+homeDirectory: /home/sgomez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}PrkY7Je0BJbUHkblabSMCkq7W7vhKixY
+
+dn: uid=bmedina_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: bmedina_fisio
+cn: Benat Medina Molina
+sn: Medina Molina
+givenName: Benat
+mail: bmedina_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100148
+employeeNumber: 55
+uidNumber: 10055
+gidNumber: 5004
+homeDirectory: /home/bmedina_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}Twc2HYSiYpKf6mZMk9B2L5gWhc5wgPrU
+
+dn: uid=lvazquez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: lvazquez_fisio
+cn: Laura Vazquez Zubiaur
+sn: Vazquez Zubiaur
+givenName: Laura
+mail: lvazquez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100149
+employeeNumber: 56
+uidNumber: 10056
+gidNumber: 5004
+homeDirectory: /home/lvazquez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}EVaz3fblMg+XbotpeWBgEi9L1413Tx5u
+
+dn: uid=idiaz_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: idiaz_fisio
+cn: Irene Diaz Gil
+sn: Diaz Gil
+givenName: Irene
+mail: idiaz_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100150
+employeeNumber: 57
+uidNumber: 10057
+gidNumber: 5004
+homeDirectory: /home/idiaz_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}0cFEiAWM2nYtZCR/tzWHYttzSLHLyzhW
+
+dn: uid=ilarranaga_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: ilarranaga_fisio
+cn: Ivan Larranaga Lopez
+sn: Larranaga Lopez
+givenName: Ivan
+mail: ilarranaga_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100151
+employeeNumber: 58
+uidNumber: 10058
+gidNumber: 5004
+homeDirectory: /home/ilarranaga_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}tEkaiWiKCSC91Bz58Qw3xi+Z/A0tiAxD
+
+dn: uid=ilekuona_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: ilekuona_fisio
+cn: Irene Lekuona Bengoetxea
+sn: Lekuona Bengoetxea
+givenName: Irene
+mail: ilekuona_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100152
+employeeNumber: 59
+uidNumber: 10059
+gidNumber: 5004
+homeDirectory: /home/ilekuona_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}ZQl2Aila7f1FWVrA0uoVCquWx5pt+6Cn
+
+dn: uid=rvazquez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: rvazquez_fisio
+cn: Rafael Vazquez Serrano
+sn: Vazquez Serrano
+givenName: Rafael
+mail: rvazquez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100153
+employeeNumber: 60
+uidNumber: 10060
+gidNumber: 5004
+homeDirectory: /home/rvazquez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}maIj2TfQ/4b6p3ixLY3iXbNbVVvFMr99
+
+dn: uid=celorza_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: celorza_fisio
+cn: Carlos Elorza Ibarra
+sn: Elorza Ibarra
+givenName: Carlos
+mail: celorza_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100154
+employeeNumber: 61
+uidNumber: 10061
+gidNumber: 5004
+homeDirectory: /home/celorza_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}W01FtytwtAJ0eVcaRKTUoY4jYWKZZ/W6
+
+dn: uid=svega_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: svega_fisio
+cn: Silvia Vega Vega
+sn: Vega Vega
+givenName: Silvia
+mail: svega_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100155
+employeeNumber: 62
+uidNumber: 10062
+gidNumber: 5004
+homeDirectory: /home/svega_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}NWUByiOWOH1yQq5WkdiuZwOoCV82kdMJ
+
+dn: uid=msantos_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: msantos_fisio
+cn: Mikel Santos Mendizabal
+sn: Santos Mendizabal
+givenName: Mikel
+mail: msantos_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100156
+employeeNumber: 63
+uidNumber: 10063
+gidNumber: 5004
+homeDirectory: /home/msantos_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}Hug8MuZYO431ZZCNtl8F8Xnd0zHnH11/
+
+dn: uid=ubengoetxea_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: ubengoetxea_fisio
+cn: Unai Bengoetxea Garate
+sn: Bengoetxea Garate
+givenName: Unai
+mail: ubengoetxea_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100157
+employeeNumber: 64
+uidNumber: 10064
+gidNumber: 5004
+homeDirectory: /home/ubengoetxea_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}j8YlP/LbjLRNZ4AUkLU7WSLxqBB6ylez
+
+dn: uid=arodriguez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: arodriguez_fisio
+cn: Alvaro Rodriguez Ortega
+sn: Rodriguez Ortega
+givenName: Alvaro
+mail: arodriguez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100158
+employeeNumber: 65
+uidNumber: 10065
+gidNumber: 5004
+homeDirectory: /home/arodriguez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}2Jd9fiZjv/nCUD9LvyHmpN9kL2u+wp59
+
+dn: uid=curiarte_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: curiarte_fisio
+cn: Carlos Uriarte Mendizabal
+sn: Uriarte Mendizabal
+givenName: Carlos
+mail: curiarte_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100159
+employeeNumber: 66
+uidNumber: 10066
+gidNumber: 5004
+homeDirectory: /home/curiarte_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}LfI3PkM9e/Pj8XMtRX2IxNyXlk2LHdaV
+
+dn: uid=amoreno_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: amoreno_fisio
+cn: Aitor Moreno Mendizabal
+sn: Moreno Mendizabal
+givenName: Aitor
+mail: amoreno_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Bilbao
+telephoneNumber: 600100160
+employeeNumber: 67
+uidNumber: 10067
+gidNumber: 5004
+homeDirectory: /home/amoreno_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}MEGhR3WKy69PiWVdOqtVCIBXuNj1/22V
+
+dn: uid=sarana,ou=Usuarios,ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: sarana
+cn: Sergio Arana Larranaga
+sn: Arana Larranaga
+givenName: Sergio
+mail: sarana@rehabia.internal
+title: Coordinacion y Direccion
+departmentNumber: Direccion
+l: Bilbao
+telephoneNumber: 600100161
+employeeNumber: 68
+uidNumber: 10068
+gidNumber: 5001
+homeDirectory: /home/sarana
+loginShell: /bin/bash
+userPassword: {SSHA}rvp+dzO2Hgz3CHOEa6HJ07mHaR1Y/GMV
+
+dn: uid=mbengoetxea,ou=Usuarios,ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: mbengoetxea
+cn: Marina Bengoetxea Olazabal
+sn: Bengoetxea Olazabal
+givenName: Marina
+mail: mbengoetxea@rehabia.internal
+title: Coordinacion y Direccion
+departmentNumber: Direccion
+l: Bilbao
+telephoneNumber: 600100162
+employeeNumber: 69
+uidNumber: 10069
+gidNumber: 5001
+homeDirectory: /home/mbengoetxea
+loginShell: /bin/bash
+userPassword: {SSHA}9mTAnj+3r0QKIjWkg7rbqm9DPhQxW8dR
+
+dn: uid=gmendizabal,ou=Usuarios,ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: gmendizabal
+cn: Garazi Mendizabal Ramos
+sn: Mendizabal Ramos
+givenName: Garazi
+mail: gmendizabal@rehabia.internal
+title: Coordinacion y Direccion
+departmentNumber: Direccion
+l: Bilbao
+telephoneNumber: 600100163
+employeeNumber: 70
+uidNumber: 10070
+gidNumber: 5001
+homeDirectory: /home/gmendizabal
+loginShell: /bin/bash
+userPassword: {SSHA}W172T1P0XJOFFBDSySqHwb0muJ6VCPtW
+
+dn: uid=mlarranaga_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: mlarranaga_rec
+cn: Marina Larranaga Fernandez
+sn: Larranaga Fernandez
+givenName: Marina
+mail: mlarranaga_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Bilbao
+telephoneNumber: 600100164
+employeeNumber: 71
+uidNumber: 10071
+gidNumber: 5003
+homeDirectory: /home/mlarranaga_rec
+loginShell: /bin/bash
+userPassword: {SSHA}dEf2oYG4osnVUtjRIB5wCmS8N0aNJ5T8
+
+dn: uid=dgil_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: dgil_rec
+cn: Daniel Gil Castro
+sn: Gil Castro
+givenName: Daniel
+mail: dgil_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Bilbao
+telephoneNumber: 600100165
+employeeNumber: 72
+uidNumber: 10072
+gidNumber: 5003
+homeDirectory: /home/dgil_rec
+loginShell: /bin/bash
+userPassword: {SSHA}hxAvG+dJNUQmAADTVKJ7Lgnr4OVvdY+Z
+
+dn: uid=lmarin_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: lmarin_rec
+cn: Lorea Marin Santos
+sn: Marin Santos
+givenName: Lorea
+mail: lmarin_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Bilbao
+telephoneNumber: 600100166
+employeeNumber: 73
+uidNumber: 10073
+gidNumber: 5003
+homeDirectory: /home/lmarin_rec
+loginShell: /bin/bash
+userPassword: {SSHA}tLL2ej4zjRHCBY7B6sXTJWdifcHcmmLf
+
+dn: uid=ddelgado_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: ddelgado_rec
+cn: Daniel Delgado Santos
+sn: Delgado Santos
+givenName: Daniel
+mail: ddelgado_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Bilbao
+telephoneNumber: 600100167
+employeeNumber: 74
+uidNumber: 10074
+gidNumber: 5003
+homeDirectory: /home/ddelgado_rec
+loginShell: /bin/bash
+userPassword: {SSHA}dxWXHOJJAmDc80lHIU/Sc/IoikPRNNvi
+
+dn: uid=iurrutia_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: iurrutia_rec
+cn: Imanol Urrutia Otxoa
+sn: Urrutia Otxoa
+givenName: Imanol
+mail: iurrutia_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Bilbao
+telephoneNumber: 600100168
+employeeNumber: 75
+uidNumber: 10075
+gidNumber: 5003
+homeDirectory: /home/iurrutia_rec
+loginShell: /bin/bash
+userPassword: {SSHA}Q9E4bH59PZ99CVhLGQdLqEz9bVYWXdhn
+
+dn: uid=asanchez_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: asanchez_rec
+cn: Aitor Sanchez Zubiaur
+sn: Sanchez Zubiaur
+givenName: Aitor
+mail: asanchez_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Bilbao
+telephoneNumber: 600100169
+employeeNumber: 76
+uidNumber: 10076
+gidNumber: 5003
+homeDirectory: /home/asanchez_rec
+loginShell: /bin/bash
+userPassword: {SSHA}KdvqjJjNpA0QZeEjNYDrIhUaRTSnx+k1
+
+dn: uid=imolina_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: imolina_rec
+cn: Ivan Molina Diaz
+sn: Molina Diaz
+givenName: Ivan
+mail: imolina_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Bilbao
+telephoneNumber: 600100170
+employeeNumber: 77
+uidNumber: 10077
+gidNumber: 5003
+homeDirectory: /home/imolina_rec
+loginShell: /bin/bash
+userPassword: {SSHA}huLSzrr1wbKYHfVHzKGgaKNSaKjmNEEC
+
+dn: uid=rpascual_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: rpascual_rec
+cn: Raul Pascual Molina
+sn: Pascual Molina
+givenName: Raul
+mail: rpascual_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Bilbao
+telephoneNumber: 600100171
+employeeNumber: 78
+uidNumber: 10078
+gidNumber: 5003
+homeDirectory: /home/rpascual_rec
+loginShell: /bin/bash
+userPassword: {SSHA}6kk5zIR30ugXLi2KEEJ2UXRTcO6tmJqF
+
+dn: uid=ndominguez_adm,ou=Usuarios,ou=Administracion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: ndominguez_adm
+cn: Noelia Dominguez Olazabal
+sn: Dominguez Olazabal
+givenName: Noelia
+mail: ndominguez_adm@rehabia.internal
+title: Administracion y Facturacion
+departmentNumber: Administracion
+l: Barakaldo
+telephoneNumber: 600200101
+employeeNumber: 79
+uidNumber: 10079
+gidNumber: 5002
+homeDirectory: /home/ndominguez_adm
+loginShell: /bin/bash
+userPassword: {SSHA}AZan72TBD3H3XApNddpRXBUnpvUJrGi2
+
+dn: uid=avega_adm,ou=Usuarios,ou=Administracion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: avega_adm
+cn: Adrian Vega Fernandez
+sn: Vega Fernandez
+givenName: Adrian
+mail: avega_adm@rehabia.internal
+title: Administracion y Facturacion
+departmentNumber: Administracion
+l: Barakaldo
+telephoneNumber: 600200102
+employeeNumber: 80
+uidNumber: 10080
+gidNumber: 5002
+homeDirectory: /home/avega_adm
+loginShell: /bin/bash
+userPassword: {SSHA}wH2gjBDBpYXi/jTOCS6aGMYcE2ZXK7q1
+
+dn: uid=agil_adm,ou=Usuarios,ou=Administracion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: agil_adm
+cn: Asier Gil Rodriguez
+sn: Gil Rodriguez
+givenName: Asier
+mail: agil_adm@rehabia.internal
+title: Administracion y Facturacion
+departmentNumber: Administracion
+l: Barakaldo
+telephoneNumber: 600200103
+employeeNumber: 81
+uidNumber: 10081
+gidNumber: 5002
+homeDirectory: /home/agil_adm
+loginShell: /bin/bash
+userPassword: {SSHA}22s45wGXIJGc3q9o2xxu8hmnSIm4HWq1
+
+dn: uid=polazabal_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: polazabal_fisio
+cn: Paula Olazabal Perez
+sn: Olazabal Perez
+givenName: Paula
+mail: polazabal_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200104
+employeeNumber: 82
+uidNumber: 10082
+gidNumber: 5004
+homeDirectory: /home/polazabal_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}vG687sXhCQsnO6HXVftIi9NH0efBvDVI
+
+dn: uid=avazquez_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: avazquez_fisio
+cn: Adrian Vazquez Perez
+sn: Vazquez Perez
+givenName: Adrian
+mail: avazquez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200105
+employeeNumber: 83
+uidNumber: 10083
+gidNumber: 5004
+homeDirectory: /home/avazquez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}wIyjf9+SXFDVN8D+TYsCytTEG4rDAt+B
+
+dn: uid=irodriguez_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: irodriguez_fisio
+cn: Itziar Rodriguez Arrieta
+sn: Rodriguez Arrieta
+givenName: Itziar
+mail: irodriguez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200106
+employeeNumber: 84
+uidNumber: 10084
+gidNumber: 5004
+homeDirectory: /home/irodriguez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}tk5WMMUGdcgJO+LIv9QNQWfGmodrR2yz
+
+dn: uid=oolazabal_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: oolazabal_fisio
+cn: Oier Olazabal Pascual
+sn: Olazabal Pascual
+givenName: Oier
+mail: oolazabal_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200107
+employeeNumber: 85
+uidNumber: 10085
+gidNumber: 5004
+homeDirectory: /home/oolazabal_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}Fc95/e9C+aTnQEjgvFuFhh00j6OsTlPx
+
+dn: uid=nvazquez_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: nvazquez_fisio
+cn: Naiara Vazquez Rodriguez
+sn: Vazquez Rodriguez
+givenName: Naiara
+mail: nvazquez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200108
+employeeNumber: 86
+uidNumber: 10086
+gidNumber: 5004
+homeDirectory: /home/nvazquez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}+HdJ6nTuq2qP2ATnY57WUxIavU/fhZ6i
+
+dn: uid=kurrutia_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: kurrutia_fisio
+cn: Koldo Urrutia Marin
+sn: Urrutia Marin
+givenName: Koldo
+mail: kurrutia_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200109
+employeeNumber: 87
+uidNumber: 10087
+gidNumber: 5004
+homeDirectory: /home/kurrutia_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}7BlvWNcAR5jkrb3V38Oix66ft52PoKYk
+
+dn: uid=ibengoetxea_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: ibengoetxea_fisio
+cn: Irene Bengoetxea Zabala
+sn: Bengoetxea Zabala
+givenName: Irene
+mail: ibengoetxea_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200110
+employeeNumber: 88
+uidNumber: 10088
+gidNumber: 5004
+homeDirectory: /home/ibengoetxea_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}6Ijlq0oz9VvESTOB2ciXN9a3R6Lb3im/
+
+dn: uid=alekuona_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: alekuona_fisio
+cn: Aitor Lekuona Pascual
+sn: Lekuona Pascual
+givenName: Aitor
+mail: alekuona_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200111
+employeeNumber: 89
+uidNumber: 10089
+gidNumber: 5004
+homeDirectory: /home/alekuona_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}M2w3qIM0K17geR8sJo2u+3oOiHFzNj5a
+
+dn: uid=mibarra_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: mibarra_fisio
+cn: Mikel Ibarra Olazabal
+sn: Ibarra Olazabal
+givenName: Mikel
+mail: mibarra_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200112
+employeeNumber: 90
+uidNumber: 10090
+gidNumber: 5004
+homeDirectory: /home/mibarra_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}oOQwrxiJJ9NPtXWrYmWaEdYXdDIkvceA
+
+dn: uid=cfernandez_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: cfernandez_fisio
+cn: Claudia Fernandez Elorza
+sn: Fernandez Elorza
+givenName: Claudia
+mail: cfernandez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200113
+employeeNumber: 91
+uidNumber: 10091
+gidNumber: 5004
+homeDirectory: /home/cfernandez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}JXAZOlOA+HAFSaTuYZPYlAr7PZhdKHUp
+
+dn: uid=mvazquez_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: mvazquez_fisio
+cn: Maite Vazquez Gil
+sn: Vazquez Gil
+givenName: Maite
+mail: mvazquez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200114
+employeeNumber: 92
+uidNumber: 10092
+gidNumber: 5004
+homeDirectory: /home/mvazquez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}h6eeyEOKeRT20R+PcukrXBkEbLR/JvKn
+
+dn: uid=jiglesias_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: jiglesias_fisio
+cn: Josu Iglesias Zubiaur
+sn: Iglesias Zubiaur
+givenName: Josu
+mail: jiglesias_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200115
+employeeNumber: 93
+uidNumber: 10093
+gidNumber: 5004
+homeDirectory: /home/jiglesias_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}e7+ximP/hA5fJgDC99I2mPgqTVQuCBmp
+
+dn: uid=csanchez_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: csanchez_fisio
+cn: Carlos Sanchez Marin
+sn: Sanchez Marin
+givenName: Carlos
+mail: csanchez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200116
+employeeNumber: 94
+uidNumber: 10094
+gidNumber: 5004
+homeDirectory: /home/csanchez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}QsSou5its5Y6XG1JvELphQIGtEJaGsHY
+
+dn: uid=snavarro_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: snavarro_fisio
+cn: Sara Navarro Cortes
+sn: Navarro Cortes
+givenName: Sara
+mail: snavarro_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200117
+employeeNumber: 95
+uidNumber: 10095
+gidNumber: 5004
+homeDirectory: /home/snavarro_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}URXqbvEtl/cGl5Jnm6VnVd/kekCjkBum
+
+dn: uid=mgarate_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: mgarate_fisio
+cn: Marina Garate Gil
+sn: Garate Gil
+givenName: Marina
+mail: mgarate_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200118
+employeeNumber: 96
+uidNumber: 10096
+gidNumber: 5004
+homeDirectory: /home/mgarate_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}n4WVGImMGT/UYDiEtWIk3hkOVtcSQRy5
+
+dn: uid=pramos_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: pramos_fisio
+cn: Paula Ramos Iglesias
+sn: Ramos Iglesias
+givenName: Paula
+mail: pramos_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200119
+employeeNumber: 97
+uidNumber: 10097
+gidNumber: 5004
+homeDirectory: /home/pramos_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}mzjEfTzNhK9XMz7I42AAzi24kGBd5/lD
+
+dn: uid=sortega_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: sortega_fisio
+cn: Saioa Ortega Serrano
+sn: Ortega Serrano
+givenName: Saioa
+mail: sortega_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200120
+employeeNumber: 98
+uidNumber: 10098
+gidNumber: 5004
+homeDirectory: /home/sortega_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}ouEEdNj1tEA8UmUxrLQXHHZlxYbwHvm4
+
+dn: uid=lcastro_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: lcastro_fisio
+cn: Laura Castro Gonzalez
+sn: Castro Gonzalez
+givenName: Laura
+mail: lcastro_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Barakaldo
+telephoneNumber: 600200121
+employeeNumber: 99
+uidNumber: 10099
+gidNumber: 5004
+homeDirectory: /home/lcastro_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}t/dheKtrpSei6nvxvDHxfMFyev77NHCP
+
+dn: uid=acortes,ou=Usuarios,ou=Direccion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: acortes
+cn: Alba Cortes Echeverria
+sn: Cortes Echeverria
+givenName: Alba
+mail: acortes@rehabia.internal
+title: Coordinacion y Direccion
+departmentNumber: Direccion
+l: Barakaldo
+telephoneNumber: 600200122
+employeeNumber: 100
+uidNumber: 10100
+gidNumber: 5001
+homeDirectory: /home/acortes
+loginShell: /bin/bash
+userPassword: {SSHA}tze7DMxzdlPZ6g/OhNjIVoIs2YQsDLS+
+
+dn: uid=mserrano,ou=Usuarios,ou=Direccion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: mserrano
+cn: Mikel Serrano Urrutia
+sn: Serrano Urrutia
+givenName: Mikel
+mail: mserrano@rehabia.internal
+title: Coordinacion y Direccion
+departmentNumber: Direccion
+l: Barakaldo
+telephoneNumber: 600200123
+employeeNumber: 101
+uidNumber: 10101
+gidNumber: 5001
+homeDirectory: /home/mserrano
+loginShell: /bin/bash
+userPassword: {SSHA}QaRb5yT3X8bBS3szgZQMEOV0xydpspiH
+
+dn: uid=ilarranaga,ou=Usuarios,ou=Direccion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: ilarranaga
+cn: Idoia Larranaga Zabala
+sn: Larranaga Zabala
+givenName: Idoia
+mail: ilarranaga@rehabia.internal
+title: Coordinacion y Direccion
+departmentNumber: Direccion
+l: Barakaldo
+telephoneNumber: 600200124
+employeeNumber: 102
+uidNumber: 10102
+gidNumber: 5001
+homeDirectory: /home/ilarranaga
+loginShell: /bin/bash
+userPassword: {SSHA}C8PfrqrMiNlhZVcDz6s1nvRIfk+Xb1P3
+
+dn: uid=esantos,ou=Usuarios,ou=Direccion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: esantos
+cn: Eneko Santos Zubiaur
+sn: Santos Zubiaur
+givenName: Eneko
+mail: esantos@rehabia.internal
+title: Coordinacion y Direccion
+departmentNumber: Direccion
+l: Barakaldo
+telephoneNumber: 600200125
+employeeNumber: 103
+uidNumber: 10103
+gidNumber: 5001
+homeDirectory: /home/esantos
+loginShell: /bin/bash
+userPassword: {SSHA}cZx+q9V1rw0EtLpP8v9dU1E2I0/LgSLP
+
+dn: uid=alarranaga_rec,ou=Usuarios,ou=Recepcion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: alarranaga_rec
+cn: Ainhoa Larranaga Zubiaur
+sn: Larranaga Zubiaur
+givenName: Ainhoa
+mail: alarranaga_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Barakaldo
+telephoneNumber: 600200126
+employeeNumber: 104
+uidNumber: 10104
+gidNumber: 5003
+homeDirectory: /home/alarranaga_rec
+loginShell: /bin/bash
+userPassword: {SSHA}YlEvPfA1CA1Eoxt9VAmoQ37CD38HasbI
+
+dn: uid=cgil_rec,ou=Usuarios,ou=Recepcion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: cgil_rec
+cn: Claudia Gil Ugarte
+sn: Gil Ugarte
+givenName: Claudia
+mail: cgil_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Barakaldo
+telephoneNumber: 600200127
+employeeNumber: 105
+uidNumber: 10105
+gidNumber: 5003
+homeDirectory: /home/cgil_rec
+loginShell: /bin/bash
+userPassword: {SSHA}AZBQ/KQB6q5vVDUvpxHqnfgiD2bgN9Y3
+
+dn: uid=sibarra_rec,ou=Usuarios,ou=Recepcion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: sibarra_rec
+cn: Silvia Ibarra Gil
+sn: Ibarra Gil
+givenName: Silvia
+mail: sibarra_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Barakaldo
+telephoneNumber: 600200128
+employeeNumber: 106
+uidNumber: 10106
+gidNumber: 5003
+homeDirectory: /home/sibarra_rec
+loginShell: /bin/bash
+userPassword: {SSHA}byiWaNYeODuTRNF32zbcMu/Z13OxLfqz
+
+dn: uid=cprieto_rec,ou=Usuarios,ou=Recepcion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: cprieto_rec
+cn: Carlos Prieto Torres
+sn: Prieto Torres
+givenName: Carlos
+mail: cprieto_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Barakaldo
+telephoneNumber: 600200129
+employeeNumber: 107
+uidNumber: 10107
+gidNumber: 5003
+homeDirectory: /home/cprieto_rec
+loginShell: /bin/bash
+userPassword: {SSHA}3lEMARB1FAOqs07ayzBsqGZs9GloBMI/
+
+dn: uid=cbengoetxea_adm,ou=Usuarios,ou=Administracion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: cbengoetxea_adm
+cn: Claudia Bengoetxea Rodriguez
+sn: Bengoetxea Rodriguez
+givenName: Claudia
+mail: cbengoetxea_adm@rehabia.internal
+title: Administracion y Facturacion
+departmentNumber: Administracion
+l: Getxo
+telephoneNumber: 600300101
+employeeNumber: 108
+uidNumber: 10108
+gidNumber: 5002
+homeDirectory: /home/cbengoetxea_adm
+loginShell: /bin/bash
+userPassword: {SSHA}3PcMLPJXdqKkYb+pfHrCyAqma7u4hI1W
+
+dn: uid=azubiaur_adm,ou=Usuarios,ou=Administracion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: azubiaur_adm
+cn: Alba Zubiaur Echeverria
+sn: Zubiaur Echeverria
+givenName: Alba
+mail: azubiaur_adm@rehabia.internal
+title: Administracion y Facturacion
+departmentNumber: Administracion
+l: Getxo
+telephoneNumber: 600300102
+employeeNumber: 109
+uidNumber: 10109
+gidNumber: 5002
+homeDirectory: /home/azubiaur_adm
+loginShell: /bin/bash
+userPassword: {SSHA}gWEVczbOw6HNNXuoRtdNqc7kEtH32ptW
+
+dn: uid=asantos_adm,ou=Usuarios,ou=Administracion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: asantos_adm
+cn: Asier Santos Sanchez
+sn: Santos Sanchez
+givenName: Asier
+mail: asantos_adm@rehabia.internal
+title: Administracion y Facturacion
+departmentNumber: Administracion
+l: Getxo
+telephoneNumber: 600300103
+employeeNumber: 110
+uidNumber: 10110
+gidNumber: 5002
+homeDirectory: /home/asantos_adm
+loginShell: /bin/bash
+userPassword: {SSHA}G4i4AK50hh6eC45Gy4In7dmObIQPw6Y8
+
+dn: uid=elanda_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: elanda_fisio
+cn: Elena Landa Olazabal
+sn: Landa Olazabal
+givenName: Elena
+mail: elanda_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300104
+employeeNumber: 111
+uidNumber: 10111
+gidNumber: 5004
+homeDirectory: /home/elanda_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}QNLJrH7FW8JVRkR2UZ8otc0a49swOD2j
+
+dn: uid=agarate_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: agarate_fisio
+cn: Asier Garate Delgado
+sn: Garate Delgado
+givenName: Asier
+mail: agarate_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300105
+employeeNumber: 112
+uidNumber: 10112
+gidNumber: 5004
+homeDirectory: /home/agarate_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}yD3TJXLf1Re873FemOu7Tf4DD3jrW/8Q
+
+dn: uid=aelorza_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: aelorza_fisio
+cn: Alvaro Elorza Molina
+sn: Elorza Molina
+givenName: Alvaro
+mail: aelorza_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300106
+employeeNumber: 113
+uidNumber: 10113
+gidNumber: 5004
+homeDirectory: /home/aelorza_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}tQcjwF+42K3SYbx0GniOTaXEeO1xPDAh
+
+dn: uid=ldiaz_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: ldiaz_fisio
+cn: Lorea Diaz Arana
+sn: Diaz Arana
+givenName: Lorea
+mail: ldiaz_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300107
+employeeNumber: 114
+uidNumber: 10114
+gidNumber: 5004
+homeDirectory: /home/ldiaz_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}rfSpq0sZfqJQ/RR5Z+27+jeWdZRrA0FU
+
+dn: uid=parana_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: parana_fisio
+cn: Peio Arana Elorza
+sn: Arana Elorza
+givenName: Peio
+mail: parana_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300108
+employeeNumber: 115
+uidNumber: 10115
+gidNumber: 5004
+homeDirectory: /home/parana_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}G0fjI1JdFjHTM0k/Xmwmxw9eXyyrqTaP
+
+dn: uid=nelorza_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: nelorza_fisio
+cn: Naiara Elorza Serrano
+sn: Elorza Serrano
+givenName: Naiara
+mail: nelorza_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300109
+employeeNumber: 116
+uidNumber: 10116
+gidNumber: 5004
+homeDirectory: /home/nelorza_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}bV5IV21XNfu376PZiEAoGzMUDvB9J9EB
+
+dn: uid=aecheverria_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: aecheverria_fisio
+cn: Ainhoa Echeverria Larranaga
+sn: Echeverria Larranaga
+givenName: Ainhoa
+mail: aecheverria_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300110
+employeeNumber: 117
+uidNumber: 10117
+gidNumber: 5004
+homeDirectory: /home/aecheverria_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}9L2APFSit4d/vA+vsNDBRudK6n82Hra5
+
+dn: uid=spascual_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: spascual_fisio
+cn: Sara Pascual Santos
+sn: Pascual Santos
+givenName: Sara
+mail: spascual_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300111
+employeeNumber: 118
+uidNumber: 10118
+gidNumber: 5004
+homeDirectory: /home/spascual_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}fl01X2gPucS3cVSCEKplK1Svk3WADQLc
+
+dn: uid=etorres_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: etorres_fisio
+cn: Elena Torres Vazquez
+sn: Torres Vazquez
+givenName: Elena
+mail: etorres_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300112
+employeeNumber: 119
+uidNumber: 10119
+gidNumber: 5004
+homeDirectory: /home/etorres_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}2XkKYvZkBRgEhtDckUGCd2v9PMz9YOmc
+
+dn: uid=nramos_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: nramos_fisio
+cn: Nerea Ramos Echeverria
+sn: Ramos Echeverria
+givenName: Nerea
+mail: nramos_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300113
+employeeNumber: 120
+uidNumber: 10120
+gidNumber: 5004
+homeDirectory: /home/nramos_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}T7/8Iy0T/84Z7PbEx+JDA+mxOMJZ5Eza
+
+dn: uid=rugarte_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: rugarte_fisio
+cn: Rafael Ugarte Lopez
+sn: Ugarte Lopez
+givenName: Rafael
+mail: rugarte_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300114
+employeeNumber: 121
+uidNumber: 10121
+gidNumber: 5004
+homeDirectory: /home/rugarte_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}+COxyEPvQCweZUpN5yOqLHweCbdAMr85
+
+dn: uid=alanda_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: alanda_fisio
+cn: Alvaro Landa Delgado
+sn: Landa Delgado
+givenName: Alvaro
+mail: alanda_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300115
+employeeNumber: 122
+uidNumber: 10122
+gidNumber: 5004
+homeDirectory: /home/alanda_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}k+wrsx66DQMVLpV/vRZKca79I2GBL8A7
+
+dn: uid=aarana_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: aarana_fisio
+cn: Aitor Arana Ramos
+sn: Arana Ramos
+givenName: Aitor
+mail: aarana_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300116
+employeeNumber: 123
+uidNumber: 10123
+gidNumber: 5004
+homeDirectory: /home/aarana_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}wpylg0xOsXwEKtAVBI3li+5SJrQmIZ2m
+
+dn: uid=clopez_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: clopez_fisio
+cn: Claudia Lopez Prieto
+sn: Lopez Prieto
+givenName: Claudia
+mail: clopez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300117
+employeeNumber: 124
+uidNumber: 10124
+gidNumber: 5004
+homeDirectory: /home/clopez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}v5ZQIKgtrO8NeY1ZK+SVOk5UjTGzIhAE
+
+dn: uid=smarin_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: smarin_fisio
+cn: Sergio Marin Rubio
+sn: Marin Rubio
+givenName: Sergio
+mail: smarin_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300118
+employeeNumber: 125
+uidNumber: 10125
+gidNumber: 5004
+homeDirectory: /home/smarin_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}wEwmcGsFcyZWsyhtEBYFVFm2HD8qNFJ9
+
+dn: uid=mfernandez_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: mfernandez_fisio
+cn: Maite Fernandez Sanchez
+sn: Fernandez Sanchez
+givenName: Maite
+mail: mfernandez_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Getxo
+telephoneNumber: 600300119
+employeeNumber: 126
+uidNumber: 10126
+gidNumber: 5004
+homeDirectory: /home/mfernandez_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}dECwWnUD8muWyetgvCJO/phCZ3hnS2fr
+
+dn: uid=iserrano,ou=Usuarios,ou=Direccion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: iserrano
+cn: Imanol Serrano Ibarra
+sn: Serrano Ibarra
+givenName: Imanol
+mail: iserrano@rehabia.internal
+title: Coordinacion y Direccion
+departmentNumber: Direccion
+l: Getxo
+telephoneNumber: 600300120
+employeeNumber: 127
+uidNumber: 10127
+gidNumber: 5001
+homeDirectory: /home/iserrano
+loginShell: /bin/bash
+userPassword: {SSHA}++L5p1AFBWhC7dXrUDo2vtpcmNoTJYTN
+
+dn: uid=ablanco_rec,ou=Usuarios,ou=Recepcion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: ablanco_rec
+cn: Alba Blanco Marin
+sn: Blanco Marin
+givenName: Alba
+mail: ablanco_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Getxo
+telephoneNumber: 600300121
+employeeNumber: 128
+uidNumber: 10128
+gidNumber: 5003
+homeDirectory: /home/ablanco_rec
+loginShell: /bin/bash
+userPassword: {SSHA}oN9PfNU+e9WMjYl8Gdp81t1PYh4VcDTu
+
+dn: uid=rgil_rec,ou=Usuarios,ou=Recepcion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: rgil_rec
+cn: Rafael Gil Uriarte
+sn: Gil Uriarte
+givenName: Rafael
+mail: rgil_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Getxo
+telephoneNumber: 600300122
+employeeNumber: 129
+uidNumber: 10129
+gidNumber: 5003
+homeDirectory: /home/rgil_rec
+loginShell: /bin/bash
+userPassword: {SSHA}HbuppTj92s/Reng70nPgAKWnMIhUvfxc
+
+dn: uid=umendizabal_rec,ou=Usuarios,ou=Recepcion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: umendizabal_rec
+cn: Uxue Mendizabal Delgado
+sn: Mendizabal Delgado
+givenName: Uxue
+mail: umendizabal_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Getxo
+telephoneNumber: 600300123
+employeeNumber: 130
+uidNumber: 10130
+gidNumber: 5003
+homeDirectory: /home/umendizabal_rec
+loginShell: /bin/bash
+userPassword: {SSHA}8SN+mxGTxanTDWd8AmMaDup8LdsI0Kxg
+
+dn: uid=mcortes_rec,ou=Usuarios,ou=Recepcion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: mcortes_rec
+cn: Marina Cortes Arrieta
+sn: Cortes Arrieta
+givenName: Marina
+mail: mcortes_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Getxo
+telephoneNumber: 600300124
+employeeNumber: 131
+uidNumber: 10131
+gidNumber: 5003
+homeDirectory: /home/mcortes_rec
+loginShell: /bin/bash
+userPassword: {SSHA}/jH5/av57JGCGzRBq9X5L39ZtqpCtzsR
+
+dn: uid=lserrano_adm,ou=Usuarios,ou=Administracion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: lserrano_adm
+cn: Lorea Serrano Torres
+sn: Serrano Torres
+givenName: Lorea
+mail: lserrano_adm@rehabia.internal
+title: Administracion y Facturacion
+departmentNumber: Administracion
+l: Durango
+telephoneNumber: 600400101
+employeeNumber: 132
+uidNumber: 10132
+gidNumber: 5002
+homeDirectory: /home/lserrano_adm
+loginShell: /bin/bash
+userPassword: {SSHA}Gmd6Oghp3ovL3w52dd0nZ0PGRUOnilg8
+
+dn: uid=dblanco_adm,ou=Usuarios,ou=Administracion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: dblanco_adm
+cn: Daniel Blanco Ibarra
+sn: Blanco Ibarra
+givenName: Daniel
+mail: dblanco_adm@rehabia.internal
+title: Administracion y Facturacion
+departmentNumber: Administracion
+l: Durango
+telephoneNumber: 600400102
+employeeNumber: 133
+uidNumber: 10133
+gidNumber: 5002
+homeDirectory: /home/dblanco_adm
+loginShell: /bin/bash
+userPassword: {SSHA}GYhV33PQPy8Li13Whn8wsSNWwPFv4asv
+
+dn: uid=jlanda_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: jlanda_fisio
+cn: Javier Landa Zabala
+sn: Landa Zabala
+givenName: Javier
+mail: jlanda_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Durango
+telephoneNumber: 600400103
+employeeNumber: 134
+uidNumber: 10134
+gidNumber: 5004
+homeDirectory: /home/jlanda_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}i1+BCF6W8cZVUdfUbejTNCsss3a4dXNY
+
+dn: uid=jblanco_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: jblanco_fisio
+cn: Julen Blanco Iglesias
+sn: Blanco Iglesias
+givenName: Julen
+mail: jblanco_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Durango
+telephoneNumber: 600400104
+employeeNumber: 135
+uidNumber: 10135
+gidNumber: 5004
+homeDirectory: /home/jblanco_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}s1f1onWOLL5YJoUzJZ6BjPSRa4gfGy3x
+
+dn: uid=iserrano_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: iserrano_fisio
+cn: Ivan Serrano Vazquez
+sn: Serrano Vazquez
+givenName: Ivan
+mail: iserrano_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Durango
+telephoneNumber: 600400105
+employeeNumber: 136
+uidNumber: 10136
+gidNumber: 5004
+homeDirectory: /home/iserrano_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}KJKuimg9yvAuJB2H9RbCyvEhjK1A8qj7
+
+dn: uid=uecheverria_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: uecheverria_fisio
+cn: Unai Echeverria Urrutia
+sn: Echeverria Urrutia
+givenName: Unai
+mail: uecheverria_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Durango
+telephoneNumber: 600400106
+employeeNumber: 137
+uidNumber: 10137
+gidNumber: 5004
+homeDirectory: /home/uecheverria_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}CnJS+K2Ao5RylX3i43gnyrH3XcBx4DOu
+
+dn: uid=sgarate_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: sgarate_fisio
+cn: Saioa Garate Rubio
+sn: Garate Rubio
+givenName: Saioa
+mail: sgarate_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Durango
+telephoneNumber: 600400107
+employeeNumber: 138
+uidNumber: 10138
+gidNumber: 5004
+homeDirectory: /home/sgarate_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}H2GcyHxUhY1Fd+jIjsBvr52cyOViCipD
+
+dn: uid=aibarra_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: aibarra_fisio
+cn: Alba Ibarra Gonzalez
+sn: Ibarra Gonzalez
+givenName: Alba
+mail: aibarra_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Durango
+telephoneNumber: 600400108
+employeeNumber: 139
+uidNumber: 10139
+gidNumber: 5004
+homeDirectory: /home/aibarra_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}nPLxjuCSZr0h7htSGVQ4sZpUaSfGxTB/
+
+dn: uid=jelorza_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: jelorza_fisio
+cn: Javier Elorza Cortes
+sn: Elorza Cortes
+givenName: Javier
+mail: jelorza_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Durango
+telephoneNumber: 600400109
+employeeNumber: 140
+uidNumber: 10140
+gidNumber: 5004
+homeDirectory: /home/jelorza_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}zc3RpAE5IS5nl/D3LYpYnl+7ITR8r5aZ
+
+dn: uid=hlekuona_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: hlekuona_fisio
+cn: Hector Lekuona Gomez
+sn: Lekuona Gomez
+givenName: Hector
+mail: hlekuona_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Durango
+telephoneNumber: 600400110
+employeeNumber: 141
+uidNumber: 10141
+gidNumber: 5004
+homeDirectory: /home/hlekuona_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}Te+lY7W9AeDdmE93QYHPrER2+nNIqu27
+
+dn: uid=jugarte_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: jugarte_fisio
+cn: Josu Ugarte Zabala
+sn: Ugarte Zabala
+givenName: Josu
+mail: jugarte_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Durango
+telephoneNumber: 600400111
+employeeNumber: 142
+uidNumber: 10142
+gidNumber: 5004
+homeDirectory: /home/jugarte_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}adxHMfgnL5Dj7/pgXD7gd9CUipqr5r+K
+
+dn: uid=sgoikoetxea_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: sgoikoetxea_fisio
+cn: Silvia Goikoetxea Serrano
+sn: Goikoetxea Serrano
+givenName: Silvia
+mail: sgoikoetxea_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Durango
+telephoneNumber: 600400112
+employeeNumber: 143
+uidNumber: 10143
+gidNumber: 5004
+homeDirectory: /home/sgoikoetxea_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}CUAzGsHmuSWE+VluEdNZhcIIQRxEXWi4
+
+dn: uid=jgarate_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: jgarate_fisio
+cn: Josu Garate Ugarte
+sn: Garate Ugarte
+givenName: Josu
+mail: jgarate_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Durango
+telephoneNumber: 600400113
+employeeNumber: 144
+uidNumber: 10144
+gidNumber: 5004
+homeDirectory: /home/jgarate_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}EjNdg7fS+S69EbEPgdkoqJL1PvRG6ekT
+
+dn: uid=bgoikoetxea_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: bgoikoetxea_fisio
+cn: Benat Goikoetxea Lopez
+sn: Goikoetxea Lopez
+givenName: Benat
+mail: bgoikoetxea_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Durango
+telephoneNumber: 600400114
+employeeNumber: 145
+uidNumber: 10145
+gidNumber: 5004
+homeDirectory: /home/bgoikoetxea_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}QRO2c3AMb5qXCXfSpAfK4q0MyQ7+3P8X
+
+dn: uid=ppascual_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: ppascual_fisio
+cn: Peio Pascual Bengoetxea
+sn: Pascual Bengoetxea
+givenName: Peio
+mail: ppascual_fisio@rehabia.internal
+title: Fisioterapeuta Colegiado/a
+departmentNumber: Clinica
+l: Durango
+telephoneNumber: 600400115
+employeeNumber: 146
+uidNumber: 10146
+gidNumber: 5004
+homeDirectory: /home/ppascual_fisio
+loginShell: /bin/bash
+userPassword: {SSHA}7EZSjL7t/NRrAlSNulgXRUv3jMlxjjVX
+
+dn: uid=puriarte,ou=Usuarios,ou=Direccion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: puriarte
+cn: Peio Uriarte Gomez
+sn: Uriarte Gomez
+givenName: Peio
+mail: puriarte@rehabia.internal
+title: Coordinacion y Direccion
+departmentNumber: Direccion
+l: Durango
+telephoneNumber: 600400116
+employeeNumber: 147
+uidNumber: 10147
+gidNumber: 5001
+homeDirectory: /home/puriarte
+loginShell: /bin/bash
+userPassword: {SSHA}hR1qJjItKn+0OWqXONPdRRu1Uw29d7nE
+
+dn: uid=llekuona_rec,ou=Usuarios,ou=Recepcion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: llekuona_rec
+cn: Leire Lekuona Fernandez
+sn: Lekuona Fernandez
+givenName: Leire
+mail: llekuona_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Durango
+telephoneNumber: 600400117
+employeeNumber: 148
+uidNumber: 10148
+gidNumber: 5003
+homeDirectory: /home/llekuona_rec
+loginShell: /bin/bash
+userPassword: {SSHA}k4FI8x0yZy/g4fxQjRsGRN6iZQyd2dIw
+
+dn: uid=gzubiaur_rec,ou=Usuarios,ou=Recepcion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: gzubiaur_rec
+cn: Garazi Zubiaur Navarro
+sn: Zubiaur Navarro
+givenName: Garazi
+mail: gzubiaur_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Durango
+telephoneNumber: 600400118
+employeeNumber: 149
+uidNumber: 10149
+gidNumber: 5003
+homeDirectory: /home/gzubiaur_rec
+loginShell: /bin/bash
+userPassword: {SSHA}emo+iAXx1JjaRBCcA3OwrC4XY1xavKlY
+
+dn: uid=nmendizabal_rec,ou=Usuarios,ou=Recepcion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: nmendizabal_rec
+cn: Naiara Mendizabal Delgado
+sn: Mendizabal Delgado
+givenName: Naiara
+mail: nmendizabal_rec@rehabia.internal
+title: Recepcionista
+departmentNumber: Recepcion
+l: Durango
+telephoneNumber: 600400119
+employeeNumber: 150
+uidNumber: 10150
+gidNumber: 5003
+homeDirectory: /home/nmendizabal_rec
+loginShell: /bin/bash
+userPassword: {SSHA}JCeNsiN3d0+xLox16Y7b0GO1JGip/+aL
+
+# --- EQUIPOS (un puesto por empleado) ---
+dn: cn=PC-BIO-DIR-001,ou=Equipos,ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-DIR-001
+l: Bilbao
+description: Puesto de Director de Operaciones - Bilbao (asignado a lmartin)
+owner: uid=lmartin,ou=Usuarios,ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-001,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-001
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiada - Bilbao (asignado a agarcia_fisio)
+owner: uid=agarcia_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-REC-001,ou=Equipos,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-REC-001
+l: Bilbao
+description: Puesto de Recepcionista - Bilbao (asignado a mruiz_rec)
+owner: uid=mruiz_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-ADM-001,ou=Equipos,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-ADM-001
+l: Bilbao
+description: Puesto de Administracion y Facturacion - Bilbao (asignado a jortiz_adm)
+owner: uid=jortiz_adm,ou=Usuarios,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-001,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-001
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado - Barakaldo (asignado a ietxebarria_fisio)
+owner: uid=ietxebarria_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-001,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-001
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiada - Getxo (asignado a aaguirre_fisio)
+owner: uid=aaguirre_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-CLI-001,ou=Equipos,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-CLI-001
+l: Durango
+description: Puesto de Fisioterapeuta Colegiado - Durango (asignado a gbilbao_fisio)
+owner: uid=gbilbao_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-ADM-002,ou=Equipos,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-ADM-002
+l: Bilbao
+description: Puesto de Administracion y Facturacion - Bilbao (asignado a nsanchez_adm)
+owner: uid=nsanchez_adm,ou=Usuarios,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-ADM-003,ou=Equipos,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-ADM-003
+l: Bilbao
+description: Puesto de Administracion y Facturacion - Bilbao (asignado a pvazquez_adm)
+owner: uid=pvazquez_adm,ou=Usuarios,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-ADM-004,ou=Equipos,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-ADM-004
+l: Bilbao
+description: Puesto de Administracion y Facturacion - Bilbao (asignado a clekuona_adm)
+owner: uid=clekuona_adm,ou=Usuarios,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-ADM-005,ou=Equipos,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-ADM-005
+l: Bilbao
+description: Puesto de Administracion y Facturacion - Bilbao (asignado a acastro_adm)
+owner: uid=acastro_adm,ou=Usuarios,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-ADM-006,ou=Equipos,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-ADM-006
+l: Bilbao
+description: Puesto de Administracion y Facturacion - Bilbao (asignado a mserrano_adm)
+owner: uid=mserrano_adm,ou=Usuarios,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-ADM-007,ou=Equipos,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-ADM-007
+l: Bilbao
+description: Puesto de Administracion y Facturacion - Bilbao (asignado a pblanco_adm)
+owner: uid=pblanco_adm,ou=Usuarios,ou=Administracion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-002,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-002
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a lvega_fisio)
+owner: uid=lvega_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-003,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-003
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a dpascual_fisio)
+owner: uid=dpascual_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-004,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-004
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a carrieta_fisio)
+owner: uid=carrieta_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-005,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-005
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a marana_fisio)
+owner: uid=marana_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-006,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-006
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a jlekuona_fisio)
+owner: uid=jlekuona_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-007,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-007
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a aiglesias_fisio)
+owner: uid=aiglesias_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-008,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-008
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a asanchez_fisio)
+owner: uid=asanchez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-009,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-009
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a iecheverria_fisio)
+owner: uid=iecheverria_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-010,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-010
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a iperez_fisio)
+owner: uid=iperez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-011,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-011
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a pdelgado_fisio)
+owner: uid=pdelgado_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-012,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-012
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a jlopez_fisio)
+owner: uid=jlopez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-013,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-013
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a lgil_fisio)
+owner: uid=lgil_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-014,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-014
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a jnavarro_fisio)
+owner: uid=jnavarro_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-015,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-015
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a ccortes_fisio)
+owner: uid=ccortes_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-016,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-016
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a rotxoa_fisio)
+owner: uid=rotxoa_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-017,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-017
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a acortes_fisio)
+owner: uid=acortes_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-018,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-018
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a mnavarro_fisio)
+owner: uid=mnavarro_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-019,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-019
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a igonzalez_fisio)
+owner: uid=igonzalez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-020,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-020
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a ldominguez_fisio)
+owner: uid=ldominguez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-021,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-021
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a svazquez_fisio)
+owner: uid=svazquez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-022,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-022
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a sgonzalez_fisio)
+owner: uid=sgonzalez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-023,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-023
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a brodriguez_fisio)
+owner: uid=brodriguez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-024,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-024
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a dvazquez_fisio)
+owner: uid=dvazquez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-025,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-025
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a izubiaur_fisio)
+owner: uid=izubiaur_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-026,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-026
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a apascual_fisio)
+owner: uid=apascual_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-027,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-027
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a ribarra_fisio)
+owner: uid=ribarra_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-028,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-028
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a emarin_fisio)
+owner: uid=emarin_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-029,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-029
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a cortega_fisio)
+owner: uid=cortega_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-030,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-030
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a durrutia_fisio)
+owner: uid=durrutia_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-031,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-031
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a amendizabal_fisio)
+owner: uid=amendizabal_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-032,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-032
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a anavarro_fisio)
+owner: uid=anavarro_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-033,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-033
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a dcortes_fisio)
+owner: uid=dcortes_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-034,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-034
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a bserrano_fisio)
+owner: uid=bserrano_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-035,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-035
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a iotxoa_fisio)
+owner: uid=iotxoa_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-036,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-036
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a isantos_fisio)
+owner: uid=isantos_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-037,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-037
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a atorres_fisio)
+owner: uid=atorres_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-038,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-038
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a sbengoetxea_fisio)
+owner: uid=sbengoetxea_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-039,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-039
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a sugarte_fisio)
+owner: uid=sugarte_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-040,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-040
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a xurrutia_fisio)
+owner: uid=xurrutia_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-041,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-041
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a dnavarro_fisio)
+owner: uid=dnavarro_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-042,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-042
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a sgomez_fisio)
+owner: uid=sgomez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-043,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-043
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a bmedina_fisio)
+owner: uid=bmedina_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-044,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-044
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a lvazquez_fisio)
+owner: uid=lvazquez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-045,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-045
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a idiaz_fisio)
+owner: uid=idiaz_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-046,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-046
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a ilarranaga_fisio)
+owner: uid=ilarranaga_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-047,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-047
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a ilekuona_fisio)
+owner: uid=ilekuona_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-048,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-048
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a rvazquez_fisio)
+owner: uid=rvazquez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-049,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-049
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a celorza_fisio)
+owner: uid=celorza_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-050,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-050
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a svega_fisio)
+owner: uid=svega_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-051,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-051
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a msantos_fisio)
+owner: uid=msantos_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-052,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-052
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a ubengoetxea_fisio)
+owner: uid=ubengoetxea_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-053,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-053
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a arodriguez_fisio)
+owner: uid=arodriguez_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-054,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-054
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a curiarte_fisio)
+owner: uid=curiarte_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-CLI-055,ou=Equipos,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-CLI-055
+l: Bilbao
+description: Puesto de Fisioterapeuta Colegiado/a - Bilbao (asignado a amoreno_fisio)
+owner: uid=amoreno_fisio,ou=Usuarios,ou=Clinica,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-DIR-002,ou=Equipos,ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-DIR-002
+l: Bilbao
+description: Puesto de Coordinacion y Direccion - Bilbao (asignado a sarana)
+owner: uid=sarana,ou=Usuarios,ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-DIR-003,ou=Equipos,ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-DIR-003
+l: Bilbao
+description: Puesto de Coordinacion y Direccion - Bilbao (asignado a mbengoetxea)
+owner: uid=mbengoetxea,ou=Usuarios,ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-DIR-004,ou=Equipos,ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-DIR-004
+l: Bilbao
+description: Puesto de Coordinacion y Direccion - Bilbao (asignado a gmendizabal)
+owner: uid=gmendizabal,ou=Usuarios,ou=Direccion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-REC-002,ou=Equipos,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-REC-002
+l: Bilbao
+description: Puesto de Recepcionista - Bilbao (asignado a mlarranaga_rec)
+owner: uid=mlarranaga_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-REC-003,ou=Equipos,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-REC-003
+l: Bilbao
+description: Puesto de Recepcionista - Bilbao (asignado a dgil_rec)
+owner: uid=dgil_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-REC-004,ou=Equipos,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-REC-004
+l: Bilbao
+description: Puesto de Recepcionista - Bilbao (asignado a lmarin_rec)
+owner: uid=lmarin_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-REC-005,ou=Equipos,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-REC-005
+l: Bilbao
+description: Puesto de Recepcionista - Bilbao (asignado a ddelgado_rec)
+owner: uid=ddelgado_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-REC-006,ou=Equipos,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-REC-006
+l: Bilbao
+description: Puesto de Recepcionista - Bilbao (asignado a iurrutia_rec)
+owner: uid=iurrutia_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-REC-007,ou=Equipos,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-REC-007
+l: Bilbao
+description: Puesto de Recepcionista - Bilbao (asignado a asanchez_rec)
+owner: uid=asanchez_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-REC-008,ou=Equipos,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-REC-008
+l: Bilbao
+description: Puesto de Recepcionista - Bilbao (asignado a imolina_rec)
+owner: uid=imolina_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BIO-REC-009,ou=Equipos,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BIO-REC-009
+l: Bilbao
+description: Puesto de Recepcionista - Bilbao (asignado a rpascual_rec)
+owner: uid=rpascual_rec,ou=Usuarios,ou=Recepcion,ou=Bilbao,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-ADM-001,ou=Equipos,ou=Administracion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-ADM-001
+l: Barakaldo
+description: Puesto de Administracion y Facturacion - Barakaldo (asignado a ndominguez_adm)
+owner: uid=ndominguez_adm,ou=Usuarios,ou=Administracion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-ADM-002,ou=Equipos,ou=Administracion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-ADM-002
+l: Barakaldo
+description: Puesto de Administracion y Facturacion - Barakaldo (asignado a avega_adm)
+owner: uid=avega_adm,ou=Usuarios,ou=Administracion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-ADM-003,ou=Equipos,ou=Administracion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-ADM-003
+l: Barakaldo
+description: Puesto de Administracion y Facturacion - Barakaldo (asignado a agil_adm)
+owner: uid=agil_adm,ou=Usuarios,ou=Administracion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-002,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-002
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a polazabal_fisio)
+owner: uid=polazabal_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-003,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-003
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a avazquez_fisio)
+owner: uid=avazquez_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-004,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-004
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a irodriguez_fisio)
+owner: uid=irodriguez_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-005,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-005
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a oolazabal_fisio)
+owner: uid=oolazabal_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-006,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-006
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a nvazquez_fisio)
+owner: uid=nvazquez_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-007,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-007
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a kurrutia_fisio)
+owner: uid=kurrutia_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-008,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-008
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a ibengoetxea_fisio)
+owner: uid=ibengoetxea_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-009,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-009
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a alekuona_fisio)
+owner: uid=alekuona_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-010,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-010
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a mibarra_fisio)
+owner: uid=mibarra_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-011,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-011
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a cfernandez_fisio)
+owner: uid=cfernandez_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-012,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-012
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a mvazquez_fisio)
+owner: uid=mvazquez_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-013,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-013
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a jiglesias_fisio)
+owner: uid=jiglesias_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-014,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-014
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a csanchez_fisio)
+owner: uid=csanchez_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-015,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-015
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a snavarro_fisio)
+owner: uid=snavarro_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-016,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-016
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a mgarate_fisio)
+owner: uid=mgarate_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-017,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-017
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a pramos_fisio)
+owner: uid=pramos_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-018,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-018
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a sortega_fisio)
+owner: uid=sortega_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-CLI-019,ou=Equipos,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-CLI-019
+l: Barakaldo
+description: Puesto de Fisioterapeuta Colegiado/a - Barakaldo (asignado a lcastro_fisio)
+owner: uid=lcastro_fisio,ou=Usuarios,ou=Clinica,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-DIR-001,ou=Equipos,ou=Direccion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-DIR-001
+l: Barakaldo
+description: Puesto de Coordinacion y Direccion - Barakaldo (asignado a acortes)
+owner: uid=acortes,ou=Usuarios,ou=Direccion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-DIR-002,ou=Equipos,ou=Direccion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-DIR-002
+l: Barakaldo
+description: Puesto de Coordinacion y Direccion - Barakaldo (asignado a mserrano)
+owner: uid=mserrano,ou=Usuarios,ou=Direccion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-DIR-003,ou=Equipos,ou=Direccion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-DIR-003
+l: Barakaldo
+description: Puesto de Coordinacion y Direccion - Barakaldo (asignado a ilarranaga)
+owner: uid=ilarranaga,ou=Usuarios,ou=Direccion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-DIR-004,ou=Equipos,ou=Direccion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-DIR-004
+l: Barakaldo
+description: Puesto de Coordinacion y Direccion - Barakaldo (asignado a esantos)
+owner: uid=esantos,ou=Usuarios,ou=Direccion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-REC-001,ou=Equipos,ou=Recepcion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-REC-001
+l: Barakaldo
+description: Puesto de Recepcionista - Barakaldo (asignado a alarranaga_rec)
+owner: uid=alarranaga_rec,ou=Usuarios,ou=Recepcion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-REC-002,ou=Equipos,ou=Recepcion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-REC-002
+l: Barakaldo
+description: Puesto de Recepcionista - Barakaldo (asignado a cgil_rec)
+owner: uid=cgil_rec,ou=Usuarios,ou=Recepcion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-REC-003,ou=Equipos,ou=Recepcion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-REC-003
+l: Barakaldo
+description: Puesto de Recepcionista - Barakaldo (asignado a sibarra_rec)
+owner: uid=sibarra_rec,ou=Usuarios,ou=Recepcion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-BAR-REC-004,ou=Equipos,ou=Recepcion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-BAR-REC-004
+l: Barakaldo
+description: Puesto de Recepcionista - Barakaldo (asignado a cprieto_rec)
+owner: uid=cprieto_rec,ou=Usuarios,ou=Recepcion,ou=Barakaldo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-ADM-001,ou=Equipos,ou=Administracion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-ADM-001
+l: Getxo
+description: Puesto de Administracion y Facturacion - Getxo (asignado a cbengoetxea_adm)
+owner: uid=cbengoetxea_adm,ou=Usuarios,ou=Administracion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-ADM-002,ou=Equipos,ou=Administracion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-ADM-002
+l: Getxo
+description: Puesto de Administracion y Facturacion - Getxo (asignado a azubiaur_adm)
+owner: uid=azubiaur_adm,ou=Usuarios,ou=Administracion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-ADM-003,ou=Equipos,ou=Administracion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-ADM-003
+l: Getxo
+description: Puesto de Administracion y Facturacion - Getxo (asignado a asantos_adm)
+owner: uid=asantos_adm,ou=Usuarios,ou=Administracion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-002,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-002
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiado/a - Getxo (asignado a elanda_fisio)
+owner: uid=elanda_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-003,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-003
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiado/a - Getxo (asignado a agarate_fisio)
+owner: uid=agarate_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-004,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-004
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiado/a - Getxo (asignado a aelorza_fisio)
+owner: uid=aelorza_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-005,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-005
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiado/a - Getxo (asignado a ldiaz_fisio)
+owner: uid=ldiaz_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-006,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-006
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiado/a - Getxo (asignado a parana_fisio)
+owner: uid=parana_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-007,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-007
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiado/a - Getxo (asignado a nelorza_fisio)
+owner: uid=nelorza_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-008,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-008
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiado/a - Getxo (asignado a aecheverria_fisio)
+owner: uid=aecheverria_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-009,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-009
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiado/a - Getxo (asignado a spascual_fisio)
+owner: uid=spascual_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-010,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-010
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiado/a - Getxo (asignado a etorres_fisio)
+owner: uid=etorres_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-011,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-011
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiado/a - Getxo (asignado a nramos_fisio)
+owner: uid=nramos_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-012,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-012
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiado/a - Getxo (asignado a rugarte_fisio)
+owner: uid=rugarte_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-013,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-013
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiado/a - Getxo (asignado a alanda_fisio)
+owner: uid=alanda_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-014,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-014
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiado/a - Getxo (asignado a aarana_fisio)
+owner: uid=aarana_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-015,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-015
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiado/a - Getxo (asignado a clopez_fisio)
+owner: uid=clopez_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-016,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-016
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiado/a - Getxo (asignado a smarin_fisio)
+owner: uid=smarin_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-CLI-017,ou=Equipos,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-CLI-017
+l: Getxo
+description: Puesto de Fisioterapeuta Colegiado/a - Getxo (asignado a mfernandez_fisio)
+owner: uid=mfernandez_fisio,ou=Usuarios,ou=Clinica,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-DIR-001,ou=Equipos,ou=Direccion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-DIR-001
+l: Getxo
+description: Puesto de Coordinacion y Direccion - Getxo (asignado a iserrano)
+owner: uid=iserrano,ou=Usuarios,ou=Direccion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-REC-001,ou=Equipos,ou=Recepcion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-REC-001
+l: Getxo
+description: Puesto de Recepcionista - Getxo (asignado a ablanco_rec)
+owner: uid=ablanco_rec,ou=Usuarios,ou=Recepcion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-REC-002,ou=Equipos,ou=Recepcion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-REC-002
+l: Getxo
+description: Puesto de Recepcionista - Getxo (asignado a rgil_rec)
+owner: uid=rgil_rec,ou=Usuarios,ou=Recepcion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-REC-003,ou=Equipos,ou=Recepcion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-REC-003
+l: Getxo
+description: Puesto de Recepcionista - Getxo (asignado a umendizabal_rec)
+owner: uid=umendizabal_rec,ou=Usuarios,ou=Recepcion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-GTX-REC-004,ou=Equipos,ou=Recepcion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-GTX-REC-004
+l: Getxo
+description: Puesto de Recepcionista - Getxo (asignado a mcortes_rec)
+owner: uid=mcortes_rec,ou=Usuarios,ou=Recepcion,ou=Getxo,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-ADM-001,ou=Equipos,ou=Administracion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-ADM-001
+l: Durango
+description: Puesto de Administracion y Facturacion - Durango (asignado a lserrano_adm)
+owner: uid=lserrano_adm,ou=Usuarios,ou=Administracion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-ADM-002,ou=Equipos,ou=Administracion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-ADM-002
+l: Durango
+description: Puesto de Administracion y Facturacion - Durango (asignado a dblanco_adm)
+owner: uid=dblanco_adm,ou=Usuarios,ou=Administracion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-CLI-002,ou=Equipos,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-CLI-002
+l: Durango
+description: Puesto de Fisioterapeuta Colegiado/a - Durango (asignado a jlanda_fisio)
+owner: uid=jlanda_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-CLI-003,ou=Equipos,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-CLI-003
+l: Durango
+description: Puesto de Fisioterapeuta Colegiado/a - Durango (asignado a jblanco_fisio)
+owner: uid=jblanco_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-CLI-004,ou=Equipos,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-CLI-004
+l: Durango
+description: Puesto de Fisioterapeuta Colegiado/a - Durango (asignado a iserrano_fisio)
+owner: uid=iserrano_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-CLI-005,ou=Equipos,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-CLI-005
+l: Durango
+description: Puesto de Fisioterapeuta Colegiado/a - Durango (asignado a uecheverria_fisio)
+owner: uid=uecheverria_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-CLI-006,ou=Equipos,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-CLI-006
+l: Durango
+description: Puesto de Fisioterapeuta Colegiado/a - Durango (asignado a sgarate_fisio)
+owner: uid=sgarate_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-CLI-007,ou=Equipos,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-CLI-007
+l: Durango
+description: Puesto de Fisioterapeuta Colegiado/a - Durango (asignado a aibarra_fisio)
+owner: uid=aibarra_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-CLI-008,ou=Equipos,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-CLI-008
+l: Durango
+description: Puesto de Fisioterapeuta Colegiado/a - Durango (asignado a jelorza_fisio)
+owner: uid=jelorza_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-CLI-009,ou=Equipos,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-CLI-009
+l: Durango
+description: Puesto de Fisioterapeuta Colegiado/a - Durango (asignado a hlekuona_fisio)
+owner: uid=hlekuona_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-CLI-010,ou=Equipos,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-CLI-010
+l: Durango
+description: Puesto de Fisioterapeuta Colegiado/a - Durango (asignado a jugarte_fisio)
+owner: uid=jugarte_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-CLI-011,ou=Equipos,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-CLI-011
+l: Durango
+description: Puesto de Fisioterapeuta Colegiado/a - Durango (asignado a sgoikoetxea_fisio)
+owner: uid=sgoikoetxea_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-CLI-012,ou=Equipos,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-CLI-012
+l: Durango
+description: Puesto de Fisioterapeuta Colegiado/a - Durango (asignado a jgarate_fisio)
+owner: uid=jgarate_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-CLI-013,ou=Equipos,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-CLI-013
+l: Durango
+description: Puesto de Fisioterapeuta Colegiado/a - Durango (asignado a bgoikoetxea_fisio)
+owner: uid=bgoikoetxea_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-CLI-014,ou=Equipos,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-CLI-014
+l: Durango
+description: Puesto de Fisioterapeuta Colegiado/a - Durango (asignado a ppascual_fisio)
+owner: uid=ppascual_fisio,ou=Usuarios,ou=Clinica,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-DIR-001,ou=Equipos,ou=Direccion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-DIR-001
+l: Durango
+description: Puesto de Coordinacion y Direccion - Durango (asignado a puriarte)
+owner: uid=puriarte,ou=Usuarios,ou=Direccion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-REC-001,ou=Equipos,ou=Recepcion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-REC-001
+l: Durango
+description: Puesto de Recepcionista - Durango (asignado a llekuona_rec)
+owner: uid=llekuona_rec,ou=Usuarios,ou=Recepcion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-REC-002,ou=Equipos,ou=Recepcion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-REC-002
+l: Durango
+description: Puesto de Recepcionista - Durango (asignado a gzubiaur_rec)
+owner: uid=gzubiaur_rec,ou=Usuarios,ou=Recepcion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+dn: cn=PC-DUR-REC-003,ou=Equipos,ou=Recepcion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+objectClass: device
+cn: PC-DUR-REC-003
+l: Durango
+description: Puesto de Recepcionista - Durango (asignado a nmendizabal_rec)
+owner: uid=nmendizabal_rec,ou=Usuarios,ou=Recepcion,ou=Durango,ou=Sedes,dc=rehabia,dc=internal
+
+# --- SERVIDORES DEL CPD (VLAN 20) ---
+dn: cn=fw-bio-01,ou=Servidores,dc=rehabia,dc=internal
+objectClass: device
+cn: fw-bio-01
+l: Bilbao
+description: 10.10.1.161 - Firewall perimetral NGFW / enrutamiento inter-VLAN
+
+dn: cn=srv-dc01,ou=Servidores,dc=rehabia,dc=internal
+objectClass: device
+cn: srv-dc01
+l: Bilbao
+description: 10.10.1.162 - DNS autoritativo
+
+dn: cn=ldap,ou=Servidores,dc=rehabia,dc=internal
+objectClass: device
+cn: ldap
+l: Bilbao
+description: 10.10.1.163 - OpenLDAP + ppolicy
+
+dn: cn=dhcp,ou=Servidores,dc=rehabia,dc=internal
+objectClass: device
+cn: dhcp
+l: Bilbao
+description: 10.10.1.164 - DHCP centralizado
+
+dn: cn=srv-db01,ou=Servidores,dc=rehabia,dc=internal
+objectClass: device
+cn: srv-db01
+l: Bilbao
+description: 10.10.1.165 - PostgreSQL 16 rehabia_db
+
+dn: cn=srv-fs01,ou=Servidores,dc=rehabia,dc=internal
+objectClass: device
+cn: srv-fs01
+l: Bilbao
+description: 10.10.1.166 - Servidor de ficheros Samba SMBv3
+
+dn: cn=srv-bkp01,ou=Servidores,dc=rehabia,dc=internal
+objectClass: device
+cn: srv-bkp01
+l: Bilbao
+description: 10.10.1.167 - Repositorio de backups inmutables 3-2-1
+
+dn: cn=srv-mon01,ou=Servidores,dc=rehabia,dc=internal
+objectClass: device
+cn: srv-mon01
+l: Bilbao
+description: 10.10.1.168 - Monitorizacion y logs
+
+dn: cn=srv-db-adminer,ou=Servidores,dc=rehabia,dc=internal
+objectClass: device
+cn: srv-db-adminer
+l: Bilbao
+description: 10.10.1.169 - Adminer (DBA)
+
+dn: cn=srv-web01,ou=Servidores,dc=rehabia,dc=internal
+objectClass: device
+cn: srv-web01
+l: Bilbao
+description: 10.10.1.170 - Portal intranet
+
+dn: cn=srv-vpn-gw,ou=Servidores,dc=rehabia,dc=internal
+objectClass: device
+cn: srv-vpn-gw
+l: Bilbao
+description: 10.10.251.2 - Concentrador VPN WireGuard (roadwarrior)
 
 # --- CUENTAS ADMINISTRATIVAS SEPARADAS (PREFIJO adm_) ---
 dn: uid=adm_neutron,ou=Cuentas_Admin,dc=rehabia,dc=internal
@@ -150,31 +4393,220 @@ gidNumber: 5099
 homeDirectory: /home/adm_neutron
 userPassword: Adm_Strong_Password_2026!
 
-# --- GRUPOS POSix DE CONTROL DE ACCESO BASADO EN ROLES (RBAC) ---
-dn: cn=gg_direccion,ou=Grupos_RBAC,dc=rehabia,dc=internal
+dn: uid=adm_gdiez,ou=Cuentas_Admin,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: adm_gdiez
+cn: German Diez (Redes y Seguridad)
+sn: Diez
+uidNumber: 10901
+gidNumber: 5099
+homeDirectory: /home/adm_gdiez
+userPassword: {SSHA}eiIkGEsXwUn99IHZFn6a1TJ6x5JkcE3t
+
+dn: uid=adm_agonzalez,ou=Cuentas_Admin,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: adm_agonzalez
+cn: Alvaro Gonzalez (Sistemas e IAM)
+sn: Gonzalez
+uidNumber: 10902
+gidNumber: 5099
+homeDirectory: /home/adm_agonzalez
+userPassword: {SSHA}jCTQcOasGANCDp1QCiC5ZyQLbt36wKj4
+
+dn: uid=adm_apiqueras,ou=Cuentas_Admin,dc=rehabia,dc=internal
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: adm_apiqueras
+cn: Adrian Piqueras (SGBD y RGPD)
+sn: Piqueras
+uidNumber: 10903
+gidNumber: 5099
+homeDirectory: /home/adm_apiqueras
+userPassword: {SSHA}3580Hjhc2fHf88IVdqBrZhEI/W6j55ua
+
+# --- GRUPOS POSIX RBAC ---
+dn: cn=gg_direccion,ou=Grupos_Seguridad,dc=rehabia,dc=internal
 objectClass: posixGroup
 cn: gg_direccion
 gidNumber: 5001
 description: Coordinacion y Direccion (10 miembros)
 memberUid: lmartin
+memberUid: sarana
+memberUid: mbengoetxea
+memberUid: gmendizabal
+memberUid: acortes
+memberUid: mserrano
+memberUid: ilarranaga
+memberUid: esantos
+memberUid: iserrano
+memberUid: puriarte
 
-dn: cn=gg_administracion,ou=Grupos_RBAC,dc=rehabia,dc=internal
+dn: cn=gg_administracion,ou=Grupos_Seguridad,dc=rehabia,dc=internal
 objectClass: posixGroup
 cn: gg_administracion
 gidNumber: 5002
 description: Administracion y Facturacion (15 miembros)
 memberUid: jortiz_adm
+memberUid: nsanchez_adm
+memberUid: pvazquez_adm
+memberUid: clekuona_adm
+memberUid: acastro_adm
+memberUid: mserrano_adm
+memberUid: pblanco_adm
+memberUid: ndominguez_adm
+memberUid: avega_adm
+memberUid: agil_adm
+memberUid: cbengoetxea_adm
+memberUid: azubiaur_adm
+memberUid: asantos_adm
+memberUid: lserrano_adm
+memberUid: dblanco_adm
 
-dn: cn=gg_recepcion,ou=Grupos_RBAC,dc=rehabia,dc=internal
+dn: cn=gg_recepcion,ou=Grupos_Seguridad,dc=rehabia,dc=internal
 objectClass: posixGroup
 cn: gg_recepcion
 gidNumber: 5003
 description: Recepcion y Gestion de Pacientes (20 miembros)
 memberUid: mruiz_rec
+memberUid: mlarranaga_rec
+memberUid: dgil_rec
+memberUid: lmarin_rec
+memberUid: ddelgado_rec
+memberUid: iurrutia_rec
+memberUid: asanchez_rec
+memberUid: imolina_rec
+memberUid: rpascual_rec
+memberUid: alarranaga_rec
+memberUid: cgil_rec
+memberUid: sibarra_rec
+memberUid: cprieto_rec
+memberUid: ablanco_rec
+memberUid: rgil_rec
+memberUid: umendizabal_rec
+memberUid: mcortes_rec
+memberUid: llekuona_rec
+memberUid: gzubiaur_rec
+memberUid: nmendizabal_rec
 
-dn: cn=gg_fisios,ou=Grupos_RBAC,dc=rehabia,dc=internal
+dn: cn=gg_fisios,ou=Grupos_Seguridad,dc=rehabia,dc=internal
 objectClass: posixGroup
 cn: gg_fisios
 gidNumber: 5004
 description: Atencion Clinica Fisioterapeutas (105 miembros)
 memberUid: agarcia_fisio
+memberUid: ietxebarria_fisio
+memberUid: aaguirre_fisio
+memberUid: gbilbao_fisio
+memberUid: lvega_fisio
+memberUid: dpascual_fisio
+memberUid: carrieta_fisio
+memberUid: marana_fisio
+memberUid: jlekuona_fisio
+memberUid: aiglesias_fisio
+memberUid: asanchez_fisio
+memberUid: iecheverria_fisio
+memberUid: iperez_fisio
+memberUid: pdelgado_fisio
+memberUid: jlopez_fisio
+memberUid: lgil_fisio
+memberUid: jnavarro_fisio
+memberUid: ccortes_fisio
+memberUid: rotxoa_fisio
+memberUid: acortes_fisio
+memberUid: mnavarro_fisio
+memberUid: igonzalez_fisio
+memberUid: ldominguez_fisio
+memberUid: svazquez_fisio
+memberUid: sgonzalez_fisio
+memberUid: brodriguez_fisio
+memberUid: dvazquez_fisio
+memberUid: izubiaur_fisio
+memberUid: apascual_fisio
+memberUid: ribarra_fisio
+memberUid: emarin_fisio
+memberUid: cortega_fisio
+memberUid: durrutia_fisio
+memberUid: amendizabal_fisio
+memberUid: anavarro_fisio
+memberUid: dcortes_fisio
+memberUid: bserrano_fisio
+memberUid: iotxoa_fisio
+memberUid: isantos_fisio
+memberUid: atorres_fisio
+memberUid: sbengoetxea_fisio
+memberUid: sugarte_fisio
+memberUid: xurrutia_fisio
+memberUid: dnavarro_fisio
+memberUid: sgomez_fisio
+memberUid: bmedina_fisio
+memberUid: lvazquez_fisio
+memberUid: idiaz_fisio
+memberUid: ilarranaga_fisio
+memberUid: ilekuona_fisio
+memberUid: rvazquez_fisio
+memberUid: celorza_fisio
+memberUid: svega_fisio
+memberUid: msantos_fisio
+memberUid: ubengoetxea_fisio
+memberUid: arodriguez_fisio
+memberUid: curiarte_fisio
+memberUid: amoreno_fisio
+memberUid: polazabal_fisio
+memberUid: avazquez_fisio
+memberUid: irodriguez_fisio
+memberUid: oolazabal_fisio
+memberUid: nvazquez_fisio
+memberUid: kurrutia_fisio
+memberUid: ibengoetxea_fisio
+memberUid: alekuona_fisio
+memberUid: mibarra_fisio
+memberUid: cfernandez_fisio
+memberUid: mvazquez_fisio
+memberUid: jiglesias_fisio
+memberUid: csanchez_fisio
+memberUid: snavarro_fisio
+memberUid: mgarate_fisio
+memberUid: pramos_fisio
+memberUid: sortega_fisio
+memberUid: lcastro_fisio
+memberUid: elanda_fisio
+memberUid: agarate_fisio
+memberUid: aelorza_fisio
+memberUid: ldiaz_fisio
+memberUid: parana_fisio
+memberUid: nelorza_fisio
+memberUid: aecheverria_fisio
+memberUid: spascual_fisio
+memberUid: etorres_fisio
+memberUid: nramos_fisio
+memberUid: rugarte_fisio
+memberUid: alanda_fisio
+memberUid: aarana_fisio
+memberUid: clopez_fisio
+memberUid: smarin_fisio
+memberUid: mfernandez_fisio
+memberUid: jlanda_fisio
+memberUid: jblanco_fisio
+memberUid: iserrano_fisio
+memberUid: uecheverria_fisio
+memberUid: sgarate_fisio
+memberUid: aibarra_fisio
+memberUid: jelorza_fisio
+memberUid: hlekuona_fisio
+memberUid: jugarte_fisio
+memberUid: sgoikoetxea_fisio
+memberUid: jgarate_fisio
+memberUid: bgoikoetxea_fisio
+memberUid: ppascual_fisio
+
+dn: cn=gg_admins_it,ou=Grupos_Seguridad,dc=rehabia,dc=internal
+objectClass: posixGroup
+cn: gg_admins_it
+gidNumber: 5099
+description: Administradores de sistemas (cuentas adm_)
+memberUid: adm_neutron
+memberUid: adm_gdiez
+memberUid: adm_agonzalez
+memberUid: adm_apiqueras

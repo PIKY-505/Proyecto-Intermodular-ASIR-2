@@ -1,0 +1,20 @@
+# Politica por defecto (4.4.3 Policy_Password_Lockout)
+dn: cn=Policy_Password_Lockout,ou=Policies,dc=rehabia,dc=internal
+objectClass: device
+objectClass: pwdPolicy
+cn: Policy_Password_Lockout
+pwdAttribute: userPassword
+pwdMinLength: 12
+pwdCheckQuality: 2
+pwdInHistory: 12
+pwdMaxAge: 7776000
+pwdMinAge: 0
+pwdExpireWarning: 604800
+pwdGraceAuthNLimit: 3
+pwdLockout: TRUE
+pwdMaxFailure: 5
+pwdLockoutDuration: 1800
+pwdFailureCountInterval: 1800
+pwdMustChange: FALSE
+pwdAllowUserChange: TRUE
+pwdSafeModify: FALSE

@@ -256,3 +256,8 @@ Con base en la auditoría técnica del despliegue en entorno Raspberry Pi OS (De
   1. Se modificó el mapeo a `8082:80`, liberando por completo el puerto 80 del anfitrión para evitar colisiones entre proyectos.
   2. Se mantuvo la escucha nativa en el puerto 80 dentro del segmento aislado VLAN 20, habilitando el acceso directo mediante la IP dedicada corporativa: `http://10.10.1.170`.
   3. Se declararon los registros DNS directos (`srv-web01.rehabia.internal`, CNAME `intranet.rehabia.internal`) e inversos PTR (`170.1.10.10.in-addr.arpa`) en BIND9.
+
+---
+
+## 9. Actualización 04/11/2026 — Completado de datos y servicios
+Resumen: BBDD ampliada a 150 empleados y datos de ejemplo completos; árbol LDAP con 150 cuentas, equipos, servidores y política `ppolicy`; Samba sincroniza sus usuarios desde OpenLDAP; DHCP con ámbitos de las 4 sedes y 12 reservas de impresora; DNS con nuevos registros. Detalle, verificaciones y pendientes en [`ACTUALIZACION_DATOS_Y_SERVICIOS.md`](ACTUALIZACION_DATOS_Y_SERVICIOS.md). Para aplicarlo hay que recrear los volúmenes de LDAP, PostgreSQL y Samba.
