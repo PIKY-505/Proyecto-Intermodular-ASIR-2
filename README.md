@@ -162,6 +162,11 @@ El script compila las imágenes necesarias, valida los entornos, genera la confi
 * **Consola de Logs en Vivo (Dozzle / SRV-MON01):** [http://localhost:8080](http://localhost:8080)
 * **Administrador Web de Base de Datos (Adminer):** [http://localhost:8081](http://localhost:8081)
 * **Panel de Control VPN WireGuard (SRV-VPN-GW):** [http://localhost:51821](http://localhost:51821) *(Contraseña: `Rehabia_VPN_2026!`)*
+* **Servidor de Archivos Compartidos SMBv3 (Samba / SRV-FS01):** `smb://localhost` ó `\\10.10.1.166` (Puerto `445/TCP`).
+  - *Dirección General:* Usuario `lmartin` &middot; Clave `Password_Dir_2026!`
+  - *Administración:* Usuario `jortiz_adm` &middot; Clave `Password_Adm_2026!`
+  - *Recepción / Citas:* Usuario `mruiz_rec` &middot; Clave `Password_Rec_2026!`
+  - *Fisioterapia / Clínica:* Usuario `agarcia_fisio` &middot; Clave `Password_Clin_2026!`
 
 #### 7.4. Ejecución de la Suite de Evidencias
 Para lanzar la auditoría técnica completa ante el tribunal:

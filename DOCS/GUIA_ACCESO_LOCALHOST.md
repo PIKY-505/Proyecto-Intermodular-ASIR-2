@@ -99,6 +99,7 @@ A continuación se detalla la matriz de consolas accesibles mediante navegador w
 | **Visor de Logs en Vivo (Dozzle)** | [http://localhost:8080](http://localhost:8080) | `8080/TCP` | Comunicación Unix Socket | Sin autenticación |
 | **Gestor Visual SGBD (Adminer)** | [http://localhost:8081](http://localhost:8081) | `8081/TCP` | Autenticación PostgreSQL / RBAC | *Véase tabla de roles en § 4.3* |
 | **Panel VPN WireGuard (wg-easy)** | [http://localhost:51821](http://localhost:51821) | `51821/TCP` | Criptografía Web Bcrypt | **Contraseña:** `Rehabia_VPN_2026!` |
+| **Servidor de Ficheros SMBv3 (Samba)** | `smb://localhost` ó `\\10.10.1.166` | `445/TCP` | Autenticación SMBv3 / RBAC POSIX | *Véase tabla de credenciales en § 4.5* |
 
 ---
 
@@ -162,6 +163,34 @@ A continuación se detalla la matriz de consolas accesibles mediante navegador w
   2. **Descarga de Configuraciones y Código QR:** Cada cliente dispone de su botón de descarga de archivo `.conf` y de un visor modal con código QR para enrolamiento inmediato en terminales móviles o portátiles corporativos.
   3. **Alta Dinámica de Clientes:** El botón **"+ Nuevo cliente"** permite provisionar perfiles adicionales en tiempo real con asignación dinámica de claves asimétricas Curve25519.
   4. **Control Inmediato de Acceso:** Posibilidad de pausar o revocar túneles de forma instantánea mediante un interruptor sin reiniciar el servicio.
+
+#### 4.5. Servidor de Archivos Compartidos SMBv3 (Samba `SRV-FS01`)
+- **Contenedor Responsable:** [`srv-fs01-smb`](/rehabia-docker/docker-compose.yml#L140) (Samba sobre Alpine Linux).
+- **Ruta de Conexión:**
+  - En Linux (smbclient / gestor de archivos): `smb://localhost/` o `smb://10.10.1.166/`
+  - En Windows (Explorador UNC): `\\localhost\` o `\\10.10.1.166\`
+- **Puerto Host:** `445/TCP`.
+- **Credenciales por Departamento (Mínimo Privilegio y RGPD):**
+
+| Departamento / Rol | Usuario SMB | Contraseña | Grupo POSIX | Carpetas con Acceso | Restricciones de Acceso (ABE y RGPD) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Dirección General** | `lmartin` | `Password_Dir_2026!` | `gg_direccion` | `\Direccion` (RW)<br>`\Administracion` (R)<br>`\Recepcion_Citas` (R)<br>`\Documentacion_Clinica` (R)<br>`\Comun_Plantillas` (RW) | Acceso de supervisión general. Edición exclusiva en carpetas de gerencia y plantillas corporativas. |
+| **Administración y Finanzas** | `jortiz_adm` | `Password_Adm_2026!` | `gg_administracion` | `\Administracion` (RW)<br>`\Recepcion_Citas` (R)<br>`\Comun_Plantillas` (R) | **Acceso denegado a `\Direccion` y `\Documentacion_Clinica`.** ABE oculta los recursos no permitidos. |
+| **Recepción y Admisión** | `mruiz_rec` | `Password_Rec_2026!` | `gg_recepcion` | `\Recepcion_Citas` (RW)<br>`\Comun_Plantillas` (R) | **Acceso denegado a `\Direccion`, `\Administracion` y `\Documentacion_Clinica` (RGPD).** |
+| **Fisioterapeutas / Clínicos** | `agarcia_fisio` | `Password_Clin_2026!` | `gg_fisios` | `\Documentacion_Clinica` (RW)<br>`\Recepcion_Citas` (R)<br>`\Comun_Plantillas` (R) | **Acceso denegado a `\Direccion` y `\Administracion` (Finanzas).** |
+
+- **Instrucciones de Prueba por Terminal con `smbclient`:**
+  ```bash
+  # 1. Acceso clínico legítimo a Documentación Médica:
+  smbclient //127.0.0.1/Documentacion_Clinica -U agarcia_fisio%Password_Clin_2026! -c 'ls'
+
+  # 2. Acceso administrativo legítimo a Facturas y Gestión:
+  smbclient //127.0.0.1/Administracion -U jortiz_adm%Password_Adm_2026! -c 'ls'
+
+  # 3. Prueba de denegación por mínimo privilegio (Recepción intentando acceder a Dirección):
+  smbclient //127.0.0.1/Direccion -U mruiz_rec%Password_Rec_2026! -c 'ls'
+  # Salida esperada: tree connect failed: NT_STATUS_ACCESS_DENIED
+  ```
 
 ---
 

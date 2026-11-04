@@ -76,13 +76,13 @@ Para que el sistema no requiera configuración por comandos cada vez que se enci
 ### 5.1. Enlaces y Accesos a los Servicios Web
 Desde cualquier navegador web conectado a la misma red (o en local):
 
-| Servicio Web                       | Dirección URL           | Credenciales de Acceso                                                                                                            |
-| :--------------------------------- | :---------------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
-| **Portal Web Corporativo**         | `http://<IP_RPI>:80`    | Acceso libre (sin credenciales)                                                                                                   |
-| **Visor de Logs en Vivo**          | `http://<IP_RPI>:8080`  | Acceso libre (sin credenciales)                                                                                                   |
-| **Gestor Visual SGBD (Adminer)**   | `http://<IP_RPI>:8081`  | Servidor: `srv-db01-sgbd`<br/>Usuario: `postgres_admin`<br/>Contraseña: `Rehabia_DB_Master_2026!`<br/>Base de Datos: `rehabia_db` |
-| **Panel de Gestión VPN WireGuard** | `http://<IP_RPI>:51821` | Contraseña: `Rehabia_VPN_2026!`                                                                                                   |
-|                                    |                         |                                                                                                                                   |
+| Servicio                       | Dirección URL / Protocolo | Credenciales de Acceso                                                                                                            |
+| :--------------------------------- | :------------------------ | :-------------------------------------------------------------------------------------------------------------------------------- |
+| **Portal Web Corporativo**         | `http://<IP_RPI>:8082`    | Acceso libre (sin credenciales)                                                                                                   |
+| **Visor de Logs en Vivo**          | `http://<IP_RPI>:8080`    | Acceso libre (sin credenciales)                                                                                                   |
+| **Gestor Visual SGBD (Adminer)**   | `http://<IP_RPI>:8081`    | Servidor: `srv-db01-sgbd`<br/>Usuario: `postgres_admin`<br/>Contraseña: `Rehabia_DB_Master_2026!`<br/>Base de Datos: `rehabia_db` |
+| **Panel de Gestión VPN WireGuard** | `http://<IP_RPI>:51821`   | Contraseña: `Rehabia_VPN_2026!`                                                                                                   |
+| **Servidor de Ficheros SMBv3 (Samba)** | `smb://<IP_RPI>/` ó `\\<IP_RPI>\` | **Dirección:** `lmartin` / `Password_Dir_2026!`<br/>**Administración:** `jortiz_adm` / `Password_Adm_2026!`<br/>**Recepción:** `mruiz_rec` / `Password_Rec_2026!`<br/>**Fisioterapia:** `agarcia_fisio` / `Password_Clin_2026!` |
 
 ### 5.2. Ejecución de la Batería Oficial de Pruebas
 Para demostrar a los profesores el correcto funcionamiento de toda la seguridad y el aislamiento:
