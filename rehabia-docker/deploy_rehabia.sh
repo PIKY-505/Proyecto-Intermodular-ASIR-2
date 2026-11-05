@@ -15,6 +15,20 @@ compose() {
     docker compose --env-file "$ENV_FILE" "$@"
 }
 
+# Uso: ./deploy_rehabia.sh [--reset] [-y]
+#   --reset  Borra contenedores Y volumenes (PostgreSQL, OpenLDAP, Samba, DHCP, backups, VPN)
+#            para que se vuelvan a cargar las semillas: 150 empleados/cuentas, ppolicy, etc.
+#            Sin esta opcion, si los volumenes ya existen se conservan los datos antiguos.
+#   -y       No pedir confirmacion con --reset
+RESET=false; ASSUME_YES=false
+for arg in "$@"; do
+    case "$arg" in
+        --reset) RESET=true ;;
+        -y|--yes) ASSUME_YES=true ;;
+        *) echo "[ERROR] Opcion desconocida: $arg (use --reset y/o -y)"; exit 1 ;;
+    esac
+done
+
 echo "============================================================================"
 echo "  DESPLIEGUE AUTOMATIZADO INFRAESTRUCTURA CLÍNICA REHABIA (RASPBERRY PI)   "
 echo "  Consultora: NeuTroN | Arquitectura: ARM64 / x86_64 Docker Compose        "
@@ -66,12 +80,41 @@ if command -v chcon &>/dev/null; then
     chcon -R -t container_file_t config/ 2>/dev/null || true
 fi
 
+# 4b. Reinicio limpio opcional (recarga semillas de BBDD y LDAP)
+if [ "$RESET" = true ]; then
+    if [ "$ASSUME_YES" != true ]; then
+        read -r -p "[!] --reset BORRARA todos los datos de los volumenes del proyecto. Continuar? [s/N] " ANS
+        [[ "$ANS" =~ ^[sSyY]$ ]] || { echo "Cancelado."; exit 1; }
+    fi
+    echo "[+] Eliminando contenedores, redes y volumenes previos..."
+    compose down -v --remove-orphans
+elif docker volume ls -q | grep -q '^rehabia_infra_pg_data$'; then
+    echo "[i] Volumenes existentes detectados: se conservan los datos antiguos."
+    echo "    Para cargar los datos nuevos (150 empleados/cuentas LDAP, ppolicy...) use: ./deploy_rehabia.sh --reset"
+fi
+
 # 5. Levantar todos los contenedores de la arquitectura (compilando imágenes locales)
 echo "[+] Levantando infraestructura de red, servidores CPD y nodos de prueba..."
 compose up -d --build
 
-echo "[+] Esperando 15 segundos a que inicialicen PostgreSQL, OpenLDAP y Samba..."
-sleep 15
+echo "[+] Esperando a que los servicios estén listos (PostgreSQL, OpenLDAP, Samba)..."
+wait_for() {  # $1=descripcion $2=comando $3=timeout_s
+    local t=0
+    until eval "$2" >/dev/null 2>&1; do
+        t=$((t+3)); [ "$t" -ge "$3" ] && { echo "    [AVISO] Tiempo agotado esperando: $1"; return 1; }
+        sleep 3
+    done
+    echo "    [OK] $1"
+}
+wait_for "PostgreSQL con datos cargados" "docker exec srv-db01-sgbd psql -U postgres_admin -d rehabia_db -Atc 'select 1 from empleados limit 1'" 120 || true
+wait_for "OpenLDAP con el arbol DIT" "docker exec srv-dc01-ldap ldapsearch -x -H ldap://127.0.0.1 -b ou=Sedes,dc=rehabia,dc=internal -s base dn" 180 || true
+# Samba instala paquetes y sincroniza ~150 usuarios desde LDAP antes de arrancar (puede tardar 1-3 min)
+wait_for "Samba SMBv3 con usuarios sincronizados" "docker logs srv-fs01-smb 2>&1 | grep -q 'Iniciando servidor Samba'" 300 || true
+
+echo "[+] Resumen de datos cargados:"
+docker exec srv-db01-sgbd psql -U postgres_admin -d rehabia_db -Atc "select '    empleados='||(select count(*) from empleados)||' pacientes='||(select count(*) from pacientes)||' citas='||(select count(*) from citas)||' facturas='||(select count(*) from facturas)" 2>/dev/null || true
+echo "    cuentas LDAP: $(docker exec srv-dc01-ldap ldapsearch -x -LLL -H ldap://127.0.0.1 -b ou=Sedes,dc=rehabia,dc=internal '(objectClass=posixAccount)' dn 2>/dev/null | grep -c '^dn:')"
+echo "    usuarios SMB: $(docker logs srv-fs01-smb 2>&1 | grep -o 'registrados: [0-9]*' | tail -1)"
 
 # 6. Inicializar clientes corporativos WireGuard si el panel está vacío
 echo "[+] Comprobando clientes corporativos en concentrador WireGuard..."

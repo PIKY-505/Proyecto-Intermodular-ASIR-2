@@ -171,6 +171,9 @@ services:
       - ./config/samba/entrypoint.sh:/entrypoint.sh:ro,z
       - smb_shares:/srv/samba
     entrypoint: ["/bin/sh", "/entrypoint.sh"]
+    depends_on:
+      srv-dc01-ldap:
+        condition: service_healthy
     ports:
       - "445:445"
     networks:

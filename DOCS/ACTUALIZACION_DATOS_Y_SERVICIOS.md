@@ -49,3 +49,9 @@ Serial `2026110401`. Añadidos `srv-db-adminer`, `srv-vpn-gw`, alias `vpn` y `ad
 - **`localhost`:** se mantiene solo para pruebas locales. En la Raspberry se usará su IP; no se restringe `rol_dba_backup` a localhost (`pg_hba.conf`) hasta definir ese direccionamiento.
 - **README:** menciona una BBDD `rehabia_fisioterapia` y tablas (`mutuas_aseguradoras`, `consentimientos_rgpd`, `estados_cita`) que **no existen**; la real es `rehabia_db` con las 16 tablas del enunciado. Se decidió no crear esas tablas. Falta corregir el texto del README y su cifra de 7 directivos (el enunciado dice 10).
 - Sin implementar: filtro RGPD que oculte pacientes con `bloqueado_rgpd` y trigger que obligue a que la sala de una cita sea de la sede del fisioterapeuta.
+
+## 8. Script de despliegue (`deploy_rehabia.sh`)
+- Nueva opción **`--reset`** (con `-y` para no pedir confirmación): ejecuta `docker compose down -v` y recarga las semillas de BBDD y LDAP. Sin ella, si ya existen volúmenes se conservan los datos antiguos y el script lo avisa.
+- Sustituye la espera fija de 15 s por esperas reales: PostgreSQL con datos, OpenLDAP con el árbol DIT y Samba con los usuarios sincronizados (hasta ~5 min en la Raspberry). Al final muestra un resumen (empleados, pacientes, citas, facturas, cuentas LDAP, usuarios SMB).
+- `docker-compose.yml`: `srv-fs01-smb` ahora `depends_on` OpenLDAP *healthy*.
+- Primer despliegue en una Raspberry limpia: `./deploy_rehabia.sh`. Re-despliegue con datos nuevos: `./deploy_rehabia.sh --reset`.
