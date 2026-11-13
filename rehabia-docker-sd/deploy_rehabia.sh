@@ -86,6 +86,11 @@ if [ "$RESET" = true ]; then
         read -r -p "[!] --reset BORRARA todos los datos de los volumenes del proyecto. Continuar? [s/N] " ANS
         [[ "$ANS" =~ ^[sSyY]$ ]] || { echo "Cancelado."; exit 1; }
     fi
+    # Los volcados llevan chattr +i: sin quitarlo, 'down -v' no puede borrar el volumen de backups
+    echo "[+] Retirando el atributo inmutable de las copias para poder borrar su volumen..."
+    docker exec srv-bkp01 find /backups/local_raid5 -type f -exec chattr -i {} + 2>/dev/null \
+        || docker run --rm --cap-add LINUX_IMMUTABLE -v rehabia_infra_backup_raid5_repo:/b alpine:3.20 \
+             sh -c 'apk add --no-cache e2fsprogs-extra >/dev/null && find /b -type f -exec chattr -i {} +' 2>/dev/null || true
     echo "[+] Eliminando contenedores, redes y volumenes previos..."
     compose down -v --remove-orphans
 elif docker volume ls -q | grep -q '^rehabia_infra_pg_data$'; then
@@ -134,7 +139,6 @@ compose ps
 echo ""
 echo "============================================================================"
 echo "  INFRAESTRUCTURA OPERATIVA.                                                "
-echo "  - Portal Web Intranet Corporativo: http://localhost:8082 o http://10.10.1.170"
 echo "  - Visor de Logs en vivo (SRV-MON01): http://localhost:8080                "
 echo "  - Gestor Visual SGBD PostgreSQL (Adminer): http://localhost:8081          "
 echo "  - Panel VPN WireGuard (SRV-VPN-GW): http://localhost:51821                "

@@ -4369,12 +4369,6 @@ cn: srv-db-adminer
 l: Bilbao
 description: 10.10.1.169 - Adminer (DBA)
 
-dn: cn=srv-web01,ou=Servidores,dc=rehabia,dc=internal
-objectClass: device
-cn: srv-web01
-l: Bilbao
-description: 10.10.1.170 - Portal intranet
-
 dn: cn=srv-vpn-gw,ou=Servidores,dc=rehabia,dc=internal
 objectClass: device
 cn: srv-vpn-gw

@@ -1,6 +1,6 @@
 $TTL 86400
 @   IN  SOA srv-dc01.rehabia.internal. admin.rehabia.internal. (
-        2026110401 ; Serial
+        2026111301 ; Serial
         3600       ; Refresh
         1800       ; Retry
         604800     ; Expire
@@ -19,7 +19,6 @@ srv-fs01        IN  A   10.10.1.166
 srv-bkp01       IN  A   10.10.1.167
 srv-mon01       IN  A   10.10.1.168
 srv-db-adminer  IN  A   10.10.1.169
-srv-web01       IN  A   10.10.1.170
 srv-vpn-gw      IN  A   10.10.251.2
 
 ; Alias de Servicios Corporativos (CNAME)
@@ -27,7 +26,6 @@ dns             IN  CNAME srv-dc01.rehabia.internal.
 db              IN  CNAME srv-db01.rehabia.internal.
 dfs             IN  CNAME srv-fs01.rehabia.internal.
 logs            IN  CNAME srv-mon01.rehabia.internal.
-intranet        IN  CNAME srv-web01.rehabia.internal.
 vpn             IN  CNAME srv-vpn-gw.rehabia.internal.
 adminer         IN  CNAME srv-db-adminer.rehabia.internal.
 

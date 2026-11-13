@@ -399,7 +399,7 @@ SRV = [("fw-bio-01", "10.10.1.161", "Firewall perimetral NGFW / enrutamiento int
        ("ldap", "10.10.1.163", "OpenLDAP + ppolicy"), ("dhcp", "10.10.1.164", "DHCP centralizado"),
        ("srv-db01", "10.10.1.165", "PostgreSQL 16 rehabia_db"), ("srv-fs01", "10.10.1.166", "Servidor de ficheros Samba SMBv3"),
        ("srv-bkp01", "10.10.1.167", "Repositorio de backups inmutables 3-2-1"), ("srv-mon01", "10.10.1.168", "Monitorizacion y logs"),
-       ("srv-db-adminer", "10.10.1.169", "Adminer (DBA)"), ("srv-web01", "10.10.1.170", "Portal intranet"),
+       ("srv-db-adminer", "10.10.1.169", "Adminer (DBA)"),
        ("srv-vpn-gw", "10.10.251.2", "Concentrador VPN WireGuard (roadwarrior)")]
 for h, ip, ds in SRV:
     L.append(f"dn: cn={h},ou=Servidores,{B}\nobjectClass: device\ncn: {h}\nl: Bilbao\ndescription: {ip} - {ds}\n")

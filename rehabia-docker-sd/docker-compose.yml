@@ -276,22 +276,6 @@ services:
         ipv4_address: 10.10.1.169
 
   # ===========================================================================
-  # 11. PORTAL INTRANET CORPORATIVO Y PANEL TRIBUNAL (SRV-WEB01 - NGINX)
-  # ===========================================================================
-  srv-web01-portal:
-    image: nginx:alpine
-    container_name: srv-web01-portal
-    hostname: intranet.rehabia.internal
-    restart: unless-stopped
-    ports:
-      - "8082:80"
-    volumes:
-      - ./config/web/html:/usr/share/nginx/html:ro,z
-    networks:
-      vlan20_servers:
-        ipv4_address: 10.10.1.170
-
-  # ===========================================================================
   # 12. NODOS CLIENTE DE PRUEBA PARA DEMOSTRACIÓN ANTE EL TRIBUNAL (PRB-01..11)
   # ===========================================================================
   client-vlan99-guest:
